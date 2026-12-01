@@ -351,10 +351,15 @@ public final class ModItems {
                 // asset_id = nerocreatures:<id> -> assets/nerocreatures/equipment/<id>.json (the worn layer).
                 properties = properties.component(net.minecraft.core.component.DataComponents.EQUIPPABLE,
                         net.minecraft.world.item.equipment.Equippable.builder(kind.slot())
+                                //? if >=1.21.4 {
                                 .setAsset(net.minecraft.resources.ResourceKey.create(
                                         net.minecraft.world.item.equipment.EquipmentAssets.ROOT_ID,
                                         net.minecraft.resources.Identifier.fromNamespaceAndPath(
                                                 NeroCreaturesCommon.MOD_ID, id)))
+                                //?} else {
+                                /*.setModel(net.minecraft.resources.Identifier.fromNamespaceAndPath(
+                                        NeroCreaturesCommon.MOD_ID, id))
+                                *///?}
                                 .build());
             }
             //?}
