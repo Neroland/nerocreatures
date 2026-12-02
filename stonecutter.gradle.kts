@@ -23,7 +23,7 @@ neroland {
     legacyDependencyBelow = "1.20.5"
     forgeJarJarMetadataSplit = false
     // 1.20.x Fabric nodes share the 1.21.1 access widener.
-    fabricLegacyAccessWidener = { if (it.startsWith("1.20.")) "1.21.1.accesswidener" else "$it.accesswidener" }
+    fabricLegacyAccessWidener = { if (it == "1.20" || it.startsWith("1.20.")) "1.21.1.accesswidener" else "$it.accesswidener" }
     legacyItemModels = false
     legacyLootMatchTool = false
     // The art pipeline has its own syncModels / genAssets tasks (below).
