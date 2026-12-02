@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0]
+
+### Added
+
+- Minecraft 1.21.3, 26.1 and 26.1.1 on Fabric, Forge and NeoForge.
+
+### Known issues
+
+- On 1.21.3 the Lurker Cloak, Heat Gland Greaves and Graviton Boots can be worn and work, but show no worn layer
+  (that line reads equipment models from a different folder).
+
 ### Fixed
 
 - Build: a comment-only root `build.gradle.kts` is back so Dependabot's Gradle updates work again; Gradle never
