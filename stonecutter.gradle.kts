@@ -459,6 +459,23 @@ subprojects {
             }
         }
     }
+    // Worn gear layers: 1.21.4 reads equipment models from assets/<ns>/equipment/, but 1.21.2 and 1.21.3
+    // read the same JSON from assets/<ns>/models/equipment/. Move the files there for those two lines
+    // instead of keeping a second copy.
+    if (isNode) {
+        afterEvaluate {
+            val node = this
+            val sc = node.extensions.findByName("stonecutter") as StonecutterBuildExtension?
+            if (sc == null || !sc.eval(sc.current.version, ">=1.21.2 <1.21.4")) {
+                return@afterEvaluate
+            }
+            node.tasks.named<ProcessResources>("processResources") {
+                filesMatching("assets/*/equipment/*.json") {
+                    path = path.replace("/equipment/", "/models/equipment/")
+                }
+            }
+        }
+    }
     // Recipe ingredients: 1.21.2 made a bare item id / "#tag" string a valid ingredient, and the source
     // recipes use that short form. For older nodes, rewrite every data/*/recipe/*.json to the
     // {"item": ..} / {"tag": ..} object form at build time (same files, overlaid last so they win), instead
