@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1]
+
+### Fixed
+
+- Worn layer: the Lurker Cloak, Heat Gland Greaves and Graviton Boots now show their worn layer on Minecraft 1.21.3.
+  That line reads equipment models from `models/equipment/`, so the build now puts them there for it.
+
 ## [0.8.0]
 
 ### Added
