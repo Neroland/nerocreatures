@@ -1,0 +1,104 @@
+{
+  "name": "blueprint.nerocreatures.menagerie_2",
+  "category": "farm",
+  "stage": "growing",
+  "priority": 62,
+  "max": 2,
+  "level": 2,
+  "upgrade_to": "nerocreatures:menagerie_3",
+  "unlocks": ["nerocolonies:beastkeeper", "nerocolonies:rancher"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 3},
+  "palette": {
+    "#": "nerocreatures:feeding_trough",
+    "A": "nerocreatures:nest",
+    "B": "nerolandcore:nero_alloy_block",
+    "C": "nerolandcore:plasma_glass_block",
+    "D": "nerolandcore:starsteel_block",
+    "E": "nerolandcore:void_crystal_block",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "DDDDDDDDDDD",
+      "DDDDDDDDDDD",
+      "DDDDDDEDDDD",
+      "DDEDDDDDDDD",
+      "DDDDDDDDDDD",
+      "DDDDDDDDEDD",
+      "DDDDDDDDDDD",
+      "DDDDDDDDDDD",
+      "DDDDDDDDDDD",
+      "DDDDDDDDDDD"
+    ],
+    [
+      "DBBBBBBBBBD",
+      "B_________B",
+      "B_A#___#A_B",
+      "B_________B",
+      "B_A#___#A_B",
+      "B_________B",
+      "B_A#___#A_B",
+      "B_________B",
+      "B_________B",
+      "DBBB___BBBD"
+    ],
+    [
+      "DBBCBCBCBBD",
+      "B_________B",
+      "C_________C",
+      "B_________B",
+      "C_________C",
+      "B_________B",
+      "C_________C",
+      "B_________B",
+      "B_________B",
+      "DBBE___EBBD"
+    ],
+    [
+      "DBBBBBBBBBD",
+      "B_________B",
+      "B_________B",
+      "B_________B",
+      "B_________B",
+      "B_________B",
+      "B_________B",
+      "B_________B",
+      "B_________B",
+      "DBBBDDDBBBD"
+    ],
+    [
+      "DDDDDDDDDDD",
+      "DBBBBCBBBBD",
+      "DBBBBCBBBBD",
+      "DBBBBCBBBBD",
+      "DBBBBCBBBBD",
+      "DBBBBCBBBBD",
+      "DBBBBCBBBBD",
+      "DBBBBCBBBBD",
+      "DBBBBCBBBBD",
+      "DDDDDDDDDDD"
+    ],
+    [
+      "D_________D",
+      "___________",
+      "___________",
+      "___________",
+      "___________",
+      "___________",
+      "___________",
+      "___________",
+      "___________",
+      "D_________D"
+    ]
+  ],
+  "materials": [
+    {"item": "nerolandcore:starsteel_block", "count": 74},
+    {"item": "nerolandcore:nero_alloy_block", "count": 66},
+    {"item": "nerolandcore:plasma_glass_block", "count": 17},
+    {"item": "nerolandcore:void_crystal_block", "count": 5},
+    {"item": "nerocreatures:feeding_trough", "count": 4},
+    {"item": "nerocreatures:lumen_dust", "count": 4},
+    {"item": "nerocreatures:nest", "count": 4}
+  ],
+  "rotate": true
+}
