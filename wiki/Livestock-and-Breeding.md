@@ -41,6 +41,15 @@ a random incubation id and removed when the egg hatches, is taken out or the Inc
   will breed it once grown.
 - Wild herds are never fed by a trough.
 
+## Colony pens
+
+With NeroColonies (1.0.0 or later) installed, the four livestock species (Lode Tortoise, Mossback, Prism Stag
+and Rime Yak) can be kept in a colony's animal pen. The colony's Beastkeepers herd untamed livestock in the claim
+into the pen, breed them on their breeding food from colony storage and cull surplus adults; a Lode Tortoise pair
+lays an egg, which goes into colony storage. A colony never tames or owns a creature: its young are born wild, and
+nothing is recorded about any player. An animal inside a colony pen does not despawn. See
+[Colony Menagerie](Colony-Menagerie.md#nerocreatures-creatures-and-the-pen).
+
 ## See also
 
 - [Traits](Traits.md)

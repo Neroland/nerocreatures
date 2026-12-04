@@ -38,7 +38,8 @@ import org.junit.jupiter.api.Test;
  * moves a creature), every material a registered item, more stalls per level, and a lower level's stalls on the
  * same plot cells in the levels above. {@code tools/gen_colony_blueprints.py --check} is the fuller structural check
  * (reachability, light, floating blocks). The building morale file beside the blueprints names every level once with
- * a rising {@code bonus} of 1 to 10. NeroCreatures adds nothing to NeroColonies' {@code nerocolonies:penned} tag.
+ * a rising {@code bonus} of 1 to 10. In NeroColonies' namespace NeroCreatures ships only its livestock entries in
+ * the {@code nerocolonies:penned} tag ({@link PennedLivestockTagTest}).
  */
 class ColonyBlueprintsTest {
 
@@ -219,8 +220,16 @@ class ColonyBlueprintsTest {
         for (String folder : List.of("tending", "crops", "export_sales", "wonders")) {
             assertFalse(Files.exists(data.resolve(folder)), "the Menagerie ships no " + folder + " file");
         }
-        assertFalse(Files.exists(resources().resolve("data/nerocolonies")),
-                "NeroCreatures ships nothing in NeroColonies' namespace (no nerocolonies:penned entries)");
+        List<String> colonyFiles = new ArrayList<>();
+        Path colonyData = resources().resolve("data/nerocolonies");
+        if (Files.isDirectory(colonyData)) {
+            try (Stream<Path> walk = Files.walk(colonyData)) {
+                walk.filter(Files::isRegularFile)
+                        .forEach(p -> colonyFiles.add(colonyData.relativize(p).toString().replace('\\', '/')));
+            }
+        }
+        assertEquals(List.of("tags/entity_type/penned.json"), colonyFiles,
+                "in NeroColonies' namespace NeroCreatures ships only the nerocolonies:penned livestock entries");
     }
 
     @Test
