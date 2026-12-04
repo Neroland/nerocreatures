@@ -6,7 +6,8 @@ stalls to a long hall of sixteen. (This is a colony building; the creative showc
 builds is a different thing, see [Menagerie](Menagerie.md).)
 
 The Menagerie is **data only**. It adds no new block, item, creature or recipe to NeroCreatures, and NeroCreatures
-does not depend on NeroColonies: without NeroColonies 1.0.0 or later the files are simply never read.
+does not depend on NeroColonies: without NeroColonies 1.0.0 or later the files are simply never read. The same holds
+for the livestock entries NeroCreatures adds to NeroColonies' pen tag (since 0.10.0).
 
 ## The building
 
@@ -44,21 +45,33 @@ Menagerie can be built without a planet mod.
 - Like any Beastkeeper's building, it **owns an animal pen**: the colony finds ground near it, fences it with one
   gate, and its Beastkeepers herd, breed and (if the server allows) cull the animals in it while the Rancher
   gathers, shears and milks. The pen grows with the Menagerie's level. Which animals a pen keeps is NeroColonies'
-  `nerocolonies:penned` tag (cows, sheep, pigs and chickens by default); see NeroColonies' own wiki for the pen.
+  `nerocolonies:penned` tag (cows, sheep, pigs and chickens, plus NeroCreatures' livestock, see below); see
+  NeroColonies' own wiki for the pen.
 - It **raises the colony's morale** a little: **+1** for level I, **+2** for level II and **+3** for level III, in
   morale points on NeroColonies' 0 to 100 scale. Only the best morale building counts, never a sum, and a server
   can lower or turn off the bonus with NeroColonies' `moraleBuildingBonusCap` and `moraleBuildingBonus` settings.
 
 ## NeroCreatures' creatures and the pen
 
-A colony pen does **not** keep NeroCreatures' creatures, and the Menagerie adds none of them to
-`nerocolonies:penned`. NeroColonies' pen leaves alone every animal that can be tamed, and every NeroCreatures
-animal (the livestock included: Lode Tortoise, Rime Yak, Mossback and Prism Stag) is built on the tameable animal
-type, so a colony would never herd, breed or cull one even if the tag named it. Hostile and neutral creatures are
-not animals at all to the pen.
+Since 0.10.0 NeroCreatures adds its four **livestock** species to NeroColonies' `nerocolonies:penned` tag, so a
+colony pen (the one beside a Menagerie, or any other Beastkeeper's pen) keeps them alongside the cows and sheep:
 
-That keeps the colony entirely out of NeroCreatures' ownership: a colony never tames, owns, deploys or tracks a
-creature, never spends anyone's pet cap and writes nothing about a player.
+| Species | What the pen does with it |
+| --- | --- |
+| Lode Tortoise | Herded, kept and culled. A pair fed its Moss Block lays a Lode Tortoise egg, which the colony gathers into storage; it hatches only in your own [Incubator](Habitat-Blocks.md#incubator). |
+| Mossback | Herded, bred on Fern or Short Grass, culled; its drops are gathered. |
+| Prism Stag | Herded, bred on Amethyst Shards, culled; shed antlers lying in the pen are gathered. |
+| Rime Yak | Herded, bred on Sweet Berries, culled. The colony's Rancher shears and milks only vanilla sheep and cows, so the yak's wool and milk are still yours to take. |
+
+The pens need NeroColonies 1.0.0 or later. Pets (Glacite Wisp, Xertz Forager and the other tameable species),
+mounts, hostile and neutral creatures and bosses are not in the tag and a colony pen leaves them alone.
+
+The colony stays entirely out of NeroCreatures' ownership. A colony pen keeps only an untamed animal with no owner,
+and always leaves a tame or owned one alone. It never tames a creature, never gives it an owner, never spends
+anyone's pet cap and writes no ownership row: it breeds a pair with no player behind it, so the young are born wild
+(husbanded only if a parent was). Penned livestock still count against the
+[population caps](Spawning.md). An animal inside a colony pen is marked as kept by the colony, the same flag a name
+tag sets, so it does not despawn out of the pen.
 
 You can keep your own livestock at a Menagerie yourself. Its Feeding Troughs work as anywhere else: fill one with a
 species' breeding food and it pairs up **husbanded** livestock within 6 blocks (see
@@ -94,7 +107,10 @@ is in `data/nerocreatures/nerocolonies/morale/menagerie.json`:
 }
 ```
 
-A data pack can replace them; NeroColonies checks them when it loads them and drops a file that breaks its rules,
+The livestock entries are in `data/nerocolonies/tags/entity_type/penned.json` (`"replace": false`); a data pack
+can add to or override that tag like any other.
+
+A data pack can replace the blueprints and the morale file; NeroColonies checks them when it loads them and drops a file that breaks its rules,
 with the reason in its log.
 
 ## See also

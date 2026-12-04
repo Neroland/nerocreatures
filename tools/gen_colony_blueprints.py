@@ -18,9 +18,10 @@ Nest against the wall with a Feeding Trough before it. Level I has two stalls, l
 (outer stall rows along both side walls). It opens places in the Beastkeeper and Rancher trades
 (``nerocolonies:beastkeeper``, ``nerocolonies:rancher``). A Beastkeeper's building owns an animal pen work site,
 so the colony fences and keeps a pen beside the Menagerie that grows with its level (7 x 7, 9 x 9, 11 x 11 in
-NeroColonies 1.0.0). The pen holds the kinds in NeroColonies' ``nerocolonies:penned`` tag; NeroCreatures adds none
-to it (see ``wiki/Colony-Menagerie.md``: every NeroCreatures livestock is a ``TamableAnimal``, which NeroColonies'
-pen never handles).
+NeroColonies 1.0.0). The pen holds the kinds in NeroColonies' ``nerocolonies:penned`` tag; NeroCreatures adds its
+four livestock species to it (``data/nerocolonies/tags/entity_type/penned.json``, hand-written, not generated
+here). NeroColonies' pen keeps an untamed, ownerless tamable animal of a penned kind and never tames it or gives it
+an owner (see ``wiki/Colony-Menagerie.md``).
 
 The colony never tames, owns, deploys or tracks a creature here, and nothing here writes player data:
 
