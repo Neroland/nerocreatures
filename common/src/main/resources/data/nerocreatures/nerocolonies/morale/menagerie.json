@@ -1,0 +1,7 @@
+{
+  "buildings": [
+    {"building": "nerocreatures:menagerie_1", "bonus": 1},
+    {"building": "nerocreatures:menagerie_2", "bonus": 2},
+    {"building": "nerocreatures:menagerie_3", "bonus": 3}
+  ]
+}

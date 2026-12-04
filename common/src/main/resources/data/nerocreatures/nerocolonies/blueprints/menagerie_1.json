@@ -1,0 +1,85 @@
+{
+  "name": "blueprint.nerocreatures.menagerie_1",
+  "category": "farm",
+  "stage": "settled",
+  "priority": 61,
+  "max": 2,
+  "level": 1,
+  "upgrade_to": "nerocreatures:menagerie_2",
+  "unlocks": ["nerocolonies:beastkeeper", "nerocolonies:rancher"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 3},
+  "palette": {
+    "#": "nerocreatures:feeding_trough",
+    "A": "nerocreatures:nest",
+    "B": "nerolandcore:nero_alloy_block",
+    "C": "nerolandcore:plasma_glass_block",
+    "D": "nerolandcore:starsteel_block",
+    "E": "nerolandcore:void_crystal_block",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "DDDDDDDDD",
+      "DDDDDDDDD",
+      "DDDEDDDDD",
+      "DDDDDDDDD",
+      "DDDDDDDDD",
+      "DDDDDDDDD",
+      "DDDDDDDDD"
+    ],
+    [
+      "DBBBBBBBD",
+      "B_______B",
+      "B_______B",
+      "BA#___#AB",
+      "B_______B",
+      "B_______B",
+      "DBB___BBD"
+    ],
+    [
+      "DBCBCBCBD",
+      "B_______B",
+      "C_______C",
+      "B_______B",
+      "C_______C",
+      "B_______B",
+      "DBE___EBD"
+    ],
+    [
+      "DBBBBBBBD",
+      "B_______B",
+      "B_______B",
+      "B_______B",
+      "B_______B",
+      "B_______B",
+      "DBBDDDBBD"
+    ],
+    [
+      "DDDDDDDDD",
+      "DBBBCBBBD",
+      "DBBBCBBBD",
+      "DBBBCBBBD",
+      "DBBBCBBBD",
+      "DBBBCBBBD",
+      "DDDDDDDDD"
+    ],
+    [
+      "D_______D",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "D_______D"
+    ]
+  ],
+  "materials": [
+    {"item": "nerolandcore:starsteel_block", "count": 50},
+    {"item": "nerolandcore:nero_alloy_block", "count": 38},
+    {"item": "nerolandcore:plasma_glass_block", "count": 12},
+    {"item": "nerolandcore:void_crystal_block", "count": 3},
+    {"item": "nerocreatures:feeding_trough", "count": 2},
+    {"item": "nerocreatures:nest", "count": 2}
+  ],
+  "rotate": true
+}

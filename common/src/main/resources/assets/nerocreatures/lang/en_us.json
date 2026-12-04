@@ -1007,5 +1007,8 @@
   "map.layer.nerocreatures.my_creatures": "My creatures",
   "map.nerocreatures.kind.pet": "Pet",
   "map.nerocreatures.kind.mount": "Mount",
-  "map.nerocreatures.kind.drone": "Drone"
+  "map.nerocreatures.kind.drone": "Drone",
+  "blueprint.nerocreatures.menagerie_1": "Menagerie I",
+  "blueprint.nerocreatures.menagerie_2": "Menagerie II",
+  "blueprint.nerocreatures.menagerie_3": "Menagerie III"
 }
