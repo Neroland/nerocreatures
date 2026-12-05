@@ -11,7 +11,10 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import za.co.neroland.nerocreatures.NeroCreaturesCommon;
 import za.co.neroland.nerocreatures.data.OwnedCreature;
+import za.co.neroland.nerocreatures.link.CreatureLinkJson;
+import za.co.neroland.nerocreatures.link.CreatureLinkModule;
 import za.co.neroland.nerolandcore.map.MapBounds;
+import za.co.neroland.nerolandcore.map.MapCard;
 import za.co.neroland.nerolandcore.map.MapLabel;
 import za.co.neroland.nerolandcore.map.MapLayerInfo;
 import za.co.neroland.nerolandcore.map.MapLayerProvider;
@@ -29,6 +32,12 @@ import za.co.neroland.nerolandcore.map.MapViewer;
  *
  * <p>Labels are the species' lang key and the kind, never a player name. Positions are read live on each query and
  * never kept; the marker id is the creature's own entity id, which names no player.
+ *
+ * <p>Each marker carries a card (0.11.0): the link module's {@code pets} section narrowed by its {@code pet}
+ * parameter to this one creature, by the creature id the viewer already receives in that section, and for a pet or
+ * mount the owner-scoped {@code pet_recall} action with the same parameter (so it recalls this creature only).
+ * A drone gets the card without the action: drones are never recalled. The card is read and acted on as the viewer,
+ * so it shows and does exactly what the link module already allows that player.
  */
 public final class CreatureMapLayerProvider implements MapLayerProvider {
 
@@ -76,8 +85,25 @@ public final class CreatureMapLayerProvider implements MapLayerProvider {
             sink.marker(MapMarker.builder(markerId(f.row()), CreatureMapLayers.MY_CREATURES, dimension, f.pos())
                     .label(MapLabel.translatable("entity." + type.getNamespace() + "." + type.getPath().replace('/', '.')))
                     .detail(MapLabel.translatable("map.nerocreatures.kind." + f.row().kind().key()))
+                    .card(card(f.row()))
                     .build());
         }
+    }
+
+    /**
+     * The card on one of the viewer's own creature markers: {@code pets} narrowed to this creature, plus
+     * {@code pet_recall} (same parameter, so this creature only) for a pet or mount. The parameter is the creature's
+     * own entity id, never a player's.
+     */
+    static MapCard card(OwnedCreature row) {
+        MapCard card = MapCard.of(CreatureLinkModule.MODULE_ID, CreatureLinkModule.SECTION_PETS)
+                .withParam(CreatureLinkJson.PARAM_PET, row.entity().toString());
+        return recallable(row) ? card.withAction(CreatureLinkModule.ACTION_PET_RECALL) : card;
+    }
+
+    /** {@code pet_recall} moves pets and mounts only; a drone belongs to the area it works, an egg to its Incubator. */
+    static boolean recallable(OwnedCreature row) {
+        return row.kind() == OwnedCreature.Kind.PET || row.kind() == OwnedCreature.Kind.MOUNT;
     }
 
     /** Pets, mounts and drones are creatures in the world; an egg row is an incubation id and a parked pet is stored. */

@@ -33,7 +33,7 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 
 ## Requirements
 
-- **Neroland Core 1.26.4 or newer** (below 2.0).
+- **Neroland Core 1.27.0 or newer** (below 2.0).
 - **NeroQuests** is optional. NeroCreatures ships a quest chapter, `nerocreatures:bestiary` "Bestiary",
   inside its own jar; it appears in the quest book when NeroQuests is installed and is inert data
   otherwise. There is no dependency in either direction.

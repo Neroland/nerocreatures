@@ -201,8 +201,27 @@ public final class CreatureLinkJson {
      */
     public static JsonObject pets(CreatureOwnershipState state, UUID player, Function<OwnedCreature, Live> live,
             boolean online, ToIntFunction<OwnedCreature.Kind> caps) {
+        return pets(state, player, live, online, caps, null);
+    }
+
+    /** The optional {@code pets} parameter that narrows the section to one of the player's own creatures. */
+    public static final String PARAM_PET = "pet";
+
+    /**
+     * {@code pets} narrowed by the optional {@value #PARAM_PET} parameter (0.11.0): with it, only the asking
+     * player's own row for that creature id (the {@code entity} the section already sends); without it, every row.
+     * The shape is unchanged (same members, fewer rows), and only the asking player's rows are ever read, so a
+     * creature id of somebody else's simply matches nothing.
+     *
+     * @param pet the raw {@value #PARAM_PET} parameter, or {@code null} for every row
+     */
+    public static JsonObject pets(CreatureOwnershipState state, UUID player, Function<OwnedCreature, Live> live,
+            boolean online, ToIntFunction<OwnedCreature.Kind> caps, @Nullable String pet) {
         JsonArray rows = new JsonArray();
         for (OwnedCreature owned : state.owned(player)) {
+            if (!selects(pet, owned.entity())) {
+                continue;
+            }
             rows.add(petRow(owned, live.apply(owned)));
         }
         JsonObject capsJson = new JsonObject();
@@ -216,6 +235,22 @@ public final class CreatureLinkJson {
         root.add("caps", capsJson);
         root.add("pets", rows);
         return root;
+    }
+
+    /**
+     * Whether a row is in a {@code pets} answer for the raw {@value #PARAM_PET} parameter: every row when it is
+     * absent, else only the row whose creature id it names. A present but malformed value selects nothing, never
+     * everything.
+     */
+    public static boolean selects(@Nullable String pet, UUID entity) {
+        if (pet == null) {
+            return true;
+        }
+        try {
+            return UUID.fromString(pet.trim()).equals(entity);
+        } catch (IllegalArgumentException e) {
+            return false;
+        }
     }
 
     private static JsonObject petRow(OwnedCreature owned, Live live) {

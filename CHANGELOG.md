@@ -5,10 +5,18 @@ All notable changes to **NeroCreatures** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.11.0] - 2026-12-05
 
 ### Added
 
+- **Marker cards on "My creatures"** (Neroland Core 1.27.0 map API). Selecting one of your own creatures on a
+  Neroland map (NeroMaps 1.0.0 or later) opens a card with that creature's row from the link module's `pets`
+  section, asked as you, so it shows exactly what the companion app shows you. A pet's or mount's card offers
+  **Recall**, the existing `pet_recall` action narrowed to that one creature; a drone's card has no button, since
+  drones are never recalled. The card's one parameter is the creature's own id, never a player's.
+- The `pets` link section accepts an optional `pet` parameter (a creature id from the section's own `entity`
+  field) and then answers with only that one of your rows; a malformed or unknown id answers with none. The section's
+  shape is unchanged, so the link schema stays 2.
 - **Create compatibility (optional, data only).** A Millstone recipe turns a Prism Antler into 2 Refined Crystal,
   the same yield as crafting. The Apex Altar is tagged `create:non_movable`, so a contraption cannot carry a locked
   altar away from the boss fight it started. Both load only when Create is installed (Forge 1.20.1, Fabric 1.20.1,
@@ -16,9 +24,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Neroland Core 1.26.4 is the compiled version.
+- Neroland Core 1.27.0 is the compiled version.
 - Loader patch updates: NeoForge 21.1.268 (1.21.1), 26.1.2.130, 26.2.0.95 and 26.3.0.119; Forge 66.1.9 (26.3); Fabric API 0.92.13 (1.20.1), 0.116.19 (1.21.1), 0.141.7 (1.21.11), 0.155.4 (26.1.2),
   0.161.1 (26.2) and 0.169.0 (26.3).
+
+### Privacy
+
+- Nothing new is stored. A card is read and acted on as the viewer, through the same link-module checks as the
+  companion app (own rows only, the creature's own owner must be the asker for a recall), and the creature's
+  position on the map is still read live and never kept.
 
 ## [0.10.0] - 2026-12-04
 

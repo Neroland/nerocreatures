@@ -56,7 +56,7 @@ your own** Bestiary progress, pets, mounts, eggs, altar cooldowns and boss share
 player's records or names, and never a coordinate. Pushes are off by default and name the species
 only. See [Link module](Link-Module.md).
 
-With a Neroland map mod installed, your own loaded pets, mounts and drones also appear on your own map (read live, never stored, never shown to anyone else).
+With a Neroland map mod installed, your own loaded pets, mounts and drones also appear on your own map (read live, never stored, never shown to anyone else). Selecting one opens a card with that creature's row from the link module, asked as you, and for a pet or mount a Recall button; see [Link module](Link-Module.md#map-cards).
 
 ## Logs and crash reports
 
