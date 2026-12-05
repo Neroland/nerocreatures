@@ -1,6 +1,8 @@
 package za.co.neroland.nerocreatures.map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashMap;
@@ -23,6 +25,8 @@ import org.junit.jupiter.api.Test;
 import za.co.neroland.nerocreatures.data.CreatureOwnershipState;
 import za.co.neroland.nerocreatures.data.OwnedCreature;
 import za.co.neroland.nerocreatures.link.CreatureLinkJson;
+import za.co.neroland.nerocreatures.link.CreatureLinkModule;
+import za.co.neroland.nerolandcore.map.MapCard;
 import za.co.neroland.nerolandcore.map.MapBounds;
 import za.co.neroland.nerolandcore.map.MapLayerConformance;
 import za.co.neroland.nerolandcore.map.MapLayerRegistry;
@@ -192,5 +196,67 @@ class CreatureMapLayerProviderTest {
         world.state.forgetPlayer(ENTITLED);
         assertEquals(linkSet(world, ENTITLED, OVERWORLD_ID), mapSet(world, ENTITLED));
         assertTrue(mapSet(world, ENTITLED).isEmpty(), "an erased owner sees nothing on either surface");
+    }
+
+    // --- Marker cards (0.11.0) --------------------------------------------------------------
+
+    @Test
+    void everyMarkerCarriesAPetsCardForThatCreatureAndOnlyPetsAndMountsOfferRecall() {
+        List<MapMarker> markers = query(seeded(), online(ENTITLED, 0, 0), OVERWORLD, MapBounds.around(0, 0, 512))
+                .markers();
+        assertEquals(2, markers.size());
+        for (MapMarker marker : markers) {
+            MapCard card = marker.card();
+            assertNotNull(card, "every creature marker has a card");
+            assertEquals(CreatureLinkModule.MODULE_ID, card.moduleId());
+            assertEquals(CreatureLinkModule.SECTION_PETS, card.section());
+            assertEquals(Map.of(CreatureLinkJson.PARAM_PET, marker.id().substring("creature/".length())),
+                    card.params(), "the one parameter is the creature's own id, the marker's own id");
+            assertFalse(card.params().containsValue(ENTITLED.toString()), "never the owner's id");
+        }
+        assertEquals(List.of(CreatureLinkModule.ACTION_PET_RECALL), markers.get(0).card().actions(), "the pet");
+        assertTrue(markers.get(1).card().actions().isEmpty(), "a drone is never recalled");
+    }
+
+    @Test
+    void cardRuleOffersRecallForPetsAndMountsOnly() {
+        for (OwnedCreature.Kind kind : OwnedCreature.Kind.values()) {
+            OwnedCreature row = new OwnedCreature(UUID.randomUUID(), kind, WISP, OVERWORLD_ID);
+            boolean recall = kind == OwnedCreature.Kind.PET || kind == OwnedCreature.Kind.MOUNT;
+            assertEquals(recall, CreatureMapLayerProvider.recallable(row), kind.key());
+            assertEquals(recall, CreatureMapLayerProvider.card(row).actions()
+                    .contains(CreatureLinkModule.ACTION_PET_RECALL), kind.key());
+        }
+    }
+
+    @Test
+    void theCardsPetsSectionIsThatOneOwnCreatureAndNothingElse() {
+        World world = seeded();
+        MapMarker pet = query(world, online(ENTITLED, 0, 0), OVERWORLD, MapBounds.around(0, 0, 512)).markers().get(0);
+        String id = pet.card().params().get(CreatureLinkJson.PARAM_PET);
+
+        JsonObject own = CreatureLinkJson.pets(world.state, ENTITLED, world::live, true, kind -> 10, id);
+        assertEquals(1, own.getAsJsonArray("pets").size());
+        assertEquals(id, own.getAsJsonArray("pets").get(0).getAsJsonObject().get("entity").getAsString());
+        assertEquals(CreatureLinkJson.pets(world.state, ENTITLED, world::live, true, kind -> 10).keySet(),
+                own.keySet(), "same members, fewer rows: the shape is unchanged");
+
+        assertEquals(0, CreatureLinkJson.pets(world.state, THIRD, world::live, true, kind -> 10, id)
+                .getAsJsonArray("pets").size(), "another player asking with this id sees nothing of it");
+        assertEquals(0, CreatureLinkJson.pets(world.state, ENTITLED, world::live, true, kind -> 10, "not-a-uuid")
+                .getAsJsonArray("pets").size(), "a malformed id selects nothing, never everything");
+        assertEquals(world.state.owned(ENTITLED).size(), CreatureLinkJson.pets(world.state, ENTITLED, world::live,
+                true, kind -> 10, null).getAsJsonArray("pets").size(), "no parameter: every own row, as before");
+    }
+
+    @Test
+    void selectsRule() {
+        UUID entity = UUID.randomUUID();
+        assertTrue(CreatureLinkJson.selects(null, entity));
+        assertTrue(CreatureLinkJson.selects(entity.toString(), entity));
+        assertTrue(CreatureLinkJson.selects(" " + entity + " ", entity));
+        assertFalse(CreatureLinkJson.selects(UUID.randomUUID().toString(), entity));
+        assertFalse(CreatureLinkJson.selects("", entity));
+        assertFalse(CreatureLinkJson.selects("pet", entity));
     }
 }

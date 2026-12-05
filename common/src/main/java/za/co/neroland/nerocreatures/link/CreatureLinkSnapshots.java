@@ -15,6 +15,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
+import org.jetbrains.annotations.Nullable;
+
 import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
 
 import za.co.neroland.nerocreatures.NeroCreaturesCommon;
@@ -99,7 +101,7 @@ public final class CreatureLinkSnapshots implements LinkSnapshotProvider {
                 return bestiary(server, playerId);
             }
             if (CreatureLinkModule.SECTION_PETS.equals(section)) {
-                return pets(server, playerId);
+                return pets(server, playerId, params == null ? null : params.get(CreatureLinkJson.PARAM_PET));
             }
             if (CreatureLinkModule.SECTION_BOSSES.equals(section)) {
                 return bosses(server, playerId);
@@ -178,9 +180,9 @@ public final class CreatureLinkSnapshots implements LinkSnapshotProvider {
 
     // --- pets -----------------------------------------------------------------------
 
-    private static JsonObject pets(MinecraftServer server, UUID playerId) {
+    private static JsonObject pets(MinecraftServer server, UUID playerId, @Nullable String pet) {
         return CreatureLinkJson.pets(CreatureOwnershipState.get(server), playerId, row -> live(server, row),
-                CreatureLinkAccess.isOnline(server, playerId), OwnershipCaps::capFor);
+                CreatureLinkAccess.isOnline(server, playerId), OwnershipCaps::capFor, pet);
     }
 
     /**
