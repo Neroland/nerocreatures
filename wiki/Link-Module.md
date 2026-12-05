@@ -103,6 +103,21 @@ exactly `id`, `habitat`, `kind` and `tier`**, so an app cannot show what you hav
 creature's game id, which the app sends back in actions and never shows. Status is read from the
 world's entity index without loading a chunk; a parked pet reads as `unloaded`.
 
+**One creature only (NeroCreatures 0.11.0).** Ask with `{"pet": "<entity>"}` and the answer holds
+only your own row for that creature (same members, so still schema 2). An id that is malformed, or
+that is not one of your own creatures, gives an empty `pets` list, never everything. Without the
+parameter you get every row, as before.
+
+## Map cards
+
+With a Neroland map mod installed (NeroMaps 1.0.0 or later, on Neroland Core 1.27.0), each marker
+on your **My creatures** layer has a card. Selecting it shows that creature's `pets` row (the
+section above with `pet` set to that creature), asked **as you**, so it is exactly what this module
+shows you in the app. A pet's or mount's card has one button, **Recall**: `pet_recall` with the same
+`pet` parameter, so it brings that one creature to you, under the same checks and cooldown as the
+app. A drone's card has no button, because drones are never recalled. The card's only parameter is
+the creature's own id, never yours, and nothing about a card is stored.
+
 ## Section: `bosses`
 
 ```json
