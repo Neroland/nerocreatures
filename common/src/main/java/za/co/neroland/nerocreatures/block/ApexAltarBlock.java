@@ -16,7 +16,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -97,7 +101,11 @@ public class ApexAltarBlock extends BaseEntityBlock {
                 .mapColor(MapColor.COLOR_PURPLE)
                 .strength(25.0F, 1200.0F)
                 .requiresCorrectToolForDrops()
+                //? if >=26.4 {
+                /*.sound(BlockSoundSets.DEEPSLATE_BRICKS)
+                *///?} else {
                 .sound(SoundType.DEEPSLATE_BRICKS)
+                //?}
                 .lightLevel(state -> state.getValue(SIGIL) == Sigil.NONE ? 0 : 7);
     }
 

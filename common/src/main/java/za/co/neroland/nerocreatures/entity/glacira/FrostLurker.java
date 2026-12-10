@@ -145,8 +145,14 @@ public class FrostLurker extends NeroCreatureEntity implements Enemy, Ambusher {
         this.visuals().playPose(VisualPose.ABILITY, FrostLurkerRules.ERUPT_POSE_TICKS);
         level.sendParticles(ModParticles.RIME_MOTE.get(), this.getX(), this.getY() + 0.3D, this.getZ(),
                 16, 0.6D, 0.3D, 0.6D, 0.05D);
+        //? if >=26.4 {
+        /*level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM,
+                net.minecraft.world.item.Items.SNOWBALL), this.getX(), this.getY() + 0.2D, this.getZ(),
+                10, 0.5D, 0.2D, 0.5D, 0.1D);
+        *///?} else {
         level.sendParticles(ParticleTypes.ITEM_SNOWBALL, this.getX(), this.getY() + 0.2D, this.getZ(),
                 10, 0.5D, 0.2D, 0.5D, 0.1D);
+        //?}
         ModSounds.FROST_LURKER_ERUPT.play(this);
     }
 
@@ -164,7 +170,12 @@ public class FrostLurker extends NeroCreatureEntity implements Enemy, Ambusher {
                 && victim.canFreeze()) {
             victim.setTicksFrozen(FrostLurkerRules.freezeTicks(victim.getTicksFrozen(), victim.getTicksRequiredToFreeze()));
         }
+        //? if >=26.4 {
+        /*level.playSound(null, this.blockPosition(), SoundEvents.GLASS.breakSound().orElseThrow().value(),
+                SoundSource.HOSTILE, 0.8F, 1.4F);
+        *///?} else {
         level.playSound(null, this.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 0.8F, 1.4F);
+        //?}
     }
 
     //? if >=1.21.2 {

@@ -130,7 +130,11 @@ public class PlasmaSlime extends NeroCreatureEntity implements Enemy {
      * a bar it no longer has.
      */
     public void setSize(int size) {
+        //? if >=26.4 {
+        /*this.size = Math.clamp(size, MIN_SIZE, MAX_SIZE);
+        *///?} else {
         this.size = Mth.clamp(size, MIN_SIZE, MAX_SIZE);
+        //?}
         float fraction = (float) this.size / MAX_SIZE;
 
         setBase(Attributes.MAX_HEALTH, 18.0D * fraction);

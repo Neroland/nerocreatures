@@ -4,8 +4,10 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+//? if <26.4 {
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+//?}
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -36,16 +38,34 @@ public final class NeroCreaturesFabricClient implements ClientModInitializer {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type,
                     EntityRendererProvider<E> provider) {
+                //? if >=26.4 {
+                /*// 26.4 keeps entity renderers in a client registry, keyed by the entity type id.
+                net.minecraft.core.Registry.register(
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+                        net.minecraft.resources.ResourceKey.create(
+                                net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER,
+                                net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type)),
+                        provider);
+                *///?} else {
                 EntityRendererRegistry.register(type, provider);
+                //?}
             }
         });
         // The Apex Altar's floating sigil (culled; see ApexAltarRenderer). Vanilla's registry, made
         // accessible by Fabric API's transitive access widener.
+        //? if >=26.4 {
+        /*blockEntityRenderer(ModBlockEntities.APEX_ALTAR.get(), ApexAltarRenderer::new);
+        // Incubator egg, Terrarium capture, Trophy Plaque trophy: one shared culled display renderer.
+        blockEntityRenderer(ModBlockEntities.INCUBATOR.get(), HabitatDisplayRenderer::new);
+        blockEntityRenderer(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
+        blockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);
+        *///?} else {
         BlockEntityRenderers.register(ModBlockEntities.APEX_ALTAR.get(), ApexAltarRenderer::new);
         // Incubator egg, Terrarium capture, Trophy Plaque trophy: one shared culled display renderer.
         BlockEntityRenderers.register(ModBlockEntities.INCUBATOR.get(), HabitatDisplayRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);
+        //?}
         // Incubator and Terrarium glass panes are cutout. 26.x picks the chunk layer from the sprite's
         // transparency by itself; 1.21.x Fabric needs the block registered (NeoForge/Forge read the
         // model's render_type instead).
@@ -80,7 +100,11 @@ public final class NeroCreaturesFabricClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> ClientBestiary.tick());
         //? if >=1.21.6 {
         net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry.addLast(ScannerHud.LAYER_ID,
+                //? if >=26.4 {
+                /*graphics -> ScannerHud.render(graphics));
+                *///?} else {
                 (graphics, delta) -> ScannerHud.render(graphics));
+                //?}
         //?} else {
         /*net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback.EVENT.register(
                 (graphics, delta) -> ScannerHud.render(graphics));
@@ -99,4 +123,19 @@ public final class NeroCreaturesFabricClient implements ClientModInitializer {
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
                 GalleryCaptureHarness.registerClientCommands(dispatcher));
     }
+    //? if >=26.4 {
+
+    /*// 26.4 keeps block entity renderers in a client registry, keyed by the block entity type id.
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
+            S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>
+            void blockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType<? extends T> type,
+                    net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
+        net.minecraft.core.Registry.register(
+                net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type)),
+                provider);
+    }
+    *///?}
 }

@@ -142,7 +142,11 @@ public class ShardbackChargeGoal extends Goal {
             /*hit.hurtMarked = true;
             *///?}
         }
+        //? if >=26.4 {
+        /*this.mob.playSound(SoundEvents.AMETHYST_BLOCK.breakSound().orElseThrow().value(), 1.0F, 0.8F);
+        *///?} else {
         this.mob.playSound(SoundEvents.AMETHYST_BLOCK_BREAK, 1.0F, 0.8F);
+        //?}
         return true;
     }
 }

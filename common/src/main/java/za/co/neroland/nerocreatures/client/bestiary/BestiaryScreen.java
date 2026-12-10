@@ -207,7 +207,12 @@ public final class BestiaryScreen extends Screen {
     // rendering
     // ============================================================================================
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mouseX = g.mouseX();
+        int mouseY = g.mouseY();
+    *///?} else if >=26.1 {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
     //?} else {
@@ -246,7 +251,12 @@ public final class BestiaryScreen extends Screen {
         }
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractBackground(GuiGraphicsExtractor g) {
+        // The screen paints its own dim and panel; no vanilla blur behind it.
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         // The screen paints its own dim and panel; no vanilla blur behind it.
@@ -435,7 +445,11 @@ public final class BestiaryScreen extends Screen {
         g.fill(list.x(), list.y(), list.right(), list.bottom(), TROUGH);
         BestiaryGfx.outline(g, list.x(), list.y(), list.w(), list.h(), PANEL_EDGE);
         List<TilePos> tiles = tiles();
+        //? if >=26.4 {
+        /*this.listScroll = Math.clamp(this.listScroll, 0, Math.max(0, this.listContentHeight - list.h()));
+        *///?} else {
         this.listScroll = Mth.clamp(this.listScroll, 0, Math.max(0, this.listContentHeight - list.h()));
+        //?}
         int off = this.listScroll;
         g.enableScissor(list.x() + 1, list.y() + 1, list.right() - 1, list.bottom() - 1);
         int cols = this.layout.columns();
@@ -1056,7 +1070,11 @@ public final class BestiaryScreen extends Screen {
         y += rows * 38;
         g.disableScissor();
         this.traitsContentHeight = y - y0;
+        //? if >=26.4 {
+        /*this.traitsScroll = Math.clamp(this.traitsScroll, 0, Math.max(0, this.traitsContentHeight - body.h()));
+        *///?} else {
         this.traitsScroll = Mth.clamp(this.traitsScroll, 0, Math.max(0, this.traitsContentHeight - body.h()));
+        //?}
         drawScrollbar(g, body.right() - 6, body.y(), body.h(), this.traitsContentHeight, body.h(), this.traitsScroll, mouseX,
                 mouseY);
     }
@@ -1210,12 +1228,21 @@ public final class BestiaryScreen extends Screen {
 
     private void scrollBy(int target, int amount) {
         switch (target) {
+            //? if >=26.4 {
+            /*case 0 -> this.listScroll = Math.clamp(this.listScroll + amount, 0,
+                    Math.max(0, this.listContentHeight - this.layout.list().h()));
+            case 1 -> this.textScroll = Math.clamp(this.textScroll + amount, 0,
+                    Math.max(0, this.textContentHeight - this.layout.text().h()));
+            default -> this.traitsScroll = Math.clamp(this.traitsScroll + amount, 0,
+                    Math.max(0, this.traitsContentHeight - this.layout.body().h()));
+            *///?} else {
             case 0 -> this.listScroll = Mth.clamp(this.listScroll + amount, 0,
                     Math.max(0, this.listContentHeight - this.layout.list().h()));
             case 1 -> this.textScroll = Mth.clamp(this.textScroll + amount, 0,
                     Math.max(0, this.textContentHeight - this.layout.text().h()));
             default -> this.traitsScroll = Mth.clamp(this.traitsScroll + amount, 0,
                     Math.max(0, this.traitsContentHeight - this.layout.body().h()));
+            //?}
         }
     }
 
