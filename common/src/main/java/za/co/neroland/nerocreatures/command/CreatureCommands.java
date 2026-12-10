@@ -164,7 +164,7 @@ public final class CreatureCommands {
                                                         IntegerArgumentType.getInteger(ctx, "stop"))))))
                         .then(Commands.literal("demo")
                                 .then(Commands.argument("slot", CommandArguments.word())
-                                        .suggests((ctx, builder) -> {
+                                        .suggests(CommandArguments.suggest((ctx, builder) -> {
                                             for (za.co.neroland.nerocreatures.gallery.MenagerieLayout.Demo demo
                                                     : za.co.neroland.nerocreatures.gallery.MenagerieLayout.DEMOS) {
                                                 if (demo.slot().startsWith(builder.getRemaining())) {
@@ -172,7 +172,7 @@ public final class CreatureCommands {
                                                 }
                                             }
                                             return builder.buildFuture();
-                                        })
+                                        }))
                                         .executes(ctx -> runSafely(ctx.getSource(), "gallery demo",
                                                 () -> CreatureGallery.demo(ctx.getSource(),
                                                         StringArgumentType.getString(ctx, "slot"))))))
@@ -187,7 +187,7 @@ public final class CreatureCommands {
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> playerArgument() {
         return Commands.argument("player", CommandArguments.string())
-                .suggests((ctx, builder) -> {
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
                         String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
@@ -199,7 +199,7 @@ public final class CreatureCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     /**
@@ -209,7 +209,7 @@ public final class CreatureCommands {
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> bossArgument() {
         return Commands.argument("boss", CommandArguments.greedyString())
-                .suggests((ctx, builder) -> {
+                .suggests(CommandArguments.suggest((ctx, builder) -> {
                     String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
                     for (Identifier id : BossSummons.bossIds()) {
                         String text = id.toString();
@@ -218,7 +218,7 @@ public final class CreatureCommands {
                         }
                     }
                     return builder.buildFuture();
-                });
+                }));
     }
 
     // --- list ---------------------------------------------------------------
