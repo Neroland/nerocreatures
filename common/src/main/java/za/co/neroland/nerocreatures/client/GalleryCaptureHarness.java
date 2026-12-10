@@ -22,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.nerocreatures.gallery.MenagerieLayout;
 import za.co.neroland.nerocreatures.gallery.MenagerieShots;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * CLIENT, creative-debug: an automated, reproducible screenshot pass over the
@@ -124,27 +125,27 @@ public final class GalleryCaptureHarness {
                                 .executes(ctx -> startCapture("menagerie", "", "noon"))
                                 .then(LiteralArgumentBuilder.<S>literal("shot")
                                         .then(RequiredArgumentBuilder.<S, String>argument("name",
-                                                        StringArgumentType.word())
+                                                        CommandArguments.word())
                                                 .executes(ctx -> shotHere(
                                                         StringArgumentType.getString(ctx, "name")))))
                                 .then(LiteralArgumentBuilder.<S>literal("grid")
                                         .executes(ctx -> startCapture("grid", "", "noon"))
                                         .then(RequiredArgumentBuilder.<S, String>argument("time",
-                                                        StringArgumentType.word())
+                                                        CommandArguments.word())
                                                 .executes(ctx -> startCapture("grid", "",
                                                         StringArgumentType.getString(ctx, "time")))))
                                 .then(LiteralArgumentBuilder.<S>literal("set")
                                         .then(RequiredArgumentBuilder.<S, String>argument("set",
-                                                        StringArgumentType.word())
+                                                        CommandArguments.word())
                                                 .executes(ctx -> startCapture("menagerie",
                                                         StringArgumentType.getString(ctx, "set"), "noon"))
                                                 .then(RequiredArgumentBuilder.<S, String>argument("time",
-                                                                StringArgumentType.word())
+                                                                CommandArguments.word())
                                                         .executes(ctx -> startCapture("menagerie",
                                                                 StringArgumentType.getString(ctx, "set"),
                                                                 StringArgumentType.getString(ctx, "time"))))))
                                 .then(RequiredArgumentBuilder.<S, String>argument("time",
-                                                StringArgumentType.word())
+                                                CommandArguments.word())
                                         .executes(ctx -> startCapture("menagerie", "",
                                                 StringArgumentType.getString(ctx, "time"))))));
     }
