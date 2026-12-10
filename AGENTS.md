@@ -30,8 +30,8 @@
   pen persistent (vanilla `setPersistenceRequired`, which `HusbandryRules.mayDespawn` already honours). The colony
   must never tame, own, deploy or track a creature: no `CreatureOwnershipState` row, no taming; penned livestock
   still count in `CreatureCensus`. `colony/PennedLivestockTagTest` checks the file.
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5 and
-  26.4, which Forge has not released), and Fabric** → **56 cells** (1.21.8 also covers 1.21.7, 1.21.10 also covers
+- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
+  Forge has not released), and Fabric** → **57 cells** (1.21.8 also covers 1.21.7, 1.21.10 also covers
   1.21.9). **Java 25** for 26.x cells, **Java 21** for 1.20.5-1.21.x cells, **Java 17** for 1.20-1.20.4. Mappings = official Mojang names (26.x ships
   de-obfuscated; 1.21.x Fabric cells remap via Loom; no Parchment).
 
@@ -71,7 +71,7 @@
   root `build.gradle.kts` is a comment-only file kept for Dependabot), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
   (`.gradle.kts`); each loader's `build.gradle.kts` is the central script for all of its nodes.
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
-  (`:<loader>:<mc>` for loader in fabric/neoforge/forge × the `mc_versions` lines, minus NeoForge 1.20/1.20.1 and Forge 1.20.5/26.4, e.g. `:fabric:1.21.1`, `:forge:26.3`). `common` is
+  (`:<loader>:<mc>` for loader in fabric/neoforge/forge × the `mc_versions` lines, minus NeoForge 1.20/1.20.1 and Forge 1.20.5, e.g. `:fabric:1.21.1`, `:forge:26.3`). `common` is
   NOT a node — its source is spliced via `rootProject.ext.commonJava` / `commonResources`. Dependency pins
   live in `gradle.properties` as `*_version_<mc>` keys; `mc_versions=1.20,1.20.1,1.20.2,1.20.3,1.20.4,1.20.5,1.20.6,1.21.1,1.21.3,1.21.4,1.21.5,1.21.8,1.21.10,1.21.11,26.1,26.1.1,26.1.2,26.2,26.3,26.4`.
 - **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
@@ -283,7 +283,7 @@
 
 ## Build & verify
 
-- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.3:build` or all 56
+- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.3:build` or all 57
   (`:<loader>:<mc>:build` for each loader × MC version, as in `.github/workflows/publish.yml`). Never run a
   plain root `build`.
 - Static analysis: `./gradlew :fabric:26.3:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
