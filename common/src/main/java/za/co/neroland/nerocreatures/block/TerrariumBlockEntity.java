@@ -173,7 +173,11 @@ public class TerrariumBlockEntity extends HabitatBlockEntity implements HabitatD
 
     /** Clients get the species only, never the entity data. */
     @Override
+    //? if >=26.4 {
+    /*public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+    *///?} else {
     public CompoundTag getUpdateTag(net.minecraft.core.HolderLookup.Provider registries) {
+    //?}
         CompoundTag tag = new CompoundTag();
         tag.putString(SPECIES_KEY, this.species);
         return tag;

@@ -48,7 +48,9 @@ public final class BestiaryGfx {
     /** A 1:1 blit of a region of a {@code texW x texH} texture. */
     public static void blit(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int u, int v, int w, int h,
             int texW, int texH) {
-        //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, x, y, u, v, w, h, texW, texH);
+        *///?} else if >=1.21.6 {
         graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, texW, texH);
         //?} else if >=1.21.2 {
         /*graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, texture, x, y, u, v, w, h, texW, texH);
@@ -63,7 +65,10 @@ public final class BestiaryGfx {
         if (w <= 0 || h <= 0) {
             return;
         }
-        //? if >=1.21.6 {
+        //? if >=26.4 {
+        /*graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, x, y, u, v, w, h, rw, rh,
+                texW, texH);
+        *///?} else if >=1.21.6 {
         graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, rw, rh,
                 texW, texH);
         //?} else if >=1.21.2 {

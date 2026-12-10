@@ -13,7 +13,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -67,7 +71,11 @@ public class IncubatorBlock extends HabitatBlock {
 
     /** Registration properties without the id (registration adds {@code .setId(key)}). */
     public static BlockBehaviour.Properties incubatorProperties() {
+        //? if >=26.4 {
+        /*return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(BlockSoundSets.COPPER)
+        *///?} else {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 6.0F).sound(SoundType.COPPER)
+        //?}
                 .requiresCorrectToolForDrops().noOcclusion()
                 .lightLevel(state -> state.hasProperty(POWERED) && state.getValue(POWERED) ? 7 : 4);
     }

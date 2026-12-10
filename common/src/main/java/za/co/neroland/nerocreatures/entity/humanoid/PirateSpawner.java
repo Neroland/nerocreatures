@@ -65,7 +65,11 @@ public final class PirateSpawner {
     public static List<SpacePirate> spawnBand(ServerLevel level, BlockPos origin, int loadoutTier,
             int count) {
         List<SpacePirate> band = new ArrayList<>();
+        //? if >=26.4 {
+        /*int wanted = Math.clamp(count, 1, MAX_BAND_SIZE);
+        *///?} else {
         int wanted = Mth.clamp(count, 1, MAX_BAND_SIZE);
+        //?}
         RandomSource random = level.getRandom();
         SpawnGroupData groupData = null;
         for (int i = 0; i < wanted; i++) {

@@ -617,8 +617,13 @@ public class FacetColossus extends NeroBossEntity {
                 if (hit == FacetRules.Hit.DECOY) {
                     this.retaliate(level, source);
                 }
+                //? if >=26.4 {
+                /*level.playSound(null, this.blockPosition(), SoundEvents.AMETHYST_BLOCK.hitSound().orElseThrow().value(),
+                        SoundSource.HOSTILE, 1.0F, 0.6F);
+                *///?} else {
                 level.playSound(null, this.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.HOSTILE,
                         1.0F, 0.6F);
+                //?}
                 return false;
             }
             scaled = amount * factor;
@@ -653,6 +658,24 @@ public class FacetColossus extends NeroBossEntity {
     }
 
     /** Crystal through and through: poison and wither find nothing to take hold of. */
+    //? if >=26.4 {
+    /*// 26.4 made canBeAffected final; addEffect and forceAddEffect are the remaining ways in.
+    @Override
+    public boolean addEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
+        return !immuneTo(effect) && super.addEffect(effect, source);
+    }
+
+    @Override
+    public void forceAddEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
+        if (!immuneTo(effect)) {
+            super.forceAddEffect(effect, source);
+        }
+    }
+
+    private static boolean immuneTo(MobEffectInstance effect) {
+        return effect.getEffect().is(MobEffects.POISON) || effect.getEffect().is(MobEffects.WITHER);
+    }
+    *///?} else {
     @Override
     public boolean canBeAffected(MobEffectInstance effect) {
         if (effect.getEffect().is(MobEffects.POISON) || effect.getEffect().is(MobEffects.WITHER)) {
@@ -660,6 +683,7 @@ public class FacetColossus extends NeroBossEntity {
         }
         return super.canBeAffected(effect);
     }
+    //?}
 
     @Override
     protected SoundEvent getAmbientSound() {
