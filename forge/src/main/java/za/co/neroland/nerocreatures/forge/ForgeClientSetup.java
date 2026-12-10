@@ -11,7 +11,9 @@ import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
 *///?}
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
+//? if <26.4 {
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+//?}
 import net.minecraftforge.event.TickEvent;
 //? if <1.21.6 {
 /*import net.minecraftforge.common.MinecraftForge;
@@ -44,7 +46,19 @@ public final class ForgeClientSetup {
     // The screenshot harness: its per-tick pump, and its own client-side command tree. The root
     // is /ncgallery, NOT /nerocreatures — a client root sharing the server root's name shadows
     // the server subtree (see GalleryCaptureHarness).
-    //? if >=1.21.9 {
+    //? if >=26.4 {
+    /*// 26.4: renderers and particle providers are client registries with no Forge register event; they are
+    // added in client setup, which needs the mod bus group.
+    public static void init(net.minecraftforge.eventbus.api.bus.BusGroup modBus) {
+        net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent.getBus(modBus)
+                .addListener(event -> event.enqueueWork(ForgeClientSetup::registerClientContent));
+        TickEvent.ClientTickEvent.Post.BUS.addListener(ForgeClientSetup::onClientTick);
+        RegisterClientCommandsEvent.BUS.addListener(ForgeClientSetup::onRegisterClientCommands);
+        RegisterKeyMappingsEvent.BUS.addListener(event -> event.register(ClientBestiary.OPEN_BESTIARY));
+        AddGuiOverlayLayersEvent.BUS.addListener(ForgeClientSetup::onAddGuiLayers);
+        ClientBestiary.install();
+    }
+    *///?} else if >=1.21.9 {
     public static void init() {
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
         TickEvent.ClientTickEvent.Post.BUS.addListener(ForgeClientSetup::onClientTick);
@@ -103,16 +117,89 @@ public final class ForgeClientSetup {
     }
     *///?}
 
+    //? if >=26.4 {
+    /*private static void registerClientContent() {
+        ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
+            @Override
+            public <E extends Entity> void register(EntityType<? extends E> type,
+                    EntityRendererProvider<E> provider) {
+                registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+            }
+        });
+        blockEntityRenderer(ModBlockEntities.APEX_ALTAR.get(), ApexAltarRenderer::new);
+        blockEntityRenderer(ModBlockEntities.INCUBATOR.get(), HabitatDisplayRenderer::new);
+        blockEntityRenderer(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
+        blockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);
+        CreatureParticles.registerAll((type, id) ->
+                spriteParticle(type, sprites -> new CreatureParticle.Provider(sprites, id)));
+    }
+
+    private static <T extends net.minecraft.world.level.block.entity.BlockEntity,
+            S extends net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState>
+            void blockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType<? extends T> type,
+                    net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+    }
+
+    // A sprite-set particle: vanilla's own helper and sprite-set class are private, so the sprite set is created
+    // and filed for the particle-description reload the way ParticleResources.register does it.
+    private static <T extends net.minecraft.core.particles.ParticleOptions> void spriteParticle(
+            net.minecraft.core.particles.ParticleType<T> type,
+            java.util.function.Function<net.minecraft.client.particle.SpriteSet,
+                    ? extends net.minecraft.client.particle.ParticleProvider<T>> factory) {
+        net.minecraft.resources.Identifier id = net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getKey(type);
+        net.minecraft.client.particle.SpriteSet sprites;
+        try {
+            Class<?> setClass = Class.forName("net.minecraft.client.particle.ParticleResources$MutableSpriteSet");
+            java.lang.reflect.Constructor<?> ctor = setClass.getDeclaredConstructor();
+            ctor.setAccessible(true);
+            sprites = (net.minecraft.client.particle.SpriteSet) ctor.newInstance();
+            java.lang.reflect.Field setsField =
+                    net.minecraft.client.particle.ParticleResources.class.getDeclaredField("SPRITE_SETS");
+            setsField.setAccessible(true);
+            @SuppressWarnings("unchecked")
+            java.util.Map<Object, Object> sets = (java.util.Map<Object, Object>) setsField.get(null);
+            sets.put(net.minecraft.resources.ResourceKey.create(
+                    net.minecraft.client.core.registries.ClientRegistries.PARTICLE_PROVIDER, id), sprites);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot register the sprite set for particle " + id, e);
+        }
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.PARTICLE_PROVIDER, id,
+                factory.apply(sprites));
+    }
+
+    // 26.4 keeps screens/renderers in client registries. Forge 26.4 freezes them before mods load and fires no
+    // register event for them, so each registry is opened just long enough to add this mod's entries.
+    @SuppressWarnings("unchecked")
+    private static <T> void registerClient(net.minecraft.core.Registry<T> registry,
+            net.minecraft.resources.Identifier id, T value) {
+        net.minecraft.core.MappedRegistry<T> mapped = (net.minecraft.core.MappedRegistry<T>) registry;
+        synchronized (mapped) {
+            mapped.unfreeze();
+            try {
+                net.minecraft.core.Registry.register(mapped, id, value);
+            } finally {
+                mapped.freeze();
+            }
+        }
+    }
+    *///?} else {
+
     /** The 16 custom particles: one sprite-set provider per type. */
     private static void onRegisterParticles(RegisterParticleProvidersEvent event) {
         CreatureParticles.registerAll((type, id) ->
                 event.registerSpriteSet(type, sprites -> new CreatureParticle.Provider(sprites, id)));
     }
 
+    //?}
+
     private static void onRegisterClientCommands(RegisterClientCommandsEvent event) {
         GalleryCaptureHarness.registerClientCommands(event.getDispatcher());
     }
 
+    //? if <26.4 {
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
@@ -128,4 +215,5 @@ public final class ForgeClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);
     }
+    //?}
 }

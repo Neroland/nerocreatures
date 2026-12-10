@@ -334,6 +334,24 @@ public class CinderTyrant extends NeroBossEntity {
      * {@code fireImmune()}, which covers direct burning; this covers the effect that would otherwise
      * be applied by, say, a splash of harming from a player who has decided to fight fire with fire.
      */
+    //? if >=26.4 {
+    /*// 26.4 made canBeAffected final; addEffect and forceAddEffect are the remaining ways in.
+    @Override
+    public boolean addEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
+        return !immuneTo(effect) && super.addEffect(effect, source);
+    }
+
+    @Override
+    public void forceAddEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
+        if (!immuneTo(effect)) {
+            super.forceAddEffect(effect, source);
+        }
+    }
+
+    private static boolean immuneTo(MobEffectInstance effect) {
+        return effect.getEffect().is(MobEffects.POISON) || effect.getEffect().is(MobEffects.WITHER);
+    }
+    *///?} else {
     @Override
     public boolean canBeAffected(MobEffectInstance effect) {
         if (effect.getEffect().is(MobEffects.POISON) || effect.getEffect().is(MobEffects.WITHER)) {
@@ -341,6 +359,7 @@ public class CinderTyrant extends NeroBossEntity {
         }
         return super.canBeAffected(effect);
     }
+    //?}
 
     // --- Sounds -------------------------------------------------------------
     // Mapped vanilla events, like the rest of the roster: the ravager set for the weight of the

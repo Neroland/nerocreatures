@@ -186,7 +186,11 @@ public class RogueAndroid extends AbstractAndroid {
                 this.getY() + this.getBbHeight() * 0.6D, this.getZ(), 24, 0.5D, 0.5D, 0.5D, 0.08D);
         level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(),
                 this.getY() + this.getBbHeight() * 0.6D, this.getZ(), 8, 0.3D, 0.3D, 0.3D, 0.01D);
+        //? if >=26.4 {
+        /*this.playSound(SoundEvents.GLASS.breakSound().orElseThrow().value(), 1.0F, 0.7F);
+        *///?} else {
         this.playSound(SoundEvents.GLASS_BREAK, 1.0F, 0.7F);
+        //?}
     }
 
     /**
