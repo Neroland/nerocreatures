@@ -12,6 +12,7 @@ import net.minecraft.server.MinecraftServer;
 
 import za.co.neroland.nerocreatures.budget.BudgetSampler;
 import za.co.neroland.nerocreatures.budget.CreatureBudget;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * {@code /nerocreatures budget}: how much server tick time NeroCreatures' creatures cost, per
@@ -41,7 +42,7 @@ final class BudgetCommand {
                 .then(Commands.literal("start")
                         .executes(ctx -> CreatureCommands.runSafely(ctx.getSource(), "budget start",
                                 () -> start(ctx.getSource(), CreatureBudget.DEFAULT_SECONDS)))
-                        .then(Commands.argument("seconds", IntegerArgumentType.integer(1, CreatureBudget.MAX_SECONDS))
+                        .then(Commands.argument("seconds", CommandArguments.integer(1, CreatureBudget.MAX_SECONDS))
                                 .executes(ctx -> CreatureCommands.runSafely(ctx.getSource(), "budget start",
                                         () -> start(ctx.getSource(), IntegerArgumentType.getInteger(ctx, "seconds"))))))
                 .then(Commands.literal("stop")

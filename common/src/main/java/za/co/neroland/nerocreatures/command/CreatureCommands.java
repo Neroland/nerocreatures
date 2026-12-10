@@ -47,6 +47,7 @@ import za.co.neroland.nerocreatures.spawn.CreatureCensus;
 import za.co.neroland.nerocreatures.spawn.CreatureSpawns;
 import za.co.neroland.nerocreatures.spawn.SpawnRule;
 import za.co.neroland.nerocreatures.telemetry.NeroCreaturesTelemetry;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * The {@code /nerocreatures} operator command tree — the server owner's view of, and lever on, the
@@ -156,13 +157,13 @@ public final class CreatureCommands {
                         .then(Commands.literal("tour")
                                 .executes(ctx -> runSafely(ctx.getSource(), "gallery tour",
                                         () -> CreatureGallery.tour(ctx.getSource(), 1)))
-                                .then(Commands.argument("stop", IntegerArgumentType.integer(1,
+                                .then(Commands.argument("stop", CommandArguments.integer(1,
                                                 za.co.neroland.nerocreatures.gallery.MenagerieLayout.TOUR.size()))
                                         .executes(ctx -> runSafely(ctx.getSource(), "gallery tour",
                                                 () -> CreatureGallery.tour(ctx.getSource(),
                                                         IntegerArgumentType.getInteger(ctx, "stop"))))))
                         .then(Commands.literal("demo")
-                                .then(Commands.argument("slot", StringArgumentType.word())
+                                .then(Commands.argument("slot", CommandArguments.word())
                                         .suggests((ctx, builder) -> {
                                             for (za.co.neroland.nerocreatures.gallery.MenagerieLayout.Demo demo
                                                     : za.co.neroland.nerocreatures.gallery.MenagerieLayout.DEMOS) {
@@ -185,7 +186,7 @@ public final class CreatureCommands {
      * currently online.
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> playerArgument() {
-        return Commands.argument("player", StringArgumentType.string())
+        return Commands.argument("player", CommandArguments.string())
                 .suggests((ctx, builder) -> {
                     MinecraftServer server = ctx.getSource().getServer();
                     if (server != null) {
@@ -207,7 +208,7 @@ public final class CreatureCommands {
      * last argument of its subcommand.
      */
     private static RequiredArgumentBuilder<CommandSourceStack, String> bossArgument() {
-        return Commands.argument("boss", StringArgumentType.greedyString())
+        return Commands.argument("boss", CommandArguments.greedyString())
                 .suggests((ctx, builder) -> {
                     String prefix = builder.getRemaining().toLowerCase(Locale.ROOT);
                     for (Identifier id : BossSummons.bossIds()) {
