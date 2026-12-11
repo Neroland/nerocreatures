@@ -10,8 +10,11 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 //? if >=1.20.5 {
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+//?}
+//? if >=1.20.5 <26.4 {
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-//?} else {
+//?}
+//? if <1.20.5 {
 /*import net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent;
 import net.neoforged.neoforge.event.TickEvent;
 *///?}
@@ -75,13 +78,12 @@ public final class NeoForgeClientSetup {
             }
         });
         *///?}
-        //? if >=1.20.5 {
+        //? if >=26.4 {
+        /*modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterHudLayersEvent event) ->
+                event.registerAboveAll(ScannerHud.LAYER_ID, graphics -> ScannerHud.render(graphics)));
+        *///?} else if >=1.20.5 {
         modEventBus.addListener((RegisterGuiLayersEvent event) ->
-                //? if >=26.4 {
-                /*event.registerAboveAll(ScannerHud.LAYER_ID, graphics -> ScannerHud.render(graphics)));
-                *///?} else {
                 event.registerAboveAll(ScannerHud.LAYER_ID, (graphics, delta) -> ScannerHud.render(graphics)));
-                //?}
         //?} else {
         /*modEventBus.addListener((RegisterGuiOverlaysEvent event) ->
                 event.registerAboveAll(ScannerHud.LAYER_ID,
