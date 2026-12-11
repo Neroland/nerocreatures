@@ -143,12 +143,11 @@ public final class CreatureCommands {
                 .then(Commands.literal("telemetry-test")
                         .executes(ctx -> runSafely(ctx.getSource(), "telemetry-test",
                                 () -> telemetryTest(ctx.getSource()))))
-                // Creative-only showcase scene. The extra `requires` keeps it off a non-player
-                // source's tab-completion entirely; the creative check itself lives in the body,
-                // because a `requires` predicate is evaluated when the tree is sent to the client
-                // rather than when the command runs.
+                // Creative-only showcase scene. The player and creative checks both live in the body
+                // (CreatureGallery.requireCreativePlayer): Minecraft 26.4 accepts only permission
+                // checks in `requires`, and a `requires` predicate is evaluated when the tree is sent
+                // to the client rather than when the command runs.
                 .then(Commands.literal("gallery")
-                        .requires(src -> src.getPlayer() != null)
                         .executes(ctx -> runSafely(ctx.getSource(), "gallery",
                                 () -> CreatureGallery.build(ctx.getSource())))
                         .then(Commands.literal("grid")

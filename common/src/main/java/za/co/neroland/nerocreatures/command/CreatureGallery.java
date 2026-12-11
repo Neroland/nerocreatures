@@ -22,9 +22,10 @@ import za.co.neroland.nerocreatures.gallery.MenagerieLayout;
  * with signs and demo plates, a mount paddock, a trait wall, a boss hall, working rows of every block
  * and gear item), the compact {@code grid}, the {@code tour}, single {@code demo}s and {@code clear}.
  *
- * <p>Player-only and creative-only: the {@code /nerocreatures} tree's permission level, a
- * {@code requires} clause that rejects anything but a player, and a creative check in the body (a
- * {@code requires} predicate is evaluated when the tree is sent to the client, not when it runs).
+ * <p>Player-only and creative-only: the {@code /nerocreatures} tree's permission level, then a player
+ * and creative check in the body of every subcommand (a {@code requires} predicate is evaluated when
+ * the tree is sent to the client, not when it runs, and Minecraft 26.4 accepts only permission checks
+ * there).
  *
  * <p><b>Writes no player data.</b> Every display is created without {@code finalizeSpawn} (no boss
  * fight, bar, contribution row, cooldown or push), is never tamed or owned, and is tagged
