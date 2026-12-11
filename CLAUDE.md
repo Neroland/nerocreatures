@@ -283,10 +283,10 @@
 
 ## Build & verify
 
-- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.3:build` or all 57
+- Build the cells with the Gradle wrapper, e.g. `./gradlew :fabric:26.4:build` or all 57
   (`:<loader>:<mc>:build` for each loader × MC version, as in `.github/workflows/publish.yml`). Never run a
   plain root `build`.
-- Static analysis: `./gradlew :fabric:26.3:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
+- Static analysis: `./gradlew :fabric:26.4:ecjCheck` (the VS Code Problems panel, via `tools/ecj.prefs`).
   The task only FAILS on errors.
 - Tests: `./gradlew :neoforge:26.3:test :neoforge:1.21.1:test` (JUnit, sources in `common/src/test/java`; other cells compile but skip them). The checked-in stonecutter state is 26.3 — write 26.3 code live and wrap older behaviour in `//? if <26.3`.
 - A Cowork agent sandbox cannot decompile Minecraft — run builds natively (or via the local gradle MCP)

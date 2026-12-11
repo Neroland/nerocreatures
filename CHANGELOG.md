@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   change: the ids `nerocreatures:trophy_plaque` and `nerocreatures:plasma_cell`, their recipes, loot and tags stay
   the same, so existing worlds keep their blocks and items. The wiki, quest text and store pages use the new names.
 - Dependencies: Neroland Core 1.32.1.
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [0.12.3] - 2026-12-11
 

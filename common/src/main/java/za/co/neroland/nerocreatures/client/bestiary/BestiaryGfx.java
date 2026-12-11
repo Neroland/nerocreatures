@@ -49,10 +49,10 @@ public final class BestiaryGfx {
     public static void blit(GuiGraphicsExtractor graphics, Identifier texture, int x, int y, int u, int v, int w, int h,
             int texW, int texH) {
         //? if >=26.4 {
-        /*graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, x, y, u, v, w, h, texW, texH);
-        *///?} else if >=1.21.6 {
-        graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, texW, texH);
-        //?} else if >=1.21.2 {
+        graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, x, y, u, v, w, h, texW, texH);
+        //?} else if >=1.21.6 {
+        /*graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, texW, texH);
+        *///?} else if >=1.21.2 {
         /*graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, texture, x, y, u, v, w, h, texW, texH);
         *///?} else {
         /*graphics.blit(texture, x, y, u, v, w, h, texW, texH);
@@ -66,12 +66,12 @@ public final class BestiaryGfx {
             return;
         }
         //? if >=26.4 {
-        /*graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, x, y, u, v, w, h, rw, rh,
+        graphics.blit(net.minecraft.client.gui.GuiPipeline.TEXTURED, texture, x, y, u, v, w, h, rw, rh,
                 texW, texH);
-        *///?} else if >=1.21.6 {
-        graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, rw, rh,
+        //?} else if >=1.21.6 {
+        /*graphics.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, w, h, rw, rh,
                 texW, texH);
-        //?} else if >=1.21.2 {
+        *///?} else if >=1.21.2 {
         /*graphics.blit(net.minecraft.client.renderer.RenderType::guiTextured, texture, x, y, u, v, w, h, rw, rh, texW,
                 texH);
         *///?} else {
@@ -158,12 +158,12 @@ public final class BestiaryGfx {
         net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(graphics, (x0 + x1) / 2.0F,
                 centreY, scale, translation, rotation, pitch, entity);
         //?} else if >=1.20.2 {
-        net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(graphics, (x0 + x1) / 2.0F,
+        /^net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(graphics, (x0 + x1) / 2.0F,
                 centreY, Math.max(1, Math.round(scale)), translation, rotation, pitch, entity);
-        //?} else {
-        net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(graphics, (x0 + x1) / 2,
+        ^///?} else {
+        /^net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventory(graphics, (x0 + x1) / 2,
                 feetY, Math.max(1, Math.round(scale)), rotation, pitch, entity);
-        //?}
+        ^///?}
         graphics.disableScissor();
         saved.restore(entity);
         *///?}

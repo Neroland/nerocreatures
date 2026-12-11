@@ -33,7 +33,7 @@ public abstract class AbstractAndroid extends NeroCreatureEntity implements Enem
      * unambiguous: an android can still be slowed, weakened or set alight.
      */
     //? if >=26.4 {
-    /*// 26.4 made canBeAffected final; addEffect and forceAddEffect are the remaining ways in.
+    // 26.4 made canBeAffected final; addEffect and forceAddEffect are the remaining ways in.
     @Override
     public boolean addEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
         return !immuneTo(effect) && super.addEffect(effect, source);
@@ -51,8 +51,8 @@ public abstract class AbstractAndroid extends NeroCreatureEntity implements Enem
                 || effect.getEffect().is(MobEffects.WITHER)
                 || effect.getEffect().is(MobEffects.HUNGER);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean canBeAffected(MobEffectInstance effect) {
         if (effect.getEffect().is(MobEffects.POISON)
                 || effect.getEffect().is(MobEffects.WITHER)
@@ -61,7 +61,7 @@ public abstract class AbstractAndroid extends NeroCreatureEntity implements Enem
         }
         return super.canBeAffected(effect);
     }
-    //?}
+    *///?}
 
     // --- Sounds -------------------------------------------------------------
     // Mapped vanilla events: the copper golem's servo set is the closest thing vanilla has to a

@@ -13,10 +13,10 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -52,10 +52,10 @@ public class TerrariumBlock extends HabitatBlock {
     /** Registration properties without the id: reinforced glass, blast-proof so a capture is never lost. */
     public static BlockBehaviour.Properties terrariumProperties() {
         //? if >=26.4 {
-        /*return BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(1.5F, 1200.0F).sound(BlockSoundSets.GLASS)
-        *///?} else {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(1.5F, 1200.0F).sound(SoundType.GLASS)
-        //?}
+        return BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(1.5F, 1200.0F).sound(BlockSoundSets.GLASS)
+        //?} else {
+        /*return BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(1.5F, 1200.0F).sound(SoundType.GLASS)
+        *///?}
                 .noOcclusion();
     }
 

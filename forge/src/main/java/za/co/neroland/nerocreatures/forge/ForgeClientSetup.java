@@ -12,8 +12,8 @@ import net.minecraftforge.client.event.AddGuiOverlayLayersEvent;
 import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 //? if <26.4 {
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
-//?}
+/*import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+*///?}
 import net.minecraftforge.event.TickEvent;
 //? if <1.21.6 {
 /*import net.minecraftforge.common.MinecraftForge;
@@ -47,7 +47,7 @@ public final class ForgeClientSetup {
     // is /ncgallery, NOT /nerocreatures — a client root sharing the server root's name shadows
     // the server subtree (see GalleryCaptureHarness).
     //? if >=26.4 {
-    /*// 26.4: renderers and particle providers are client registries with no Forge register event; they are
+    // 26.4: renderers and particle providers are client registries with no Forge register event; they are
     // added in client setup, which needs the mod bus group.
     public static void init(net.minecraftforge.eventbus.api.bus.BusGroup modBus) {
         net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent.getBus(modBus)
@@ -58,8 +58,8 @@ public final class ForgeClientSetup {
         AddGuiOverlayLayersEvent.BUS.addListener(ForgeClientSetup::onAddGuiLayers);
         ClientBestiary.install();
     }
-    *///?} else if >=1.21.9 {
-    public static void init() {
+    //?} else if >=1.21.9 {
+    /*public static void init() {
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
         TickEvent.ClientTickEvent.Post.BUS.addListener(ForgeClientSetup::onClientTick);
         RegisterClientCommandsEvent.BUS.addListener(ForgeClientSetup::onRegisterClientCommands);
@@ -68,7 +68,7 @@ public final class ForgeClientSetup {
         RegisterParticleProvidersEvent.BUS.addListener(ForgeClientSetup::onRegisterParticles);
         ClientBestiary.install();
     }
-    //?} else if >=1.21.6 {
+    *///?} else if >=1.21.6 {
     /*// Forge 1.21.6 - 1.21.8: renderer registration is still a mod-bus event.
     public static void init(net.minecraftforge.eventbus.api.bus.BusGroup modBus) {
         EntityRenderersEvent.RegisterRenderers.getBus(modBus).addListener(ForgeClientSetup::onRegisterEntityRenderers);
@@ -118,7 +118,7 @@ public final class ForgeClientSetup {
     *///?}
 
     //? if >=26.4 {
-    /*private static void registerClientContent() {
+    private static void registerClientContent() {
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type,
@@ -185,22 +185,22 @@ public final class ForgeClientSetup {
             }
         }
     }
-    *///?} else {
+    //?} else {
 
-    /** The 16 custom particles: one sprite-set provider per type. */
+    /*/^* The 16 custom particles: one sprite-set provider per type. ^/
     private static void onRegisterParticles(RegisterParticleProvidersEvent event) {
         CreatureParticles.registerAll((type, id) ->
                 event.registerSpriteSet(type, sprites -> new CreatureParticle.Provider(sprites, id)));
     }
 
-    //?}
+    *///?}
 
     private static void onRegisterClientCommands(RegisterClientCommandsEvent event) {
         GalleryCaptureHarness.registerClientCommands(event.getDispatcher());
     }
 
     //? if <26.4 {
-    private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    /*private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type,
@@ -215,5 +215,5 @@ public final class ForgeClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);
     }
-    //?}
+    *///?}
 }

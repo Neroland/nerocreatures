@@ -277,11 +277,11 @@ public class RimeMatriarch extends NeroBossEntity {
                 this.pillarBases.tryAdd(base.asLong());
                 wanted--;
                 //? if >=26.4 {
-                /*level.playSound(null, base, SoundEvents.GLASS.breakSound().orElseThrow().value(),
+                level.playSound(null, base, SoundEvents.GLASS.breakSound().orElseThrow().value(),
                         SoundSource.HOSTILE, 0.8F, 1.6F);
-                *///?} else {
-                level.playSound(null, base, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 0.8F, 1.6F);
-                //?}
+                //?} else {
+                /*level.playSound(null, base, SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 0.8F, 1.6F);
+                *///?}
             }
         }
         if (anyDenied || anyAllowed) {
@@ -608,11 +608,11 @@ public class RimeMatriarch extends NeroBossEntity {
             for (double d = 1.0D; d < drawn; d += 1.5D) {
                 Vec3 p = from.add(dir.scale(d));
                 //? if >=26.4 {
-                /*level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM,
+                level.sendParticles(new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM,
                         net.minecraft.world.item.Items.SNOWBALL), p.x, p.y, p.z, 1, 0.1D, 0.1D, 0.1D, 0.0D);
-                *///?} else {
-                level.sendParticles(ParticleTypes.ITEM_SNOWBALL, p.x, p.y, p.z, 1, 0.1D, 0.1D, 0.1D, 0.0D);
-                //?}
+                //?} else {
+                /*level.sendParticles(ParticleTypes.ITEM_SNOWBALL, p.x, p.y, p.z, 1, 0.1D, 0.1D, 0.1D, 0.0D);
+                *///?}
             }
             if (!pulse) {
                 return;
@@ -636,12 +636,12 @@ public class RimeMatriarch extends NeroBossEntity {
                     hit++;
                     if (player.canFreeze()) {
                         //? if >=26.4 {
-                        /*player.setTicksFrozen(Math.clamp(player.getTicksFrozen() + 40, 0,
+                        player.setTicksFrozen(Math.clamp(player.getTicksFrozen() + 40, 0,
                                 player.getTicksRequiredToFreeze() + 40));
-                        *///?} else {
-                        player.setTicksFrozen(Mth.clamp(player.getTicksFrozen() + 40, 0,
+                        //?} else {
+                        /*player.setTicksFrozen(Mth.clamp(player.getTicksFrozen() + 40, 0,
                                 player.getTicksRequiredToFreeze() + 40));
-                        //?}
+                        *///?}
                     }
                 }
             }

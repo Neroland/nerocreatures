@@ -184,10 +184,10 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
 
     protected void setStamina(int stamina) {
         //? if >=26.4 {
-        /*this.entityData.set(DATA_STAMINA, Math.clamp(stamina, 0, MAX_STAMINA));
-        *///?} else {
-        this.entityData.set(DATA_STAMINA, Mth.clamp(stamina, 0, MAX_STAMINA));
-        //?}
+        this.entityData.set(DATA_STAMINA, Math.clamp(stamina, 0, MAX_STAMINA));
+        //?} else {
+        /*this.entityData.set(DATA_STAMINA, Mth.clamp(stamina, 0, MAX_STAMINA));
+        *///?}
     }
 
     /** The ability's stamina cost after Thrifty. */
@@ -449,10 +449,10 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
     private void openPanniers(ServerPlayer player) {
         PannierContainer container = this.pannierContainer();
         //? if >=26.4 {
-        /*int rows = Math.clamp(container.getContainerSize() / 9, 1, 6);
-        *///?} else {
-        int rows = Mth.clamp(container.getContainerSize() / 9, 1, 6);
-        //?}
+        int rows = Math.clamp(container.getContainerSize() / 9, 1, 6);
+        //?} else {
+        /*int rows = Mth.clamp(container.getContainerSize() / 9, 1, 6);
+        *///?}
         MenuType<ChestMenu> type = switch (rows) {
             case 1 -> MenuType.GENERIC_9x1;
             case 2 -> MenuType.GENERIC_9x2;

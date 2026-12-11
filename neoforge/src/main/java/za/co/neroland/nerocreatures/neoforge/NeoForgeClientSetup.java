@@ -5,23 +5,23 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.bus.api.IEventBus;
 //? if <26.4 {
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+*///?}
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 //? if >=1.20.5 {
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 //?}
 //? if >=1.20.5 <26.4 {
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+*///?}
 //? if <1.20.5 {
 /*import net.neoforged.neoforge.client.event.RegisterGuiOverlaysEvent;
 import net.neoforged.neoforge.event.TickEvent;
 *///?}
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 //? if <26.4 {
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
-//?}
+/*import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+*///?}
 import net.neoforged.neoforge.common.NeoForge;
 
 import za.co.neroland.nerocreatures.client.ApexAltarRenderer;
@@ -46,11 +46,11 @@ public final class NeoForgeClientSetup {
 
     public static void init(IEventBus modEventBus) {
         //? if >=26.4 {
-        /*// 26.4: renderers and particle providers are client registries, filled through RegisterEvent.
+        // 26.4: renderers and particle providers are client registries, filled through RegisterEvent.
         modEventBus.addListener(NeoForgeClientSetup::onRegisterClient);
-        *///?} else {
-        modEventBus.addListener(NeoForgeClientSetup::onRegisterEntityRenderers);
-        //?}
+        //?} else {
+        /*modEventBus.addListener(NeoForgeClientSetup::onRegisterEntityRenderers);
+        *///?}
         // The screenshot harness: its per-tick pump on the game bus, and its own client-side command
         // tree. The root is /ncgallery, NOT /nerocreatures — a client root sharing the server root's
         // name shadows the server subtree (see GalleryCaptureHarness).
@@ -79,25 +79,25 @@ public final class NeoForgeClientSetup {
         });
         *///?}
         //? if >=26.4 {
-        /*modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterHudLayersEvent event) ->
+        modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterHudLayersEvent event) ->
                 event.registerAboveAll(ScannerHud.LAYER_ID, graphics -> ScannerHud.render(graphics)));
-        *///?} else if >=1.20.5 {
-        modEventBus.addListener((RegisterGuiLayersEvent event) ->
+        //?} else if >=1.20.5 {
+        /*modEventBus.addListener((RegisterGuiLayersEvent event) ->
                 event.registerAboveAll(ScannerHud.LAYER_ID, (graphics, delta) -> ScannerHud.render(graphics)));
-        //?} else {
+        *///?} else {
         /*modEventBus.addListener((RegisterGuiOverlaysEvent event) ->
                 event.registerAboveAll(ScannerHud.LAYER_ID,
                         (gui, graphics, delta, width, height) -> ScannerHud.render(graphics)));
         *///?}
         // The 16 custom particles: one sprite-set provider per type.
         //? if <26.4 {
-        modEventBus.addListener((RegisterParticleProvidersEvent event) -> CreatureParticles.registerAll((type, id) ->
+        /*modEventBus.addListener((RegisterParticleProvidersEvent event) -> CreatureParticles.registerAll((type, id) ->
                 event.registerSpriteSet(type, sprites -> new CreatureParticle.Provider(sprites, id))));
-        //?}
+        *///?}
     }
 
     //? if >=26.4 {
-    /*private static void onRegisterClient(net.neoforged.neoforge.registries.RegisterEvent event) {
+    private static void onRegisterClient(net.neoforged.neoforge.registries.RegisterEvent event) {
         event.register(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, helper ->
                 ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
                     @Override
@@ -132,8 +132,8 @@ public final class NeoForgeClientSetup {
                     net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider<T, S> provider) {
         helper.register(net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
     }
-    *///?} else {
-    private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    //?} else {
+    /*private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type,
@@ -148,5 +148,5 @@ public final class NeoForgeClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);
     }
-    //?}
+    *///?}
 }

@@ -45,10 +45,10 @@ public final class NeroCreaturesForge {
         // Client-only: renderers. Gated so the client classes never load on a dedicated server.
         if (FMLEnvironment.dist == Dist.CLIENT) {
             //? if >=26.4 {
-            /*ForgeClientSetup.init(modBus);
-            *///?} else if >=1.21.9 {
-            ForgeClientSetup.init();
-            //?} else {
+            ForgeClientSetup.init(modBus);
+            //?} else if >=1.21.9 {
+            /*ForgeClientSetup.init();
+            *///?} else {
             /*ForgeClientSetup.init(modBus);
             *///?}
         }

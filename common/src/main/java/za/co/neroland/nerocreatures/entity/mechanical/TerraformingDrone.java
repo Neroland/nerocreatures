@@ -461,7 +461,7 @@ public class TerraformingDrone extends NeroCreatureEntity implements OwnableEnti
 
     /** A machine: the effects that only make sense against something alive do not apply. */
     //? if >=26.4 {
-    /*// 26.4 made canBeAffected final; addEffect and forceAddEffect are the remaining ways in.
+    // 26.4 made canBeAffected final; addEffect and forceAddEffect are the remaining ways in.
     @Override
     public boolean addEffect(MobEffectInstance effect, net.minecraft.world.entity.Entity source) {
         return !immuneTo(effect) && super.addEffect(effect, source);
@@ -479,8 +479,8 @@ public class TerraformingDrone extends NeroCreatureEntity implements OwnableEnti
                 || effect.getEffect().is(MobEffects.WITHER)
                 || effect.getEffect().is(MobEffects.HUNGER);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean canBeAffected(MobEffectInstance effect) {
         if (effect.getEffect().is(MobEffects.POISON)
                 || effect.getEffect().is(MobEffects.WITHER)
@@ -489,7 +489,7 @@ public class TerraformingDrone extends NeroCreatureEntity implements OwnableEnti
         }
         return super.canBeAffected(effect);
     }
-    //?}
+    *///?}
 
     // --- persistence --------------------------------------------------------
 
