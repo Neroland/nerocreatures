@@ -204,7 +204,7 @@ public final class NeroCreaturesConfig {
 
     public static final ConfigValue<Boolean> STATIC_SWARM_DRAIN = SCHEMA.bool(
             "staticSwarmDrain", true, true,
-            "Static Swarms drain chargeable items (plasma cells, or items a mod registers) and thrown Static Jars disable machines. false = swarms only shock; jars do nothing.");
+            "Static Swarms drain chargeable items (plasma sacs, or items a mod registers) and thrown Static Jars disable machines. false = swarms only shock; jars do nothing.");
 
     public static final ConfigValue<Integer> STRATA_HOUND_RANGE = SCHEMA.intRange(
             "strataHoundRange", 24, 4, 48, true,

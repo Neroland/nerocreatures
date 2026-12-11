@@ -354,11 +354,11 @@ public class BloomSovereign extends NeroBossEntity {
             if (now - this.barkCueAt >= SovereignRules.BARK_CUE_TICKS || now < this.barkCueAt) {
                 this.barkCueAt = now;
                 //? if >=26.4 {
-                /*level.playSound(null, this.blockPosition(), SoundEvents.MOSS.breakSound().orElseThrow().value(),
+                level.playSound(null, this.blockPosition(), SoundEvents.MOSS.breakSound().orElseThrow().value(),
                         SoundSource.HOSTILE, 1.4F, 1.6F);
-                *///?} else {
-                level.playSound(null, this.blockPosition(), SoundEvents.MOSS_BREAK, SoundSource.HOSTILE, 1.4F, 1.6F);
-                //?}
+                //?} else {
+                /*level.playSound(null, this.blockPosition(), SoundEvents.MOSS_BREAK, SoundSource.HOSTILE, 1.4F, 1.6F);
+                *///?}
                 level.sendParticles(ModParticles.SPORE_PUFF.get(), this.getX(), this.getY() + 2.0D, this.getZ(),
                         8, 1.0D, 1.0D, 1.0D, 0.0D);
             }

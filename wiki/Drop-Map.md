@@ -23,7 +23,7 @@ item id.
 | Asteroid Worm | Worm Chitin | `nerocreatures:worm_chitin` | `neroland:materials/worm_chitin`, `neroland:highlight/materials` | Nerotech, Nerospace | Heavy casing plate: machine frames and hull sections that must survive pressure. |
 | Asteroid Worm | Ore Slurry | `nerocreatures:ore_slurry` | `c:dusts/ore_slurry`, `neroland:materials/ore_slurry`, `neroland:highlight/materials` | Nerotech, any ore-processing mod | Half-digested rock: feeds a washer/centrifuge step for a random ore dust. The `c:dusts` membership is what makes it work in third-party processing chains. |
 | Crystal Golem | Refined Crystal | `nerocreatures:refined_crystal` | `c:gems/refined_crystal`, `neroland:materials/refined_crystal`, `neroland:highlight/materials` | Nerotech, Nerospace, NeroSecurity | Optics: lenses, sensors, laser and scanner cores. `c:gems` gives external mods a drop-in gem. |
-| Plasma Slime | Plasma Cell | `nerocreatures:plasma_cell` | `neroland:materials/plasma_cell`, `neroland:highlight/materials` | Nerotech, NeroCreatures (Xertz Forager taming, Drone Shell) | Portable charge: energy-storage components; also the taming reagent for the Xertz Forager and part of the Terraforming Drone Shell. |
+| Plasma Slime | Plasma Sac | `nerocreatures:plasma_cell` | `neroland:materials/plasma_cell`, `neroland:highlight/materials` | Nerotech, NeroCreatures (Xertz Forager taming, Drone Shell) | Portable charge: energy-storage components; also the taming reagent for the Xertz Forager and part of the Terraforming Drone Shell. |
 | Space Pirate | Contraband | `nerocreatures:contraband` | `neroland:materials/contraband`, `neroland:highlight/materials` | NeroEconomy, NeroFactions | Not a crafting input: a sell-only trade good, and a reputation lever with the factions that want it back. |
 | Rogue Android | Salvaged Circuitry | `nerocreatures:salvaged_circuitry` | `neroland:materials/salvaged_circuitry`, `neroland:highlight/materials` | Nerotech, NeroLogistics, NeroSecurity, NeroCreatures (Drone Shell) | General electronics: control boards, logic units, terminal parts. The workhorse drop. |
 | Rogue Android (heavy frame only) | Android Core | `nerocreatures:android_core` | `neroland:materials/android_core`, `neroland:highlight/materials` | Nerotech, NeroColonies, NeroCreatures (Drone Shell) | Rare automation brain: autocrafters, colony managers, anything that needs to "decide". Stacks to 16 — it is meant to feel scarce. |
@@ -45,14 +45,14 @@ item id.
 | Shardback | Mirror Scale | `nerocreatures:mirror_scale` | `neroland:materials/mirror_scale`, `neroland:highlight/materials` | NeroCreatures (Mirror Shield; Facet Colossus sigil), Nerotech, Nerospace | Reflective plating: solar mirrors and beam relays. |
 | Gravity Leech | Graviton Node | `nerocreatures:graviton_node` | `neroland:materials/graviton_node`, `neroland:highlight/materials` | NeroCreatures (Graviton Boots), Nerospace, Nerotech | Gravity reagent: controlled low gravity in gear; anti-grav lifts and low-g suit parts elsewhere. |
 | Magnet Crab | Iron Nugget (vanilla) + its stolen shell | `minecraft:iron_nugget` | — | — | Vanilla; stolen metal is always returned on death. |
-| Static Swarm (bottled) | Static Jar | `nerocreatures:static_jar` | `neroland:materials/static_jar`, `neroland:highlight/tools` | NeroCreatures (thrown anti-machine tool; 2 Plasma Cells with a redstone), Nerotech, Nerospace | A bottled charge: disables machines when thrown; EMP/capacitor reagent elsewhere. |
-| Pirate Captain | Captain's Ledger | `nerocreatures:captains_ledger` | `nerocreatures:treasure_maps`, `neroland:quest/treasure_maps`, `neroland:highlight/tools` | NeroCreatures (opens a pirate stash; Trophy Plaque display), NeroQuests, structure mods | Marks one stash for the captain's killer; quest and structure hook. |
+| Static Swarm (bottled) | Static Jar | `nerocreatures:static_jar` | `neroland:materials/static_jar`, `neroland:highlight/tools` | NeroCreatures (thrown anti-machine tool; 2 Plasma Sacs with a redstone), Nerotech, Nerospace | A bottled charge: disables machines when thrown; EMP/capacitor reagent elsewhere. |
+| Pirate Captain | Captain's Ledger | `nerocreatures:captains_ledger` | `nerocreatures:treasure_maps`, `neroland:quest/treasure_maps`, `neroland:highlight/tools` | NeroCreatures (opens a pirate stash; Creature Plaque display), NeroQuests, structure mods | Marks one stash for the captain's killer; quest and structure hook. |
 | Void Manta | Leather (vanilla), Void Essence | `minecraft:leather`, `nerocreatures:void_essence` | see Void Essence | — | No new drop: Void Essence's second natural source after the Void Crawler. |
-| **Any planet boss** | Apex Trophy | `nerocreatures:apex_trophy` | `neroland:materials/apex_trophy`, `neroland:highlight/materials` | NeroCreatures (Trophy Plaque display), Nerotech (exotic recipes), NeroEconomy (high value) | The top of the ladder: proof of a boss kill, and the gating reagent for the ecosystem's most expensive recipes. Stacks to 8, because a trophy is meant to be counted rather than accumulated. |
-| Cinder Tyrant (always) | Tyrant Ember | `nerocreatures:tyrant_ember` | `neroland:materials/tyrant_ember`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Heat-gland Greaves from one ember; Trophy Plaque display), Nerotech | High-heat fuel / catalyst. Never a commodity (`neroeconomy:never_commodity`). |
-| Rime Matriarch | Matriarch Frostcore | `nerocreatures:matriarch_frostcore` | `neroland:materials/matriarch_frostcore`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Rime Flask; Trophy Plaque display), Nerotech, Nerospace | Cryogenic core: coolant and reactor cooling. Stacks to 16. |
+| **Any planet boss** | Apex Trophy | `nerocreatures:apex_trophy` | `neroland:materials/apex_trophy`, `neroland:highlight/materials` | NeroCreatures (Creature Plaque display), Nerotech (exotic recipes), NeroEconomy (high value) | The top of the ladder: proof of a boss kill, and the gating reagent for the ecosystem's most expensive recipes. Stacks to 8, because a trophy is meant to be counted rather than accumulated. |
+| Cinder Tyrant (always) | Tyrant Ember | `nerocreatures:tyrant_ember` | `neroland:materials/tyrant_ember`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Heat-gland Greaves from one ember; Creature Plaque display), Nerotech | High-heat fuel / catalyst. Never a commodity (`neroeconomy:never_commodity`). |
+| Rime Matriarch | Matriarch Frostcore | `nerocreatures:matriarch_frostcore` | `neroland:materials/matriarch_frostcore`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Rime Flask; Creature Plaque display), Nerotech, Nerospace | Cryogenic core: coolant and reactor cooling. Stacks to 16. |
 | Bloom Sovereign | Sovereign Seed | `nerocreatures:sovereign_seed` | `neroland:materials/sovereign_seed`, `neroland:highlight/materials`, `nerocreatures:drops/organic` | NeroCreatures (breaks down into 4 Bloom Hearts), NeroAgriculture | Growth catalyst / resource seed. Stacks to 16. |
-| Facet Colossus (always) | Colossus Facet | `nerocreatures:colossus_facet` | `neroland:materials/colossus_facet`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Mirror Shield from one facet; Trophy Plaque display), Nerotech, Nerospace | Optical focus: lasers and resonators. Never a commodity. |
+| Facet Colossus (always) | Colossus Facet | `nerocreatures:colossus_facet` | `neroland:materials/colossus_facet`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Mirror Shield from one facet; Creature Plaque display), Nerotech, Nerospace | Optical focus: lasers and resonators. Never a commodity. |
 | (crafted from habitat drops) | Boss sigils (4) | `nerocreatures:<boss>_sigil` | `nerocreatures:sigils`, `neroland:highlight/tools` | NeroCreatures (summon a boss at an [Apex Altar](Bosses.md#the-apex-altar)), NeroQuests | Not a drop. No sigil uses a boss signature drop. |
 
 ## Consumption inside NeroCreatures
@@ -65,19 +65,19 @@ their value even with no other Nero mod installed.
 | Drop | Spent on | How much | Consumed? |
 | ---- | -------- | -------- | --------- |
 | Stalker Sinew | Taming a **Glacite Wisp**; feeding a tamed one | 1 per attempt (1-in-3 tames); 1 per heal | Yes |
-| Plasma Cell | Taming a **Xertz Forager**; feeding a tamed one; crafting a Drone Shell | 1 per attempt / heal; 2 per shell | Yes |
+| Plasma Sac | Taming a **Xertz Forager**; feeding a tamed one; crafting a Drone Shell | 1 per attempt / heal; 2 per shell | Yes |
 | Salvaged Circuitry | Crafting a **Terraforming Drone Shell** | 3 per shell | Yes |
 | Android Core | Crafting a **Terraforming Drone Shell** | 1 per shell | Yes |
-| Static Jar | Thrown: disables machines for 5 s; or crafted with a redstone into 2 Plasma Cells | 1 per throw / craft | Yes |
+| Static Jar | Thrown: disables machines for 5 s; or crafted with a redstone into 2 Plasma Sacs | 1 per throw / craft | Yes |
 | Captain's Ledger | Opening its pirate stash | 1 | Yes |
-| Slag Carapace, Heat Gland, Plasma Cell; Rime Wool, Cryo Fang, Coolant Milk; Mossback Hide, Drifter Spores, Bloom Heart; Prism Antler, Mirror Scale, Refined Crystal | Crafting the four **boss sigils** ([Apex Altar](Bosses.md#the-apex-altar)) | 2 + 2 + 1 per sigil | Yes (the milk bucket comes back) |
-| Refined Crystal, Void Essence, Plasma Cell | Crafting an **Apex Altar** (with 4 obsidian) | 2, 1, 2 | Yes |
+| Slag Carapace, Heat Gland, Plasma Sac; Rime Wool, Cryo Fang, Coolant Milk; Mossback Hide, Drifter Spores, Bloom Heart; Prism Antler, Mirror Scale, Refined Crystal | Crafting the four **boss sigils** ([Apex Altar](Bosses.md#the-apex-altar)) | 2 + 2 + 1 per sigil | Yes (the milk bucket comes back) |
+| Refined Crystal, Void Essence, Plasma Sac | Crafting an **Apex Altar** (with 4 obsidian) | 2, 1, 2 | Yes |
 | Sovereign Seed | Breaking down into Bloom Hearts | 1 → 4 | Yes |
 | Graviton Node, Resonant Membrane, Lode Scute + Slag Carapace + Worm Chitin, Charged Sand + Void Essence, Heat Gland, Rime Wool + Cryo Fang, Coolant Milk, Bloom Heart, Mirror Scale | Crafting the nine [creature gear](Gear.md) items | see [Gear](Gear.md) | Yes (the milk bucket comes back) |
 | Matriarch Frostcore / Colossus Facet / Tyrant Ember | a Rime Flask (with a Glass Bottle) / a Mirror Shield / Heat-gland Greaves | 1 each | Yes |
 | Leviathan Barnacle | A [Capture Pod](Gear.md#capture-pod) (cheap recipe) | 1 per pod | Yes |
 | Lumen Dust, Resonant Membrane | [Habitat blocks](Habitat-Blocks.md): Incubator, Lure Beacon, Sonic Ward | per recipe | Yes |
-| Apex Trophy and every signature/boss drop | Shown on a [Trophy Plaque](Habitat-Blocks.md#trophy-plaque) (`#nerocreatures:trophies`) | 1, returned when taken down | No |
+| Apex Trophy and every signature/boss drop | Shown on a [Creature Plaque](Habitat-Blocks.md#creature-plaque) (`#nerocreatures:trophies`) | 1, returned when taken down | No |
 
 The reagent is consumed on a *failed* taming attempt as well as a successful one — but never when
 the attempt is refused for being at the pet cap, which is checked first. See
@@ -113,7 +113,7 @@ table is a plain data file — a pack may override any of them without touching 
 | Lunar Stalker | Stalker Sinew | 0–1 |
 | Asteroid Worm | Worm Chitin | 2–4 |
 | Asteroid Worm | Ore Slurry | 1–3 |
-| Plasma Slime | Plasma Cell | 0–1 |
+| Plasma Slime | Plasma Sac | 0–1 |
 | Crystal Golem | Refined Crystal | 1–3 |
 | Space Pirate | Contraband | 0–2 |
 | Space Pirate | its own worn gear | 6% per equipped slot |
@@ -125,12 +125,12 @@ table is a plain data file — a pack may override any of them without touching 
 | Terraforming Drone | its own Drone Shell | 1 |
 | Cinder Tyrant | Apex Trophy | 1 |
 | Cinder Tyrant | Refined Crystal | 6–12 |
-| Cinder Tyrant | Plasma Cell | 4–8 |
+| Cinder Tyrant | Plasma Sac | 4–8 |
 | Cinder Tyrant | Void Essence | 1–3, at 50% |
 | Cinder Tyrant | Tyrant Ember | 1 |
 | Rime Matriarch | Apex Trophy 1, Matriarch Frostcore 1–2, Refined Crystal 4–8 | altar-summoned only |
 | Bloom Sovereign | Apex Trophy 1, Sovereign Seed 1–2, Refined Crystal 4–8 | altar-summoned only (her pods drop nothing) |
-| Facet Colossus | Apex Trophy 1, Colossus Facet 1, Refined Crystal 6–12, Plasma Cell 4–8 | altar-summoned only |
+| Facet Colossus | Apex Trophy 1, Colossus Facet 1, Refined Crystal 6–12, Plasma Sac 4–8 | altar-summoned only |
 | Lumen Moth | Lumen Dust | 0–2 |
 | Echo Shrike | Resonant Membrane | 0–2 |
 | Lode Tortoise | Lode Scute | 0–1 |
@@ -151,19 +151,19 @@ table is a plain data file — a pack may override any of them without touching 
 | Shardback | Mirror Scale | 0–2 |
 | Magnet Crab | Iron Nugget | 1–3 (plus everything in its shell) |
 | Gravity Leech | Graviton Node | 0–2 |
-| Cache Mimic | Contraband 2–4, Salvaged Circuitry 2–4, Plasma Cell 1–2, Iron Ingot 3–6, Gold Ingot 1–3 | all guaranteed, player kills only |
+| Cache Mimic | Contraband 2–4, Salvaged Circuitry 2–4, Plasma Sac 1–2, Iron Ingot 3–6, Gold Ingot 1–3 | all guaranteed, player kills only |
 | Cache Mimic | Android Core 1 at 35%, Diamond 1 at 20% | player kills only |
-| Static Swarm | Redstone 1–3, Glowstone Dust 0–2, Plasma Cell 1 at 25% | (bottling: 1 Static Jar) |
+| Static Swarm | Redstone 1–3, Glowstone Dust 0–2, Plasma Sac 1 at 25% | (bottling: 1 Static Jar) |
 | Scrap Hulk | Salvaged Circuitry 6–12, Android Core 1–2, Iron Ingot 4–8 | +1 circuitry per shed part (up to 3) |
 | Pirate Captain | Contraband 2–5, Gold Ingot 1–3 | (+ the Captain's Ledger, to the killer only) |
-| Pirate stash (ledger) | Contraband 4–8, Gold Ingot 3–7, Plasma Cell 1–3, Salvaged Circuitry 2–5, Emerald 1–4; Android Core 25%, Diamond 30% | `nerocreatures:gameplay/pirate_stash` |
+| Pirate stash (ledger) | Contraband 4–8, Gold Ingot 3–7, Plasma Sac 1–3, Salvaged Circuitry 2–5, Emerald 1–4; Android Core 25%, Diamond 30% | `nerocreatures:gameplay/pirate_stash` |
 | Void Manta | Leather 0–2, Void Essence 0–1 | |
 
 Lode Tortoise **nodules** are not loot: they are harvested from a living tortoise and yield vanilla
 coal, raw copper, iron or gold nuggets, redstone, lapis, diamond or emerald, capped by
 `maxNodulesPerHarvest`. Alpha Echo Shrikes, Dust Devils, Magma Waders, Frost Lurkers, Bloom Hosts and Shardbacks
 drop 3, 4, 3, 3, 2 and 3 extra of their signature drop; alpha Gravity Leeches 3 Graviton Nodes, alpha
-Cache Mimics 1 Android Core and alpha Static Swarms 3 Plasma Cells (see [Alphas](Alphas.md)). The
+Cache Mimics 1 Android Core and alpha Static Swarms 3 Plasma Sacs (see [Alphas](Alphas.md)). The
 Scrap Hulk and the Pirate Captain are elites and never alphas.
 
 The two pets drop **nothing**, deliberately: a tameable that pays out would turn a companion into a
@@ -185,7 +185,7 @@ are code rather than loot conditions, and both are scaled by `dropRateMultiplier
 | -------- | ---- | ----- |
 | Crystal Golem | Killed by a player holding a `#minecraft:pickaxes` item | +1–3 Refined Crystal |
 | Rogue Android | Killed during its shield-break stagger window by damage that is **not** in `#minecraft:is_fire` | +1 Salvaged Circuitry |
-| Any planet boss | Killed in a **summoned** fight, per participant, split by damage share | +1–2 Apex Trophy, +2–14 Refined Crystal, +2–10 Plasma Cell — the exact rule is on [Bosses](Bosses.md#the-contribution-reward-rule) |
+| Any planet boss | Killed in a **summoned** fight, per participant, split by damage share | +1–2 Apex Trophy, +2–14 Refined Crystal, +2–10 Plasma Sac — the exact rule is on [Bosses](Bosses.md#the-contribution-reward-rule) |
 
 **Why code and not a loot-table condition.** The obvious data-driven form of the pickaxe rule is
 `minecraft:match_tool`, but that condition reads the loot context's `tool` parameter — and the

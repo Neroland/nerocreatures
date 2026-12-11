@@ -51,7 +51,7 @@ import za.co.neroland.nerolandcore.worldgen.SpaceTags;
  * <p><b>Ability: drain.</b> Every {@value SwarmRules#PULSE_TICKS} ticks it pulls charge from items
  * in {@code #nerocreatures:chargeable} carried by up to {@value SwarmRules#MAX_PLAYERS} players within
  * {@value SwarmRules#DRAIN_RADIUS} blocks, at most {@value SwarmRules#MAX_UNITS_PER_PLAYER} unit per
- * player per pulse, through {@link ChargeDrain} (Core has no item-energy API: plasma cells are eaten,
+ * player per pulse, through {@link ChargeDrain} (Core has no item-energy API: plasma sacs are eaten,
  * registered handlers drain their own items, anything else is untouched). Each unit heals it. Gated by
  * {@code staticSwarmDrain} (items only, no world change, so the key alone); off, it only
  * shocks on contact.

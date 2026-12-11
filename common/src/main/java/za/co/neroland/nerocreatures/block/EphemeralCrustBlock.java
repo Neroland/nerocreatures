@@ -17,10 +17,10 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -133,10 +133,10 @@ public class EphemeralCrustBlock extends Block {
                 .mapColor(MapColor.COLOR_BLACK)
                 .strength(1.25F, 4.2F)
                 //? if >=26.4 {
-                /*.sound(BlockSoundSets.BASALT)
-                *///?} else {
-                .sound(SoundType.BASALT)
-                //?}
+                .sound(BlockSoundSets.BASALT)
+                //?} else {
+                /*.sound(SoundType.BASALT)
+                *///?}
                 .lightLevel(state -> state.getValue(VARIANT) == Variant.SLAG ? 3 : 0)
                 .pushReaction(immovable)
                 .randomTicks()

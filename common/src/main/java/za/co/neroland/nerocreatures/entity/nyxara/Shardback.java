@@ -145,11 +145,11 @@ public class Shardback extends NeroCreatureEntity implements Enemy {
     *///?}
         if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && this.fanBlocks(source)) {
             //? if >=26.4 {
-            /*level.playSound(null, this.blockPosition(), SoundEvents.AMETHYST_BLOCK.hitSound().orElseThrow().value(),
+            level.playSound(null, this.blockPosition(), SoundEvents.AMETHYST_BLOCK.hitSound().orElseThrow().value(),
                     SoundSource.HOSTILE, 1.0F, 1.2F);
-            *///?} else {
-            level.playSound(null, this.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.HOSTILE, 1.0F, 1.2F);
-            //?}
+            //?} else {
+            /*level.playSound(null, this.blockPosition(), SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.HOSTILE, 1.0F, 1.2F);
+            *///?}
             return false;
         }
         return super.hurtServer(level, source, amount);

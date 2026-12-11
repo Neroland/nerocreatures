@@ -7,8 +7,8 @@ any off-Earth surface (`neroland:space/planet_biomes`). The machines here are
 
 | Creature | Kind | Ability | Use to you | Drop |
 | -------- | ---- | ------- | ---------- | ---- |
-| Cache Mimic | Hostile, ambusher | A salvage crate (exactly one block, on the grid) until you touch or hit it: the lid splits open over 20 ticks and it bites. With no target for 30 seconds it settles back into a crate. | A loot piñata that bites: its table is a full salvage cache. | Contraband, Salvaged Circuitry, Plasma Cells, iron, gold; Android Core 35%, diamond 20% |
-| Static Swarm | Hostile, flyer | Every 2 seconds drains one charge from each of up to 3 players within 4 blocks (a Plasma Cell, or an item a mod registers) and heals itself; shocks on contact. | Bottle it: use a glass bottle on a swarm at half health or less to get a **Static Jar**. | Redstone, Glowstone Dust, Plasma Cell 25% |
+| Cache Mimic | Hostile, ambusher | A salvage crate (exactly one block, on the grid) until you touch or hit it: the lid splits open over 20 ticks and it bites. With no target for 30 seconds it settles back into a crate. | A loot piñata that bites: its table is a full salvage cache. | Contraband, Salvaged Circuitry, Plasma Sacs, iron, gold; Android Core 35%, diamond 20% |
+| Static Swarm | Hostile, flyer | Every 2 seconds drains one charge from each of up to 3 players within 4 blocks (a Plasma Sac, or an item a mod registers) and heals itself; shocks on contact. | Bottle it: use a glass bottle on a swarm at half health or less to get a **Static Jar**. | Redstone, Glowstone Dust, Plasma Sac 25% |
 | Scrap Hulk | Elite, never spawned by a rule | Assembles itself where three machines died within 8 blocks and 10 seconds. Sheds a part each health quarter (less armour); a telegraphed big-arm sweep hits up to 4 players. | A big salvage payout, and a reason to fight machines in the open. | Salvaged Circuitry 6–12 (+1 per shed part), Android Core 1–2, iron |
 | Pirate Captain | Elite humanoid | Arrives with two crew. Jet-dashes at a target 5–16 blocks away after a 12-tick nacelle flare; rallies up to 6 pirates within 16 blocks. | Kill it for the **Captain's Ledger**, a map to a pirate stash. | Contraband, gold, the ledger (to the killer) |
 
@@ -17,7 +17,7 @@ any off-Earth surface (`neroland:space/planet_biomes`). The machines here are
 Throw it (one per second). It flies like a thrown item and bursts where it lands: every mechanical
 creature within 5 blocks (Rogue Drones and Androids, Scrap Hulks; at most 12) is disabled for 5
 seconds. With `staticSwarmDrain` off the jar just shatters. A jar and a redstone dust also craft into
-2 Plasma Cells.
+2 Plasma Sacs.
 
 ## Captain's Ledger
 
@@ -31,7 +31,7 @@ structure mod may later place a real stash at the mark; the item will not change
 ## Details
 
 - **Chargeable items.** Core has no item-energy API yet, so a swarm drains only
-  `#nerocreatures:chargeable` items: a Plasma Cell loses one cell per unit. Another mod can register
+  `#nerocreatures:chargeable` items: each unit uses up one Plasma Sac. Another mod can register
   a handler for its own chargeable items; with none, other tagged items are left alone.
 - **Scrap Hulk assembly** is a world change gated by `scrapHulkAssembly`, `mobGriefing` and the
   loader's checks; at most one hulk per 64 blocks and 4 per dimension. Hulks never assemble from

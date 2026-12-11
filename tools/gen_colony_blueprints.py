@@ -29,7 +29,7 @@ The colony never tames, owns, deploys or tracks a creature here, and nothing her
 - the Feeding Trough is placed empty; an empty trough does nothing, and a filled one feeds only husbanded
   NeroCreatures livestock, with no player cause. It never holds anything about a player.
 
-Never placed: the Incubator (an egg in it is an ownership row), the Terrarium and Trophy Plaque (they hold a
+Never placed: the Incubator (an egg in it is an ownership row), the Terrarium and Creature Plaque (they hold a
 captured creature or a trophy), the Lure Beacon and Sonic Ward (they move creatures about), the Apex Altar
 (it summons a boss) and the Ephemeral Crust.
 

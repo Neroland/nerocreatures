@@ -21,7 +21,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import za.co.neroland.nerocreatures.NeroCreaturesCommon;
 
-/** The Trophy Plaque's one shown item. Items only; dropped when the plaque is broken. */
+/** The Creature Plaque's one shown item. Items only; dropped when the plaque is broken. */
 public class TrophyPlaqueBlockEntity extends HabitatBlockEntity implements HabitatDisplay {
 
     public static final Identifier ID = TrophyPlaqueBlock.ID;

@@ -1,7 +1,7 @@
 package za.co.neroland.nerocreatures.block;
 
 /**
- * Pure rules for the single-item display blocks (Trophy Plaque, and the Terrarium's pod hand-over):
+ * Pure rules for the single-item display blocks (Creature Plaque, and the Terrarium's pod hand-over):
  * <b>exactly one item, never a stack</b>. Use an accepted item on an empty block to put one in (one is
  * taken from the held stack, however large); use an empty hand on a full block to take it back. A full
  * block refuses another item rather than swapping, so nothing can be lost in a swap on a busy tick.

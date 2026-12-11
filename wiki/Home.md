@@ -39,7 +39,7 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 - [Traits](Traits.md) — the two traits every tameable carries, inheritance, and the Radiant morph.
 - [Mounts](Mounts.md) — taming, the Creature Saddle, riding, stamina and panniers.
 - [Habitat Blocks](Habitat-Blocks.md) — Nest, Feeding Trough, Incubator, Lure Beacon, Sonic Ward,
-  Terrarium and Trophy Plaque.
+  Terrarium and Creature Plaque.
 - [Livestock and Breeding](Livestock-and-Breeding.md) — breeding foods, eggs and hatchlings.
 - [Colony Menagerie](Colony-Menagerie.md) — the keeper's lodge NeroColonies (1.0.0 or later) can build: three
   levels of stalls, the Beastkeeper and Rancher trades, its pen and its morale bonus.

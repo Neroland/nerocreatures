@@ -265,7 +265,7 @@ class HabitatBlockRulesTest {
         assertTrue(NestRules.Home.decode("some_other_tag").isEmpty());
     }
 
-    // --- Trophy Plaque and Terrarium: one item ------------------------------------------------
+    // --- Creature Plaque and Terrarium: one item ------------------------------------------------
 
     @Test
     void displayHoldsExactlyOneItem() {

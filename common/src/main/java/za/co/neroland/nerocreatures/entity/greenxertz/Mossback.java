@@ -137,11 +137,11 @@ public class Mossback extends LivestockCreature implements HerdMember {
             level.playSound(null, grass, SoundEvents.BONE_MEAL_USE, SoundSource.NEUTRAL, 0.5F, 1.0F);
         } else {
             //? if >=26.4 {
-            /*level.playSound(null, grass, SoundEvents.GRASS.breakSound().orElseThrow().value(),
+            level.playSound(null, grass, SoundEvents.GRASS.breakSound().orElseThrow().value(),
                     SoundSource.NEUTRAL, 0.4F, 1.0F);
-            *///?} else {
-            level.playSound(null, grass, SoundEvents.GRASS_BREAK, SoundSource.NEUTRAL, 0.4F, 1.0F);
-            //?}
+            //?} else {
+            /*level.playSound(null, grass, SoundEvents.GRASS_BREAK, SoundSource.NEUTRAL, 0.4F, 1.0F);
+            *///?}
         }
     }
 

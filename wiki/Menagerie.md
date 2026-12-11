@@ -77,7 +77,7 @@ The Void Manta flies only where the dimension's gravity allows (in normal gravit
 ## Working blocks
 
 The Habitat Blocks bay holds one of every habitat block, real and usable: Nest, Feeding Trough,
-Incubator, Lure Beacon, Sonic Ward, Terrarium (holding a Lumen Moth), Trophy Plaque (holding an Apex
+Incubator, Lure Beacon, Sonic Ward, Terrarium (holding a Lumen Moth), Creature Plaque (holding an Apex
 Trophy) and the Apex Altar. They are placed **empty and unfuelled**, because a baited Lure Beacon would
 pull real spawns into the gallery and a stocked trough would breed passing livestock. Whatever you put
 in is yours, and `clear` empties the blocks without dropping anything. A sigil on the altar starts a

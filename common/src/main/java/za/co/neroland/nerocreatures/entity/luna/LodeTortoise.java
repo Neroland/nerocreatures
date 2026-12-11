@@ -261,10 +261,10 @@ public class LodeTortoise extends LivestockCreature implements HerdMember {
         }
         held.hurtAndBreak(1, player, hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND);
         //? if >=26.4 {
-        /*level.playSound(null, this.blockPosition(), SoundEvents.STONE.breakSound().orElseThrow().value(), SoundSource.NEUTRAL, 1.0F, 0.8F);
-        *///?} else {
-        level.playSound(null, this.blockPosition(), SoundEvents.STONE_BREAK, SoundSource.NEUTRAL, 1.0F, 0.8F);
-        //?}
+        level.playSound(null, this.blockPosition(), SoundEvents.STONE.breakSound().orElseThrow().value(), SoundSource.NEUTRAL, 1.0F, 0.8F);
+        //?} else {
+        /*level.playSound(null, this.blockPosition(), SoundEvents.STONE_BREAK, SoundSource.NEUTRAL, 1.0F, 0.8F);
+        *///?}
         this.markHusbanded();
         this.syncVisuals();
         return za.co.neroland.nerocreatures.bestiary.BestiaryProgress.noteHarvest(player, this, InteractionResult.SUCCESS_SERVER);

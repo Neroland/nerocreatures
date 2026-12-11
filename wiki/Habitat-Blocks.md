@@ -13,7 +13,7 @@ an owner. Craft them from the recipe book (each recipe unlocks when you pick up 
 | Lure Beacon | Pickaxe | Makes one species more likely to spawn nearby. |
 | Sonic Ward | Pickaxe | Keeps hostile NeroCreatures from spawning or walking in. |
 | Terrarium | Any | Shows one small captured creature. |
-| Trophy Plaque | Axe | Shows one trophy or signature drop. |
+| Creature Plaque | Axe | Shows one trophy or signature drop. |
 
 ## Nest
 
@@ -65,7 +65,7 @@ explosions, so a creature is never lost: empty it with a pod first. If a full Te
 other way (creative mode, a command, another mod's block breaker), its creature drops as a filled
 Capture Pod.
 
-## Trophy Plaque
+## Creature Plaque
 
 Use a trophy (`#nerocreatures:trophies`: the Apex Trophy, boss signature drops and the habitat drops)
 on an empty plaque to hang it; use it with an empty hand to take it down. One item, never a stack,

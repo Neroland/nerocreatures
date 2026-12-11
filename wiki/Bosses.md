@@ -32,7 +32,7 @@ signature drop and Refined Crystal (see each boss and the [Drop Map](Drop-Map.md
 | **Health** | 320, before `bossHpMultiplier` |
 | **Arena** | 32 blocks around wherever it arrived |
 | **Immune to** | fire and lava (it is made of slag), poison and wither |
-| **Drops** | [Apex Trophy](Drop-Map.md) ×1, [Tyrant Ember](Drop-Map.md) ×1, [Refined Crystal](Drop-Map.md) ×6–12, [Plasma Cell](Drop-Map.md) ×4–8, [Void Essence](Drop-Map.md) ×1–3 at 50% |
+| **Drops** | [Apex Trophy](Drop-Map.md) ×1, [Tyrant Ember](Drop-Map.md) ×1, [Refined Crystal](Drop-Map.md) ×6–12, [Plasma Sac](Drop-Map.md) ×4–8, [Void Essence](Drop-Map.md) ×1–3 at 50% |
 | **Sigil** | Cinder Tyrant Sigil ([Apex Altar](#the-apex-altar)) |
 | **Spawn egg** | `nerocreatures:cinder_tyrant_spawn_egg` |
 
@@ -120,7 +120,7 @@ every boss below, at its own arena radius.
 | | |
 | --- | --- |
 | **Health** | 380 · arena 28 blocks · armour 14 |
-| **Drops** | Apex Trophy ×1, [Colossus Facet](Drop-Map.md) ×1, Refined Crystal ×6–12, Plasma Cell ×4–8 |
+| **Drops** | Apex Trophy ×1, [Colossus Facet](Drop-Map.md) ×1, Refined Crystal ×6–12, Plasma Sac ×4–8 |
 | **Sigil** | Facet Colossus Sigil · altar only, no natural spawn |
 
 - **One lit facet**: of the six plates turning round it, only the **lit** one takes damage, and only
@@ -138,12 +138,12 @@ every boss below, at its own arena radius.
 
 ## The Apex Altar
 
-The altar is how a planned boss fight starts. Craft it (Refined Crystal, Void Essence, Plasma Cell
+The altar is how a planned boss fight starts. Craft it (Refined Crystal, Void Essence, Plasma Sac
 and obsidian), place it, and use a **boss sigil** on it.
 
 | Sigil | Recipe: top and bottom, left and right, centre | Summons |
 | --- | --- | --- |
-| Cinder Tyrant Sigil | Slag Carapace, Heat Gland, Plasma Cell | Cinder Tyrant |
+| Cinder Tyrant Sigil | Slag Carapace, Heat Gland, Plasma Sac | Cinder Tyrant |
 | Rime Matriarch Sigil | Rime Wool, Cryo Fang, Coolant Milk | Rime Matriarch |
 | Bloom Sovereign Sigil | Mossback Hide, Drifter Spores, Bloom Heart | Bloom Sovereign |
 | Facet Colossus Sigil | Prism Antler, Mirror Scale, Refined Crystal | Facet Colossus |
@@ -215,9 +215,9 @@ Let `share` be a participant's damage divided by all damage recorded for that fi
 
 | Who | Gets |
 | --- | ---- |
-| **Every recorded participant** (including the summoner at zero damage) | 1 Apex Trophy, 2 Refined Crystal, 2 Plasma Cell — the **base share** |
+| **Every recorded participant** (including the summoner at zero damage) | 1 Apex Trophy, 2 Refined Crystal, 2 Plasma Sac — the **base share** |
 | `share` **below 5%** | the base share **and nothing more** |
-| `share` **at or above 5%** | the base share **plus** `round(share × 12)` Refined Crystal and `round(share × 8)` Plasma Cell |
+| `share` **at or above 5%** | the base share **plus** `round(share × 12)` Refined Crystal and `round(share × 8)` Plasma Sac |
 | `share` **at or above 25%** | all of the above **plus a second Apex Trophy** |
 
 Three things to note:
@@ -225,7 +225,7 @@ Three things to note:
 - **The 5% floor is the anti-leech rule.** Turning up is worth the base share; landing one arrow
   from the back of the room is not worth a boss's worth of materials.
 - **The pool is what the fight is worth, divided by who did the work.** Because the shares of
-  everyone above the floor sum to at most 1, twelve Refined Crystal and eight Plasma Cell is the
+  everyone above the floor sum to at most 1, twelve Refined Crystal and eight Plasma Sac is the
   most the scaled part can ever pay out in total, however many people turn up.
 - **The loot table still drops, in full, where the boss fell.** A summon only ever adds.
 

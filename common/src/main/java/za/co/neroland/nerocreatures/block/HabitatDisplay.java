@@ -3,7 +3,7 @@ package za.co.neroland.nerocreatures.block;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * What a habitat block shows above or on itself (Incubator egg, Terrarium creature, Trophy Plaque
+ * What a habitat block shows above or on itself (Incubator egg, Terrarium creature, Creature Plaque
  * trophy), read by the one shared block-entity renderer. Client-side values from synced data only.
  */
 public interface HabitatDisplay {

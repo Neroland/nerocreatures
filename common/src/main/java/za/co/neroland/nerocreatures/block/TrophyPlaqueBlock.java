@@ -15,10 +15,10 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -36,7 +36,7 @@ import za.co.neroland.nerolandcore.registry.BlockCodecs;
 import za.co.neroland.nerocreatures.NeroCreaturesCommon;
 
 /**
- * Trophy Plaque: a wall board that shows one creature or boss trophy ({@code #nerocreatures:trophies}).
+ * Creature Plaque: a wall board that shows one creature or boss trophy ({@code #nerocreatures:trophies}).
  * Use a trophy on an empty plaque to hang one; use it with an empty hand to take it down
  * ({@link DisplayRules}: exactly one item, never a stack, never a swap).
  */
@@ -61,10 +61,10 @@ public class TrophyPlaqueBlock extends HabitatBlock {
     /** Registration properties without the id (registration adds {@code .setId(key)}). */
     public static BlockBehaviour.Properties plaqueProperties() {
         //? if >=26.4 {
-        /*return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F, 3.0F).sound(BlockSoundSets.WOOD)
-        *///?} else {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F, 3.0F).sound(SoundType.WOOD)
-        //?}
+        return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F, 3.0F).sound(BlockSoundSets.WOOD)
+        //?} else {
+        /*return BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.0F, 3.0F).sound(SoundType.WOOD)
+        *///?}
                 .noOcclusion();
     }
 
