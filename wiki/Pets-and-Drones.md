@@ -17,7 +17,7 @@ afterwards — a pet in this mod is company and a small comfort, never a weapon.
 | **Theme** | Glacira — ice-lattice fauna | Greenxertz — quartz-forest critter |
 | **Biome tags** | `neroland:space/moon_biomes` (weight 12), `neroland:space/crystalline_biomes` (weight 6) | `neroland:space/crystalline_biomes` (weight 14) |
 | **Group size** | 1–2 | 1–3 |
-| **Tamed with** | [Stalker Sinew](Drop-Map.md) | [Plasma Cell](Drop-Map.md) |
+| **Tamed with** | [Stalker Sinew](Drop-Map.md) | [Plasma Sac](Drop-Map.md) |
 | **Health** | 12 | 16 |
 | **Perk** | Frost Cushion | Quartz Glow |
 | **Drops** | nothing | nothing |
@@ -82,7 +82,7 @@ you deploying a **Terraforming Drone Shell**.
 | | | |
 | --- | --- | --- |
 | Salvaged Circuitry | Iron Ingot | Salvaged Circuitry |
-| Plasma Cell | Android Core | Plasma Cell |
+| Plasma Sac | Android Core | Plasma Sac |
 | Iron Ingot | Salvaged Circuitry | Iron Ingot |
 
 The iron is `#c:ingots/iron`, so any mod's iron works. Everything else is a NeroCreatures drop — see

@@ -210,7 +210,7 @@ public final class ForgeClientSetup {
         });
         // The Apex Altar's floating sigil (culled; see ApexAltarRenderer).
         event.registerBlockEntityRenderer(ModBlockEntities.APEX_ALTAR.get(), ApexAltarRenderer::new);
-        // Incubator egg, Terrarium capture, Trophy Plaque trophy: one shared culled display renderer.
+        // Incubator egg, Terrarium capture, Creature Plaque trophy: one shared culled display renderer.
         event.registerBlockEntityRenderer(ModBlockEntities.INCUBATOR.get(), HabitatDisplayRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);

@@ -13,7 +13,7 @@ chapter stays hidden until Neroland Core's `nerolandcore:reached_orbit` gate is 
 | ----- | ------------ | ------- |
 | Pale Hunters | 4 Lunar Stalkers, 2 stalker sinew | — |
 | Crystal Clarity | a Crystal Golem, 4 refined crystal | Pale Hunters |
-| Jelly Logic | 6 Plasma Slimes, 2 plasma cells | Pale Hunters |
+| Jelly Logic | 6 Plasma Slimes, 2 plasma sacs | Pale Hunters |
 | New Friend | tame your first pet (`first_tame` gate) | Crystal Clarity |
 | First Contact | a Void Crawler, void essence | — |
 | Scrap Rights | 3 Rogue Drones, 4 salvaged circuitry | First Contact |

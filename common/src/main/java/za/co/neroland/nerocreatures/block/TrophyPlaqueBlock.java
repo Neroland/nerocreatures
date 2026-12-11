@@ -36,7 +36,7 @@ import za.co.neroland.nerolandcore.registry.BlockCodecs;
 import za.co.neroland.nerocreatures.NeroCreaturesCommon;
 
 /**
- * Trophy Plaque: a wall board that shows one creature or boss trophy ({@code #nerocreatures:trophies}).
+ * Creature Plaque: a wall board that shows one creature or boss trophy ({@code #nerocreatures:trophies}).
  * Use a trophy on an empty plaque to hang one; use it with an empty hand to take it down
  * ({@link DisplayRules}: exactly one item, never a stack, never a swap).
  */

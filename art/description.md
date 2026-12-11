@@ -10,7 +10,7 @@
 
 **Mobs across planets and dimensions, with drops that matter — a bestiary that supplies the whole ecosystem.**
 
-NeroCreatures is the **bestiary** mod of the Neroland ecosystem: hostile predators, resource-bearing neutrals, tameable alien pets, utility drones and multi-phase planet bosses that inhabit Nerospace planets, guard NeroRuins structures and fill NeroEvents invasions. Every creature is designed around its drops — void essence, hide and sinew, crystal, chitin, plasma cells, salvaged circuitry and android cores — deliberately wired into machines, armour, quests and the economy rather than existing for spectacle alone.
+NeroCreatures is the **bestiary** mod of the Neroland ecosystem: hostile predators, resource-bearing neutrals, tameable alien pets, utility drones and multi-phase planet bosses that inhabit Nerospace planets, guard NeroRuins structures and fill NeroEvents invasions. Every creature is designed around its drops — void essence, hide and sinew, crystal, chitin, plasma sacs, salvaged circuitry and android cores — deliberately wired into machines, armour, quests and the economy rather than existing for spectacle alone.
 
 Built on **Neroland Core**, so its shared materials, loot framework, progression tiering, `c:` material tags and space compat tags are shared with the rest of the lineup — so killing a creature always produces something useful downstream. *(Planned — in design; not yet released.)*
 
@@ -22,7 +22,7 @@ Built on **Neroland Core**, so its shared materials, loot framework, progression
 2. **Lunar Stalkers.** Pack-hunting hostiles on low-gravity moons that grow bolder at night and flank in groups. Their hide and sinew feed light armour (via Core material tags) and a tradeable **NeroEconomy** reagent.
 3. **Crystal Golems.** Slow, heavily-armoured neutrals that only retaliate — effectively walking resource nodes of refined crystal. Their drops feed power and tech crafting (**NeroPower / Nerotech**) and surface as high-value crystal for trade.
 4. **Asteroid Worms.** Large burrowing creatures in asteroid fields that surface to attack then submerge, drawn with a custom burrow/emerge behaviour. They drop chitin and ore-rich gut material for machines — and are a genuine hazard on mining routes.
-5. **Plasma Slimes.** Splitting energy creatures that divide when damaged and leave residual plasma; a crowd-control threat with an energy-damage aura. They drop plasma cells used as a fuel/power ingredient and make ideal invasion fodder.
+5. **Plasma Slimes.** Splitting energy creatures that divide when damaged and leave residual plasma; a crowd-control threat with an energy-damage aura. They drop plasma sacs used as a fuel/power ingredient and make ideal invasion fodder.
 6. **Space Pirates.** Humanoid NPC raiders — ranged and melee variants — who attack bases, convoys and stations and carry looted goods. They drop currency, gear and contraband, anchor **NeroEvents** Pirate Raids and give **NeroFactions** a hostile flavour.
 7. **Rogue Androids.** Malfunctioning mechanical units guarding wrecks and labs, from light drones to heavy combat frames with shield/armour mechanics. They drop salvageable circuitry and android cores for crafting.
 8. **Alien Pets & Terraforming Drones.** Tameable, non-hostile fauna that follow, defend and take commands, plus neutral utility drones that assist with terrain, planting and oxygen support — the constructive counterpart to the hostile machines.

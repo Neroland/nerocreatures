@@ -13,7 +13,7 @@ a fresh mutation instead).
 | Magnet Crab | Iron Nugget | egg |
 | Void Manta | Chorus Fruit | egg |
 | Glacite Wisp | Stalker Sinew | live |
-| Xertz Forager | Plasma Cell | live |
+| Xertz Forager | Plasma Sac | live |
 | Dune Loper | Beetroot | live |
 | Strata Hound | Bone | live |
 | Rime Yak | Sweet Berries | live |

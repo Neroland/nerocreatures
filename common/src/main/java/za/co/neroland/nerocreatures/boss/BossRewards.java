@@ -26,14 +26,14 @@ import za.co.neroland.nerocreatures.registry.ModItems;
  *       replaces the base drop; it only adds.</li>
  *   <li><b>Base share</b> — every recorded participant, including the summoner even at zero damage,
  *       gets {@value #BASE_TROPHIES} Apex Trophy, {@value #BASE_CRYSTAL} Refined Crystal and
- *       {@value #BASE_PLASMA} Plasma Cell. Turning up and being part of the fight is enough.</li>
+ *       {@value #BASE_PLASMA} Plasma Sac. Turning up and being part of the fight is enough.</li>
  *   <li><b>Participation floor</b> — a participant whose {@code share} is below
  *       {@value #PARTICIPATION_FLOOR} (5%) gets the base share <b>and nothing more</b>. This is the
  *       anti-leech rule: standing at the back and landing one arrow does not earn a boss's worth of
  *       materials.</li>
  *   <li><b>Scaled share</b> — a participant at or above the floor also gets
  *       {@code round(share × pool)} of each bonus material, where the pool is
- *       {@value #POOL_CRYSTAL} Refined Crystal and {@value #POOL_PLASMA} Plasma Cell. Because the
+ *       {@value #POOL_CRYSTAL} Refined Crystal and {@value #POOL_PLASMA} Plasma Sac. Because the
  *       shares of everyone above the floor sum to at most 1, the pool is what the fight is worth,
  *       divided by who did the work.</li>
  *   <li><b>Major share</b> — at or above {@value #MAJOR_SHARE} (25%) a participant gets one extra
@@ -68,13 +68,13 @@ public final class BossRewards {
     /** Refined Crystal every participant receives. */
     private static final int BASE_CRYSTAL = 2;
 
-    /** Plasma Cells every participant receives. */
+    /** Plasma Sacs every participant receives. */
     private static final int BASE_PLASMA = 2;
 
     /** Refined Crystal divided among the participants above the floor, by share. */
     private static final int POOL_CRYSTAL = 12;
 
-    /** Plasma Cells divided among the participants above the floor, by share. */
+    /** Plasma Sacs divided among the participants above the floor, by share. */
     private static final int POOL_PLASMA = 8;
 
     private BossRewards() {

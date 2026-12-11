@@ -80,7 +80,7 @@ species' breeding food and it pairs up **husbanded** livestock within 6 blocks (
 ## What is not in it, and why
 
 - **No Incubator.** An egg in an incubator is held in its owner's ownership row.
-- **No Terrarium or Trophy Plaque.** They hold a captured creature or a trophy someone put in.
+- **No Terrarium or Creature Plaque.** They hold a captured creature or a trophy someone put in.
 - **No Lure Beacon or Sonic Ward.** They draw creatures in or drive them off.
 - **No Apex Altar.** It summons a boss.
 

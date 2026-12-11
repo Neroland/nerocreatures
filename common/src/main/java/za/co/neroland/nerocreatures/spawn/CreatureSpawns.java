@@ -182,7 +182,7 @@ public final class CreatureSpawns {
 
         // Xertz Forager — the lush-world pet, and the only creature that shares the crystalline tag
         // with the golem and the slime without being a threat. Small herds, so a player looking for
-        // one has a reasonable chance of finding one before they run out of plasma cells.
+        // one has a reasonable chance of finding one before they run out of plasma sacs.
         register(SpawnRule.anyDimension("xertz_forager", ModEntities.XERTZ_FORAGER,
                 SpaceTags.CRYSTALLINE_BIOMES, 14, 1, 3));
 

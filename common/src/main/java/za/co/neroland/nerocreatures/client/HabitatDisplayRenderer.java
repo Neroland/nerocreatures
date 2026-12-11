@@ -34,7 +34,7 @@ import za.co.neroland.nerocreatures.block.HabitatDisplay;
 
 /**
  * One block-entity renderer for every habitat block that shows an item: the Incubator's egg, the
- * Terrarium's creature (its spawn egg until the art pass gives it a model) and the Trophy Plaque's trophy.
+ * Terrarium's creature (its spawn egg until the art pass gives it a model) and the Creature Plaque's trophy.
  * Where and how big comes from the block entity's {@link HabitatDisplay}.
  *
  * <p>Culled: {@link #shouldRender} draws only a block that shows something and is within

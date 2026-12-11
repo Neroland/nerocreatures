@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.4] - 2026-12-11
+
+### Changed
+
+- Display names: the Trophy Plaque is now the **Creature Plaque** (NeroTrophies has its own plaque), and the Plasma
+  Cell is now the **Plasma Sac** (NeroTech's fusion fuel is also called a Plasma Cell). Only the English names
+  change: the ids `nerocreatures:trophy_plaque` and `nerocreatures:plasma_cell`, their recipes, loot and tags stay
+  the same, so existing worlds keep their blocks and items. The wiki, quest text and store pages use the new names.
+- Dependencies: Neroland Core 1.32.1.
+
 ## [0.12.3] - 2026-12-11
 
 ### Fixed

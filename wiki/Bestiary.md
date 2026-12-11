@@ -127,7 +127,7 @@ trading hits a losing game; hit it during the window after a strike, before it d
 | **Biome tags** | `neroland:space/crystalline_biomes` (weight 20), `neroland:space/dark_biomes` (weight 8) |
 | **Group size** | 1–3 (crystalline), 1–2 (dark) |
 | **Light** | dark only (block light ≤ 7) for natural spawns |
-| **Drops** | [Plasma Cell](Drop-Map.md) ×0–1 |
+| **Drops** | [Plasma Sac](Drop-Map.md) ×0–1 |
 
 Two mechanics:
 
@@ -320,7 +320,7 @@ The second **tameable**, and the friendliest thing in the mod: a low four-legged
 quartz crest, sharing the crystal biomes with the Crystal Golem and the Plasma Slime without being a
 threat to anyone. Like the wisp it has no target goal.
 
-Feed it a **Plasma Cell** to tame it. Its crest lights up in the dark and lends its owner Night
+Feed it a **Plasma Sac** to tame it. Its crest lights up in the dark and lends its owner Night
 Vision — see [Pets & Drones](Pets-and-Drones.md).
 
 ---
@@ -363,7 +363,7 @@ the work cycle and the caps is on [Pets & Drones](Pets-and-Drones.md).
 | **Group size** | 1 (always alone) |
 | **Spawn weight** | 1 — and the weight is not what decides it |
 | **Light** | any |
-| **Drops** | [Apex Trophy](Drop-Map.md) ×1, [Refined Crystal](Drop-Map.md) ×6–12, [Plasma Cell](Drop-Map.md) ×4–8, [Void Essence](Drop-Map.md) ×1–3 at 50% |
+| **Drops** | [Apex Trophy](Drop-Map.md) ×1, [Refined Crystal](Drop-Map.md) ×6–12, [Plasma Sac](Drop-Map.md) ×4–8, [Void Essence](Drop-Map.md) ×1–3 at 50% |
 
 The mod's first **planet boss**: an Apex-tier three-phase fight with a boss bar, an arena it will not
 be kited out of, and a summon API that pays participants by how much they actually fought it. It is

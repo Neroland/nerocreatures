@@ -55,13 +55,13 @@ public final class NeroCreaturesFabricClient implements ClientModInitializer {
         // accessible by Fabric API's transitive access widener.
         //? if >=26.4 {
         /*blockEntityRenderer(ModBlockEntities.APEX_ALTAR.get(), ApexAltarRenderer::new);
-        // Incubator egg, Terrarium capture, Trophy Plaque trophy: one shared culled display renderer.
+        // Incubator egg, Terrarium capture, Creature Plaque trophy: one shared culled display renderer.
         blockEntityRenderer(ModBlockEntities.INCUBATOR.get(), HabitatDisplayRenderer::new);
         blockEntityRenderer(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
         blockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);
         *///?} else {
         BlockEntityRenderers.register(ModBlockEntities.APEX_ALTAR.get(), ApexAltarRenderer::new);
-        // Incubator egg, Terrarium capture, Trophy Plaque trophy: one shared culled display renderer.
+        // Incubator egg, Terrarium capture, Creature Plaque trophy: one shared culled display renderer.
         BlockEntityRenderers.register(ModBlockEntities.INCUBATOR.get(), HabitatDisplayRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);
