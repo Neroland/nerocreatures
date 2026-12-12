@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.5] - 2026-12-11
+
+### Fixed
+
+- Fabric 26.4: the game crashed while creating or loading a world, because the `/nerocreatures gallery` command used
+  a check that Minecraft 26.4 no longer accepts. The command now checks that it was run by a player when it runs;
+  operators still need permission level 2, and the gallery is still for players in creative mode only.
+
+### Changed
+
+- Dependencies: Neroland Core 1.33.0, NeoForge 26.4.0.19-beta, Forge 26.4-67.0.4.
+
 ## [0.12.4] - 2026-12-11
 
 ### Changed

@@ -3,7 +3,7 @@
 Player- and contributor-facing documentation for **NeroCreatures**, the creature layer of the
 Neroland sci-fi ecosystem. Built on **Neroland Core**.
 
-NeroCreatures requires **Neroland Core 1.30.0 or newer** (below 2.0). Minecraft 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge. The Forge 1.20.1 jar also supports legacy NeoForge 1.20.1. Minecraft 26.4 is supported on NeoForge, Fabric and Forge.
+NeroCreatures requires **Neroland Core 1.33.0 or newer** (below 2.0). Minecraft 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge. The Forge 1.20.1 jar also supports legacy NeoForge 1.20.1. Minecraft 26.4 is supported on NeoForge, Fabric and Forge.
 
 NeroCreatures populates the worlds other mods build: hostile fauna on the planets, neutral
 resource creatures, humanoid raiders, tameable companions, mounts, livestock and planet bosses. Its
