@@ -1,6 +1,14 @@
 {
   "prefix": "nerocreatures",
-  "origin": { "pos": [0.5, 200.0, 0.5], "yaw": 0.0, "pitch": 0.0 },
+  "origin": {
+    "pos": [
+      0.5,
+      200.0,
+      0.5
+    ],
+    "yaw": 0.0,
+    "pitch": 0.0
+  },
   "renderDistance": 12,
   "setup": [
     "gamerule advance_time false",
@@ -15,25 +23,110 @@
     "wait 20"
   ],
   "shots": [
-    { "slug": "cinder_tyrant_close", "commands": ["/nerocreatures gallery demo cinder_tyrant_p3"],
-      "camera": [-27.0, 202.28, -38.6], "yaw": 153.0, "pitch": 2.0, "settleTicks": 12 },
-    { "slug": "boss_hall_bloom_sovereign", "commands": [],
-      "camera": [12.5, 204.58, -31.0], "yaw": 180.0, "pitch": 10.9 },
-    { "slug": "glacira_pavilion", "commands": [],
-      "camera": [24.0, 203.88, 1.5], "yaw": -150.3, "pitch": 17.0 },
-    { "slug": "drift_leviathan", "commands": [],
-      "camera": [40.0, 201.0, 0.5], "yaw": -14.0, "pitch": -17.1 },
-    { "slug": "crystal_golem_close", "commands": ["/nerocreatures gallery demo crystal_golem"],
-      "camera": [-4.2, 201.13, 5.6], "yaw": 25.1, "pitch": 6.8, "settleTicks": 4 },
-    { "slug": "lunar_stalker_alpha", "commands": [],
-      "camera": [-49.0, 201.18, -2.5], "yaw": 180.0, "pitch": 7.3 },
-    { "slug": "radiant_trait_wall", "commands": [],
-      "camera": [27.5, 201.78, 32.0], "yaw": 180.0, "pitch": 6.0 },
-    { "slug": "saddled_void_mantas", "commands": [],
-      "camera": [28.5, 202.18, 37.0], "yaw": 0.0, "pitch": 11.3 },
-    { "slug": "habitat_blocks", "commands": [],
-      "camera": [-44.5, 201.78, 31.0], "yaw": 180.0, "pitch": 7.6 },
-    { "slug": "creature_gear", "commands": [],
-      "camera": [-45.5, 201.28, -30.0], "yaw": 0.0, "pitch": 7.9 }
+    {
+      "slug": "cinder_tyrant_close",
+      "commands": [
+        "/nerocreatures gallery demo cinder_tyrant_p3"
+      ],
+      "camera": [
+        -27.0,
+        202.28,
+        -38.6
+      ],
+      "yaw": 153.0,
+      "pitch": 2.0,
+      "settleTicks": 12
+    },
+    {
+      "slug": "bloom_sovereign_phases",
+      "commands": [],
+      "camera": [
+        12.5,
+        202.5,
+        -35.5
+      ],
+      "yaw": -180.0,
+      "pitch": 0.8
+    },
+    {
+      "slug": "crystal_golem_close",
+      "commands": [
+        "/nerocreatures gallery demo crystal_golem"
+      ],
+      "camera": [
+        -4.2,
+        201.13,
+        5.6
+      ],
+      "yaw": 25.1,
+      "pitch": 6.8,
+      "settleTicks": 4
+    },
+    {
+      "slug": "glacira_pavilion",
+      "commands": [],
+      "camera": [
+        30.0,
+        202.0,
+        -4.0
+      ],
+      "yaw": -180.0,
+      "pitch": 16.9
+    },
+    {
+      "slug": "drift_leviathan",
+      "commands": [],
+      "camera": [
+        36.0,
+        203.5,
+        2.5
+      ],
+      "yaw": -39.1,
+      "pitch": -7.6
+    },
+    {
+      "slug": "lunar_stalker_alpha",
+      "commands": [],
+      "camera": [
+        -49.0,
+        201.0,
+        -6.0
+      ],
+      "yaw": -180.0,
+      "pitch": 14.3
+    },
+    {
+      "slug": "radiant_trait_wall",
+      "commands": [],
+      "camera": [
+        28.5,
+        202.0,
+        28.5
+      ],
+      "yaw": -180.0,
+      "pitch": 9.6
+    },
+    {
+      "slug": "space_pirate_crew",
+      "commands": [],
+      "camera": [
+        12.5,
+        202.5,
+        -28.5
+      ],
+      "yaw": 0.0,
+      "pitch": 15.5
+    },
+    {
+      "slug": "deep_space_pavilion",
+      "commands": [],
+      "camera": [
+        -14.0,
+        201.5,
+        25.5
+      ],
+      "yaw": -180.0,
+      "pitch": 18.0
+    }
   ]
 }
