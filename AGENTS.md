@@ -30,8 +30,8 @@
   pen persistent (vanilla `setPersistenceRequired`, which `HusbandryRules.mayDespawn` already honours). The colony
   must never tame, own, deploy or track a creature: no `CreatureOwnershipState` row, no taming; penned livestock
   still count in `CreatureCensus`. `colony/PennedLivestockTagTest` checks the file.
-- Targets **MC 1.20 through 26.4** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
-  Forge has not released), and Fabric** → **57 cells** (1.21.8 also covers 1.21.7, 1.21.10 also covers
+- Targets **MC 1.20 through 26.4.1** (`mc_versions`) on **NeoForge (1.20.2+), MinecraftForge/Forge (all but 1.20.5, which
+  Forge has not released), and Fabric** → **60 cells** (1.21.8 also covers 1.21.7, 1.21.10 also covers
   1.21.9). **Java 25** for 26.x cells, **Java 21** for 1.20.5-1.21.x cells, **Java 17** for 1.20-1.20.4. Mappings = official Mojang names (26.x ships
   de-obfuscated; 1.21.x Fabric cells remap via Loom; no Parchment).
 
