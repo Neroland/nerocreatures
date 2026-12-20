@@ -41,6 +41,9 @@ final class SentryLogAppender extends AbstractAppender {
         }
         Throwable thrown = event.getThrown();
         if (thrown != null) {
+            if (NeroCreaturesTelemetry.isForeignStackDump(thrown, event.getLoggerName())) {
+                return;
+            }
             if (NeroCreaturesTelemetry.touchesNeroCreatures(thrown)) {
                 NeroCreaturesTelemetry.capture(thrown);
             }

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.8] - 2026-12-20
+
+### Fixed
+
+- Field Scanner: the scan ray no longer trusts a block hit that lies beyond its 8-block reach. With physics mods that
+  answer a ray in their own coordinate space (seen on NeoForge 1.21.1 with Sable / Create Aeronautics), such a hit
+  stretched the entity search box far past the ray, and another mod logged a stack trace on every scan tick. The
+  search now keeps to the ray, asks only for living entities, and gives up on a non-finite eye or look vector.
+
+### Changed
+
+- Built against Neroland Core 1.36.0.
+- Telemetry: a bare diagnostic "Stack trace" dump logged by another mod is no longer reported, even when
+  NeroCreatures code is on its stack. Real exceptions are reported as before.
+
 ## [0.12.7] - 2026-12-17
 
 ### Added

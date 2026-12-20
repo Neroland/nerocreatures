@@ -373,6 +373,27 @@ public final class NeroCreaturesTelemetry {
         return false;
     }
 
+    /**
+     * True for a bare diagnostic stack dump that another mod (or library) logged: a plain
+     * {@code Throwable} or {@code Exception} named "Stack trace", with no cause, written by a logger
+     * outside NeroCreatures. Such a dump marks a call site, not a failure; it shows our frames only
+     * because our code happened to call into the mod that logged it, so it is not reported.
+     */
+    static boolean isForeignStackDump(Throwable thrown, String loggerName) {
+        if (thrown == null || thrown.getCause() != null) {
+            return false;
+        }
+        Class<?> type = thrown.getClass();
+        if (type != Throwable.class && type != Exception.class) {
+            return false;
+        }
+        String message = thrown.getMessage();
+        if (message == null || !message.trim().equalsIgnoreCase("stack trace")) {
+            return false;
+        }
+        return loggerName == null || !loggerName.startsWith(PACKAGE_MARKER);
+    }
+
     /** Capture an exception already known to touch NeroCreatures code. */
     static void capture(Throwable t) {
         IScopes s = scopes;
