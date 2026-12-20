@@ -47,17 +47,23 @@ public final class ScanTargets {
     public static Target find(Player player) {
         Level level = player.level();
         Vec3 eye = player.getEyePosition();
-        Vec3 end = eye.add(player.getLookAngle().scale(BestiaryRules.SCAN_RANGE));
+        Vec3 look = player.getLookAngle();
+        if (!finite(eye) || !finite(look)) {
+            return Target.NONE;
+        }
+        Vec3 end = eye.add(look.scale(BestiaryRules.SCAN_RANGE));
         HitResult block = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
-        if (block.getType() != HitResult.Type.MISS) {
+        if (block.getType() != HitResult.Type.MISS && withinRange(eye, block.getLocation())) {
+            // A hit outside the ray's reach (another mod's clip answering in its own coordinate space,
+            // e.g. a physics sub-level) is ignored, so the sweep box below never grows past the ray.
             end = block.getLocation();
         }
         AABB sweep = new AABB(eye, end).inflate(1.0D + BestiaryRules.SCAN_INFLATE);
-        List<Entity> candidates = level.getEntities(player, sweep,
-                e -> e instanceof LivingEntity && e.isAlive() && !e.isSpectator() && !hidden(e));
+        List<LivingEntity> candidates = level.getEntitiesOfClass(LivingEntity.class, sweep,
+                e -> e != player && e.isAlive() && !e.isSpectator() && !hidden(e));
         Entity best = null;
         double bestDist = Double.MAX_VALUE;
-        for (Entity candidate : candidates) {
+        for (LivingEntity candidate : candidates) {
             AABB box = candidate.getBoundingBox().inflate(BestiaryRules.SCAN_INFLATE);
             double dist;
             if (box.contains(eye)) {
@@ -75,6 +81,19 @@ public final class ScanTargets {
             }
         }
         return classify(best);
+    }
+
+    /** True when {@code hit} lies on the scan ray's reach from {@code eye} (with a little slack). */
+    static boolean withinRange(Vec3 eye, Vec3 hit) {
+        if (!finite(hit)) {
+            return false;
+        }
+        double max = BestiaryRules.SCAN_RANGE + 0.5D;
+        return eye.distanceToSqr(hit) <= max * max;
+    }
+
+    private static boolean finite(Vec3 v) {
+        return Double.isFinite(v.x) && Double.isFinite(v.y) && Double.isFinite(v.z);
     }
 
     static Target classify(@Nullable Entity entity) {

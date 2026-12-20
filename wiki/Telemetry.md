@@ -14,7 +14,8 @@ When it is active, it sends:
 
 - **Unhandled exceptions that originate in NeroCreatures code.** The filter is by package: a crash
   in another mod, or in Minecraft itself, is not sent. If NeroCreatures is not in the stack trace, it
-  is not our bug and it is not our business.
+  is not our bug and it is not our business. A bare diagnostic "Stack trace" dump that another mod
+  logs is not sent either, even when NeroCreatures code is on its stack.
 - **Handled failures** the mod chose to report anyway — a command that threw, a link surface that
   failed — so an error that was survived is still visible as a defect.
 - A small amount of **timing data** on a 5% sample (the spawn sweep, boss phase transitions), to
