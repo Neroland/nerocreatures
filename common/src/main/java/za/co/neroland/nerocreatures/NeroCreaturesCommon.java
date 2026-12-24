@@ -153,5 +153,8 @@ public final class NeroCreaturesCommon {
         CreatureLinkModule.init();
         // 12. Map layers for a Neroland map consumer (Core map API): the viewer's own loaded creatures only.
         za.co.neroland.nerocreatures.map.CreatureMapLayers.register();
+        // 13. Nero Mods Demo: this mod's exhibit. Core's demo worlds exist on Minecraft 26.3 and newer.
+        //? if >=26.3
+        za.co.neroland.nerocreatures.demo.NeroCreaturesDemoModule.register();
     }
 }

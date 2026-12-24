@@ -596,6 +596,16 @@ public final class MenagerieLayout {
         return Optional.empty();
     }
 
+    /** The plate of a slot or boss pose as {dx, dz}: the inverse of {@link #plateAt}. */
+    public static Optional<int[]> plateOf(String suffix) {
+        Optional<Slot> slot = slot(suffix);
+        if (slot.isPresent()) {
+            return slot.get().isAlpha() ? Optional.empty()
+                    : Optional.of(new int[] {slot.get().plateX(), slot.get().plateZ()});
+        }
+        return bossPose(suffix).map(pose -> new int[] {pose.plateX(), pose.plateZ()});
+    }
+
     /** Every plate position as {dx, dz}. */
     public static List<int[]> plates() {
         List<int[]> out = new ArrayList<>();

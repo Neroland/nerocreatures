@@ -482,18 +482,18 @@ public final class MenagerieBuilder {
     /** One creature slot: floor dressing, plate, sign, stand, props and the exhibit. */
     private static boolean slot(W w, MenagerieLayout.Slot slot) {
         MenagerieLayout.Bay bay = MenagerieLayout.bay(slot.bay()).orElse(null);
-        if (bay == null) {
-            return false;
-        }
-        GalleryPalette p = GalleryPalette.of(bay.palette());
-        MenagerieLayout.Row row = bay.row();
+        return bay != null && slot(w, slot, bay.row(), bay.palette());
+    }
+
+    private static boolean slot(W w, MenagerieLayout.Slot slot, MenagerieLayout.Row row, String palette) {
+        GalleryPalette p = GalleryPalette.of(palette);
         int cx = slot.x();
         boolean leviathan = slot.suffix().equals("drift_leviathan");
         // inlay, lamps, lights
         w.fill(cx - 1, 0, row.z(5), cx + 1, 0, row.z(7), p.inlay());
         for (int dx : new int[] {-2, 2}) {
             w.set(cx + dx, 0, row.z(3), p.lamp());
-            if ("nyxara".equals(bay.palette())) {
+            if ("nyxara".equals(palette)) {
                 w.set(cx + dx, 1, row.z(3), "minecraft:end_rod");
             }
         }
@@ -774,21 +774,24 @@ public final class MenagerieBuilder {
             {"minecraft:moss_block", "minecraft:mud", "minecraft:mud", "minecraft:mud_bricks"},
             {"minecraft:calcite", "minecraft:amethyst_block", "minecraft:amethyst_block", "minecraft:smooth_basalt"}};
 
+    private static void alcoveFloor(W w, int a, int minX, int maxX, int minZ) {
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= -35; z++) {
+                String block = ALCOVE[a][0];
+                if (Math.floorMod(x * 7 + z * 13, 11) == 0) {
+                    block = ALCOVE[a][1];
+                } else if (Math.floorMod(x * 5 - z * 3, 7) == 0) {
+                    block = ALCOVE[a][2];
+                }
+                w.set(x, 0, z, block);
+            }
+        }
+    }
+
     private static int bossHall(W w) {
         w.fill(-50, 0, -52, 50, 0, -35, "minecraft:deepslate_bricks");
         for (int a = 0; a < 4; a++) {
-            int s = MenagerieLayout.ALCOVE_S[a];
-            for (int x = s; x <= s + 22; x++) {
-                for (int z = -51; z <= -35; z++) {
-                    String block = ALCOVE[a][0];
-                    if (Math.floorMod(x * 7 + z * 13, 11) == 0) {
-                        block = ALCOVE[a][1];
-                    } else if (Math.floorMod(x * 5 - z * 3, 7) == 0) {
-                        block = ALCOVE[a][2];
-                    }
-                    w.set(x, 0, z, block);
-                }
-            }
+            alcoveFloor(w, a, MenagerieLayout.ALCOVE_S[a], MenagerieLayout.ALCOVE_S[a] + 22, -51);
         }
         w.fill(-50, 1, -52, 50, 8, -52, "minecraft:polished_deepslate");
         for (int x : new int[] {-50, -25, 0, 25, 50}) {
@@ -823,34 +826,8 @@ public final class MenagerieBuilder {
             if (a == 3) {
                 w.fill(x - 2, 1, -47, x + 2, 3, -47, "minecraft:tinted_glass");
             }
-            w.set(x, 9, -44, GalleryPalette.LIGHT);
-            w.upd(pose.plateX(), 1, pose.plateZ(), GalleryPalette.PLATE);
-            boolean glow = a == 0;
-            sign(w, pose.signX(), 1, pose.plateZ(), "minecraft:dark_oak_sign[rotation=0]", glow,
-                    Component.translatable("entity.nerocreatures." + pose.boss()),
-                    Component.translatable("gallery.nerocreatures.sign.phase", pose.phase()),
-                    Component.translatable("boss.nerocreatures." + pose.boss() + "." + pose.phaseId()),
-                    Component.translatable("gallery.nerocreatures.sign." + pose.boss() + ".p" + pose.phase()));
-            Mob boss = GalleryDisplays.spawn(w.level, pose.boss(), w.ex(x + 0.5), w.ey(2), w.ez(pose.z() + 0.5), 0.0F, 0,
-                    pose.suffix());
-            if (boss == null) {
-                w.missing.add(pose.boss());
-                continue;
-            }
-            w.mobs++;
-            w.entities++;
-            poses++;
-            if (boss instanceof CreatureVisualsHolder holder) {
-                CreatureVisuals v = holder.visuals();
-                v.setPhase(pose.phase()); // the synced phase is the fight's phase number, 1..3
-                if (pose.boss().equals("facet_colossus")) {
-                    v.setVariant(FacetRules.visualVariant(false, pose.phase() - 1));
-                    if (pose.phase() >= 2) {
-                        int mask = 0b010100;
-                        v.setForm(FacetRules.decoyForm(mask));
-                        v.setStage(FacetRules.decoyStage(mask));
-                    }
-                }
+            if (bossPose(w, pose)) {
+                poses++;
             }
         }
         for (int a = 0; a < 4; a++) {
@@ -876,6 +853,112 @@ public final class MenagerieBuilder {
             }
         }
         return poses;
+    }
+
+    /** One posed boss with its light, plate and sign. A display: no fight, no boss bar. */
+    private static boolean bossPose(W w, MenagerieLayout.BossPose pose) {
+        int a = pose.alcove();
+        int x = pose.x();
+        w.set(x, 9, -44, GalleryPalette.LIGHT);
+        w.upd(pose.plateX(), 1, pose.plateZ(), GalleryPalette.PLATE);
+        boolean glow = a == 0;
+        sign(w, pose.signX(), 1, pose.plateZ(), "minecraft:dark_oak_sign[rotation=0]", glow,
+                Component.translatable("entity.nerocreatures." + pose.boss()),
+                Component.translatable("gallery.nerocreatures.sign.phase", pose.phase()),
+                Component.translatable("boss.nerocreatures." + pose.boss() + "." + pose.phaseId()),
+                Component.translatable("gallery.nerocreatures.sign." + pose.boss() + ".p" + pose.phase()));
+        Mob boss = GalleryDisplays.spawn(w.level, pose.boss(), w.ex(x + 0.5), w.ey(2), w.ez(pose.z() + 0.5), 0.0F, 0,
+                pose.suffix());
+        if (boss == null) {
+            w.missing.add(pose.boss());
+            return false;
+        }
+        w.mobs++;
+        w.entities++;
+        applyPose(boss, pose);
+        return true;
+    }
+
+    /** Puts the pose's phase look on a posed boss. */
+    private static void applyPose(Mob boss, MenagerieLayout.BossPose pose) {
+        if (boss instanceof CreatureVisualsHolder holder) {
+            CreatureVisuals v = holder.visuals();
+            v.setPhase(pose.phase()); // the synced phase is the fight's phase number, 1..3
+            if (pose.boss().equals("facet_colossus")) {
+                v.setVariant(FacetRules.visualVariant(false, pose.phase() - 1));
+                if (pose.phase() >= 2) {
+                    int mask = 0b010100;
+                    v.setForm(FacetRules.decoyForm(mask));
+                    v.setStage(FacetRules.decoyStage(mask));
+                }
+            }
+        }
+    }
+
+    /**
+     * Gives a posed boss its phase look back after a world load: the look is synced but not saved, and a
+     * display runs no fight that would set it again. Does nothing for a boss that is not a display.
+     */
+    public static void restorePose(Mob boss) {
+        if (GalleryDisplays.isDisplay(boss)) {
+            MenagerieLayout.bossPose(GalleryDisplays.slotOf(boss)).ifPresent(pose -> applyPose(boss, pose));
+        }
+    }
+
+    // --- exhibits elsewhere ----------------------------------------------------------------------
+
+    /**
+     * Builds one habitat bay of creature slots outside a Menagerie, at once: floor, back wall, and each
+     * slot with its frozen display, sign, item and working demo plate. Every slot must come from a row
+     * that faces the same way. Places no anchor, so {@code gallery clear} never finds it, and reads no
+     * player.
+     *
+     * @param front   the floor block at the west end of the bay's front edge
+     * @param row     {@code C} for a bay that runs north from there, {@code D} for one that runs south
+     * @param palette the habitat palette for the floor, wall and dressing
+     * @return the ids that could not be placed
+     */
+    public static List<String> placeBay(ServerLevel level, BlockPos front, MenagerieLayout.Row row, String palette,
+            List<String> slots) {
+        List<String> missing = new ArrayList<>();
+        W base = new W(level, front.offset(0, 0, -row.z(0)));
+        bay(base, new MenagerieLayout.Bay("exhibit", row, 0, 5 * slots.size() - 1, palette));
+        for (int i = 0; i < slots.size(); i++) {
+            MenagerieLayout.Slot slot = MenagerieLayout.slot(slots.get(i)).orElse(null);
+            if (slot == null || slot.row().dir() != row.dir()) {
+                missing.add(slots.get(i));
+                continue;
+            }
+            MenagerieLayout.Row own = slot.row();
+            W w = new W(level, front.offset(5 * i + 2 - slot.x(), 0, -own.z(0)));
+            slot(w, slot, own, palette);
+            if (!slot.isAlpha()) {
+                GalleryDisplays.exhibitPlate(level, w.at(slot.plateX(), 1, slot.plateZ()), slot.suffix());
+            }
+            missing.addAll(w.missing);
+        }
+        return missing;
+    }
+
+    /**
+     * Builds one posed boss outside a Menagerie, at once: an 11-wide alcove floor, its dais, the frozen
+     * display, sign and working demo plate. The boss stands 8 blocks north of the plate and faces south.
+     *
+     * @param front the floor block under the plate
+     * @return the ids that could not be placed
+     */
+    public static List<String> placeBoss(ServerLevel level, BlockPos front, String suffix) {
+        MenagerieLayout.BossPose pose = MenagerieLayout.bossPose(suffix).orElse(null);
+        if (pose == null) {
+            return List.of(suffix);
+        }
+        W w = new W(level, front.offset(-pose.x(), 0, -pose.plateZ()));
+        int x = pose.x();
+        alcoveFloor(w, pose.alcove(), x - 5, x + 5, -49);
+        w.fill(x - 2, 1, -46, x + 2, 1, -42, ALCOVE[pose.alcove()][3]);
+        bossPose(w, pose);
+        GalleryDisplays.exhibitPlate(level, w.at(pose.plateX(), 1, pose.plateZ()), suffix);
+        return List.copyOf(w.missing);
     }
 
     // --- paddock ---------------------------------------------------------------------------------

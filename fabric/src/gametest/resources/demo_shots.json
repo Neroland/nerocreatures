@@ -1,0 +1,178 @@
+{
+  "modId": "nerocreatures",
+  "shots": [
+    {
+      "slug": "plot",
+      "camera": [
+        -3,
+        14,
+        26
+      ],
+      "target": [
+        22,
+        0,
+        16
+      ],
+      "settleTicks": 100
+    },
+    {
+      "slug": "entrance",
+      "camera": [
+        -9,
+        1.5,
+        17.5
+      ],
+      "target": [
+        20,
+        2,
+        17.5
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "greenxertz",
+      "camera": [
+        10.5,
+        1.6,
+        17
+      ],
+      "target": [
+        10.5,
+        1,
+        27
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "companions",
+      "camera": [
+        40.5,
+        1.6,
+        17
+      ],
+      "target": [
+        40.5,
+        1,
+        7
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "pens",
+      "camera": [
+        32.5,
+        3.4,
+        14.5
+      ],
+      "target": [
+        32.5,
+        1.2,
+        25
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "pens_follow",
+      "camera": [
+        24.5,
+        2.2,
+        19.4
+      ],
+      "target": [
+        24.5,
+        0,
+        23
+      ],
+      "settleTicks": 160,
+      "commands": [
+        "item replace entity @s weapon.mainhand with minecraft:moss_block"
+      ]
+    },
+    {
+      "slug": "trough",
+      "camera": [
+        32.5,
+        1.2,
+        17.5
+      ],
+      "target": [
+        32.5,
+        0,
+        20.5
+      ],
+      "settleTicks": 60,
+      "open": [
+        32,
+        1,
+        20
+      ],
+      "commands": [
+        "clear @s",
+        "setblock {x+8} {y+1} {z+13} minecraft:air",
+        "setblock {x+29} {y+1} {z+12} minecraft:air"
+      ]
+    },
+    {
+      "slug": "boss_plate",
+      "camera": [
+        8.5,
+        1,
+        13.5
+      ],
+      "target": [
+        8.5,
+        2.5,
+        5.5
+      ],
+      "settleTicks": 13,
+      "commands": [
+        "setblock {x+8} {y+1} {z+13} minecraft:light_weighted_pressure_plate"
+      ]
+    },
+    {
+      "slug": "glacira_plate",
+      "camera": [
+        29.5,
+        1,
+        12.5
+      ],
+      "target": [
+        29.5,
+        0,
+        7.5
+      ],
+      "settleTicks": 13,
+      "commands": [
+        "setblock {x+29} {y+1} {z+12} minecraft:light_weighted_pressure_plate"
+      ]
+    },
+    {
+      "slug": "boss",
+      "camera": [
+        8.5,
+        1.6,
+        18
+      ],
+      "target": [
+        8.5,
+        2.6,
+        5
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "glacira",
+      "camera": [
+        24.5,
+        1.6,
+        17
+      ],
+      "target": [
+        24.5,
+        1,
+        7
+      ],
+      "settleTicks": 60
+    }
+  ]
+}

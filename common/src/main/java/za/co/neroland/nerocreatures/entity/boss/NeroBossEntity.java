@@ -235,6 +235,7 @@ public abstract class NeroBossEntity extends NeroCreatureEntity implements Enemy
         ValueInput input = ValueInput.of(nbt, this.registryAccess());
     *///?}
         this.controller.load(input);
+        za.co.neroland.nerocreatures.gallery.MenagerieBuilder.restorePose(this);
     }
 
     /** The arena centre this boss belongs to, or {@code null} before its fight starts. */

@@ -3,14 +3,14 @@
 Player- and contributor-facing documentation for **NeroCreatures**, the creature layer of the
 Neroland sci-fi ecosystem. Built on **Neroland Core**.
 
-NeroCreatures requires **Neroland Core 1.37.1 or newer** (below 2.0). Minecraft 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge. The Forge 1.20.1 jar also supports legacy NeoForge 1.20.1. Minecraft 26.4 is supported on NeoForge, Fabric and Forge.
+NeroCreatures requires **Neroland Core 1.37.3 or newer** (below 2.0). Minecraft 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge. The Forge 1.20.1 jar also supports legacy NeoForge 1.20.1. Minecraft 26.4 is supported on NeoForge, Fabric and Forge.
 
 NeroCreatures populates the worlds other mods build: hostile fauna on the planets, neutral
 resource creatures, humanoid raiders, tameable companions, mounts, livestock and planet bosses. Its
 drops are deliberately raw materials that other mods spend, and every drop also has a use inside the
 mod.
 
-> **Status: 0.5.0-beta.1 "Menagerie".** 38 creatures across nine habitats, including four bosses
+> **Version 0.14.0.** 38 creatures across nine habitats, including four bosses
 > (the Cinder Tyrant and the altar-summoned Rime Matriarch, Bloom Sovereign and Facet Colossus);
 > mounts, husbanded livestock, traits and breeding; habitat blocks and creature gear; the Field
 > Scanner and Bestiary; alphas; a companion-app link (schema 2); and the walkable Menagerie gallery.
@@ -20,6 +20,7 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 
 ## Contents
 
+- [Demo World](Demo-World.md) — a ready-built NeroCreatures exhibit you can open from the title screen.
 - [Bestiary](Bestiary.md) — every creature: behaviour, spawn biome, drops, spawn eggs and how to
   fight it.
 - [Spawning](Spawning.md) — where creatures appear and why Earth stays quiet: the space biome tags,
