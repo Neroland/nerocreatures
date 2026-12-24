@@ -17,14 +17,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Requires Neroland Core 1.37.2.
-- Updated NeoForge, Forge and Fabric API to their latest builds.
-- Crash reports name two tags differently (mc_side and build), because Sentry reserves the old names.
+- Requires Neroland Core 1.37.3.
+- Updated the Neroland build plugins to 0.6.1.
+- Rewritten store page description: shorter, current, with a first-hour guide.
 
 ### Fixed
 
 - The creative inventory no longer crashes when a Forge client joins a server without NeroCreatures.
 - Posed gallery bosses keep the look of their phase after the world is saved and reopened.
+
+## [0.13.1] - 2026-12-24
+
+### Fixed
+
+- Forge 26.4 and 26.4.1: the game no longer crashes on launch with "missing corresponding provider registration" for
+  one of this mod's particles.
+
+### Changed
+
+- Crash reports name two tags differently (`mc_side` and `build`), because Sentry reserves the old names. They carry
+  the same values as before.
+- Requires Neroland Core 1.37.1.
+- Dependencies: NeoForge 26.4.1.5-beta, Forge 1.20.6-50.2.17, 1.21.1-52.1.22, 1.21.11-61.2.6, 26.1.2-64.1.8,
+  26.2-65.1.10, 26.3-66.1.13 and 26.4.1-68.0.2, Fabric API 0.170.0 for 26.3 and 0.170.1 for 26.4.1.
 
 ## [0.13.0] - 2026-12-20
 

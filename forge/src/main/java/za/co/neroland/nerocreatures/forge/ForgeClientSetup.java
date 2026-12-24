@@ -47,11 +47,19 @@ public final class ForgeClientSetup {
     // is /ncgallery, NOT /nerocreatures — a client root sharing the server root's name shadows
     // the server subtree (see GalleryCaptureHarness).
     //? if >=26.4 {
-    // 26.4: renderers and particle providers are client registries with no Forge register event; they are
+    // 26.4: renderers and particle providers are client registries with no Forge register event; the renderers are
     // added in client setup, which needs the mod bus group.
     public static void init(net.minecraftforge.eventbus.api.bus.BusGroup modBus) {
         net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent.getBus(modBus)
                 .addListener(event -> event.enqueueWork(ForgeClientSetup::registerClientContent));
+        // Particle providers are read once, when vanilla builds its particle resources, so they go in as soon as
+        // NeroCreatures' particle types exist (after its own DeferredRegister, hence LOWEST) instead of at client setup.
+        net.minecraftforge.registries.RegisterEvent.getBus(modBus).addListener(
+                net.minecraftforge.eventbus.api.listener.Priority.LOWEST, event -> {
+                    if (event.getRegistryKey().equals(net.minecraft.core.registries.Registries.PARTICLE_TYPE)) {
+                        registerParticles();
+                    }
+                });
         TickEvent.ClientTickEvent.Post.BUS.addListener(ForgeClientSetup::onClientTick);
         RegisterClientCommandsEvent.BUS.addListener(ForgeClientSetup::onRegisterClientCommands);
         RegisterKeyMappingsEvent.BUS.addListener(event -> event.register(ClientBestiary.OPEN_BESTIARY));
@@ -131,6 +139,9 @@ public final class ForgeClientSetup {
         blockEntityRenderer(ModBlockEntities.INCUBATOR.get(), HabitatDisplayRenderer::new);
         blockEntityRenderer(ModBlockEntities.TERRARIUM.get(), HabitatDisplayRenderer::new);
         blockEntityRenderer(ModBlockEntities.TROPHY_PLAQUE.get(), HabitatDisplayRenderer::new);
+    }
+
+    private static void registerParticles() {
         CreatureParticles.registerAll((type, id) ->
                 spriteParticle(type, sprites -> new CreatureParticle.Provider(sprites, id)));
     }
@@ -143,31 +154,33 @@ public final class ForgeClientSetup {
                 net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
     }
 
-    // A sprite-set particle: vanilla's own helper and sprite-set class are private, so the sprite set is created
-    // and filed for the particle-description reload the way ParticleResources.register does it.
+    // A sprite-backed particle provider. Vanilla's private ParticleResources.register(registry, type, registration)
+    // adds the provider and the sprite set the particle texture reload fills; Forge 26.4 has no public route to it.
+    @SuppressWarnings("unchecked")
     private static <T extends net.minecraft.core.particles.ParticleOptions> void spriteParticle(
             net.minecraft.core.particles.ParticleType<T> type,
             java.util.function.Function<net.minecraft.client.particle.SpriteSet,
                     ? extends net.minecraft.client.particle.ParticleProvider<T>> factory) {
-        net.minecraft.resources.Identifier id = net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getKey(type);
-        net.minecraft.client.particle.SpriteSet sprites;
-        try {
-            Class<?> setClass = Class.forName("net.minecraft.client.particle.ParticleResources$MutableSpriteSet");
-            java.lang.reflect.Constructor<?> ctor = setClass.getDeclaredConstructor();
-            ctor.setAccessible(true);
-            sprites = (net.minecraft.client.particle.SpriteSet) ctor.newInstance();
-            java.lang.reflect.Field setsField =
-                    net.minecraft.client.particle.ParticleResources.class.getDeclaredField("SPRITE_SETS");
-            setsField.setAccessible(true);
-            @SuppressWarnings("unchecked")
-            java.util.Map<Object, Object> sets = (java.util.Map<Object, Object>) setsField.get(null);
-            sets.put(net.minecraft.resources.ResourceKey.create(
-                    net.minecraft.client.core.registries.ClientRegistries.PARTICLE_PROVIDER, id), sprites);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Cannot register the sprite set for particle " + id, e);
+        net.minecraft.client.particle.ParticleResources.SpriteParticleRegistration<T> registration = factory::apply;
+        net.minecraft.core.MappedRegistry<net.minecraft.client.particle.ParticleProvider<?>> mapped =
+                (net.minecraft.core.MappedRegistry<net.minecraft.client.particle.ParticleProvider<?>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.PARTICLE_PROVIDER;
+        synchronized (mapped) {
+            mapped.unfreeze();
+            try {
+                java.lang.reflect.Method register = net.minecraft.client.particle.ParticleResources.class
+                        .getDeclaredMethod("register", net.minecraft.core.WritableRegistry.class,
+                        net.minecraft.core.particles.ParticleType.class,
+                        net.minecraft.client.particle.ParticleResources.SpriteParticleRegistration.class);
+                register.setAccessible(true);
+                register.invoke(null, mapped, type, registration);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("Could not register the particle provider "
+                        + net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getKey(type), e);
+            } finally {
+                mapped.freeze();
+            }
         }
-        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.PARTICLE_PROVIDER, id,
-                factory.apply(sprites));
     }
 
     // 26.4 keeps screens/renderers in client registries. Forge 26.4 freezes them before mods load and fires no

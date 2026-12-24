@@ -1,67 +1,62 @@
-[![NeroLink App](https://img.shields.io/badge/NeroLink_App-Available_Now-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
-
-> 📱 **The NeroLink App — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Get the app at nerolandmc.net →](https://nerolandmc.net/nerolink/)**
->
-> 🌌 **Explore the Neroland ecosystem.** See how NeroCreatures fits together with the rest of the Nero mods — every mod, wiki and changelog in one place. **[View the ecosystem at nerolandmc.net →](https://nerolandmc.net/ecosystem/)** · [NeroCreatures on the website](https://nerolandmc.net/mods/nerocreatures/)
-
----
-
 # NeroCreatures
 
-**Mobs across planets and dimensions, with drops that matter — a bestiary that supplies the whole ecosystem.**
+**Tame alien wildlife, ride a manta through low gravity, and call a lava giant to the altar when you feel brave.**
 
-NeroCreatures is the **bestiary** mod of the Neroland ecosystem: hostile predators, resource-bearing neutrals, tameable alien pets, utility drones and multi-phase planet bosses that inhabit Nerospace planets, guard NeroRuins structures and fill NeroEvents invasions. Every creature is designed around its drops — void essence, hide and sinew, crystal, chitin, plasma sacs, salvaged circuitry and android cores — deliberately wired into machines, armour, quests and the economy rather than existing for spectacle alone.
+![The Cinder Tyrant, a towering lava boss from NeroCreatures](https://raw.githubusercontent.com/Neroland/nerocreatures/main/art/gallery/nerocreatures_gallery_01_cinder_tyrant_close.png)
 
-Built on **Neroland Core**, so its shared materials, loot framework, progression tiering, `c:` material tags and space compat tags are shared with the rest of the lineup — so killing a creature always produces something useful downstream. *(Planned — in design; not yet released.)*
+NeroCreatures is a Minecraft alien mobs and bosses mod with 38 creatures. Some hunt you, some carry your bags, and some just need a snack before they become your best friend.
 
----
+## Why you'll want it
 
-## The roster
+- 🔥 **Face four bosses.** Each fight has three phases. Build an Apex Altar, craft a sigil and call the fight when your group is ready. Everyone who joins in gets a base share of the reward, and the biggest hitters get more.
+- 🐾 **Pets with real jobs.** A Slag Beetle smelts raw ore you throw to it, a Strata Hound sniffs out the ore you show it, a Magnet Crab pulls in dropped items and a Lumen Moth lights your way.
+- 🦅 **Ride something strange.** Bound over dunes on a Dune Loper, or take a Void Manta gliding, blinking and, in low gravity, truly flying. Add a chest for saddlebags.
+- 🧬 **Breed your favourites.** Tameable creatures pass traits on to their young, and a rare Radiant look can turn up along the way.
+- 🐢 **Keep alien livestock.** The Lode Tortoise grows ore on its shell. You mine it off and it grows more.
+- 📖 **Fill your Bestiary.** Point a Field Scanner at each new creature and collect notes on every species.
+- ⚔️ **Hunt for gear.** Turn drops into Graviton Boots, a Blink Charm, a Mirror Shield or greaves that let you walk on lava. Watch for alphas: they are bigger and drop something extra.
 
-1. **Void Crawlers.** Fast, low-light ambush predators native to dark and deep-space biomes, with a short phase/blink to close distance. They drop void-essence components used in advanced machinery — a **Nerotech** catalyst — and lurk in unlit **NeroRuins**.
-2. **Lunar Stalkers.** Pack-hunting hostiles on low-gravity moons that grow bolder at night and flank in groups. Their hide and sinew feed light armour (via Core material tags) and a tradeable **NeroEconomy** reagent.
-3. **Crystal Golems.** Slow, heavily-armoured neutrals that only retaliate — effectively walking resource nodes of refined crystal. Their drops feed power and tech crafting (**NeroPower / Nerotech**) and surface as high-value crystal for trade.
-4. **Asteroid Worms.** Large burrowing creatures in asteroid fields that surface to attack then submerge, drawn with a custom burrow/emerge behaviour. They drop chitin and ore-rich gut material for machines — and are a genuine hazard on mining routes.
-5. **Plasma Slimes.** Splitting energy creatures that divide when damaged and leave residual plasma; a crowd-control threat with an energy-damage aura. They drop plasma sacs used as a fuel/power ingredient and make ideal invasion fodder.
-6. **Space Pirates.** Humanoid NPC raiders — ranged and melee variants — who attack bases, convoys and stations and carry looted goods. They drop currency, gear and contraband, anchor **NeroEvents** Pirate Raids and give **NeroFactions** a hostile flavour.
-7. **Rogue Androids.** Malfunctioning mechanical units guarding wrecks and labs, from light drones to heavy combat frames with shield/armour mechanics. They drop salvageable circuitry and android cores for crafting.
-8. **Alien Pets & Terraforming Drones.** Tameable, non-hostile fauna that follow, defend and take commands, plus neutral utility drones that assist with terrain, planting and oxygen support — the constructive counterpart to the hostile machines.
-9. **Planet Bosses.** Unique, multi-phase apex creatures — one signature boss per major planet or biome — with a bossbar, contribution tracking and arena awareness, built to anchor server-wide fights and gate the rarest, most economy-critical drops.
+![A Drift Leviathan, a sky giant you can stand on, passing overhead](https://raw.githubusercontent.com/Neroland/nerocreatures/main/art/gallery/nerocreatures_gallery_05_drift_leviathan.png)
 
-## Built to matter
+## Your first hour
 
-- 🎯 **No mob without a purpose** — every creature exists to drop something the ecosystem consumes, mapped by a maintained drop-to-system table so no drop is ever a dead end.
-- 🪐 **Planets feel inhabited** — biome- and dimension-tagged spawn rules put the right fauna on the right worlds, gating mid-tier materials behind reaching space.
-- ⚔️ **Readable threat** — each creature has a clear behavioural identity and counter-play, not just bigger numbers, on goal-based AI kept cheap enough for crowded invasions.
-- 🎛️ **Server-tunable** — per-creature spawn weights, drop rates, boss difficulty/HP scaling, aggression and pet caps, with per-chunk/per-dimension limits to prevent crowding and lag.
+1. Craft a **Field Scanner** from an amethyst shard, four iron ingots, redstone and a glass pane. Hold use on a NeroCreatures creature to scan it. Sneak and use it to open your Bestiary.
+2. Visit a dark forest at night and look for a **Lumen Moth**. Offer it glow berries. Each feed has a one in three chance to tame it.
+3. Dig below Y 0 with a pickaxe and find a **Lode Tortoise** to harvest ore from.
+4. When a thunderstorm rolls in, look for a **Static Swarm**.
+5. Ready for more? Add a planet mod such as Nerospace and go where the rest of the wildlife lives.
 
-## Privacy (POPIA / GDPR)
+## Even better together
 
-NeroCreatures stores **no personal data**. Pet ownership and boss contribution are ordinary gameplay state tied to the world save, never a player profile; where boss contribution reuses NeroEvents' participation tracking it inherits that mod's minimisation and retention posture.
+All of these are optional.
 
-> **Telemetry notice:** NeroCreatures sends anonymous error reports (stack trace + mod/game versions only — never IPs, usernames, UUIDs, pet ownership or world data) to the developers via Sentry (EU servers) so crashes can be fixed. On by default — opt out any time by setting `telemetryEnabled = false` in `config/nerocreatures.properties`. Full details: [PRIVACY.md](https://github.com/Neroland/nerocreatures/blob/main/PRIVACY.md).
+- **[Nerospace](https://www.curseforge.com/minecraft/mc-mods/nerospace)** brings the planets. Most creatures and the natural boss spawns need them.
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)** colonies can build a Menagerie and keep the alien livestock in their pens.
+- **[NeroRuins](https://www.curseforge.com/minecraft/mc-mods/neroruins)** puts some of these creatures on guard duty inside its ruins.
+- **[NeroMaps](https://www.curseforge.com/minecraft/mc-mods/neromaps)** shows your own creatures on your map, with a recall button.
+- **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)** adds the Bestiary and Menagerie quest chapters.
 
-## Why it fits the ecosystem
+## Good to know
 
-- 🧩 **Built on Neroland Core** — shared materials, loot/item framework, progression tiering, `c:` material tags and space compat tags, plus its own creative tab for introduced items and spawn eggs.
-- 🔌 **Interoperates, never hard-depends** — no Nero mod hard-depends on NeroCreatures, and it depends on none but Core. **Nerospace** supplies the planets, moons and asteroid fields it spawns in; **NeroRuins** places it as structure guardians; **NeroEvents** invokes its invasions and bosses; **Nerotech**, **NeroPower**, **NeroEconomy** and **NeroQuests** consume its drops; **NeroCompanion** extends its alien pets. All optional at runtime — behaviour adapts when present.
-- 🌐 **External interop via Core tags only** — drops carrying `c:` material tags reach Create, AE2, Mekanism and Energized Power recipes with no hard dependency, and creatures recognise Ad Astra planet/dimension tags through Core's space compat tags.
-- 🧱 **Cross-loader** — NeoForge, Forge and Fabric on Minecraft **26.1.2** and **26.2**.
-
-## Requirements & compatibility
-
-- **Requires [Neroland Core](https://nerolandmc.net/mods/neroland-core/)** — install it alongside NeroCreatures (it loads first).
-- Optional but recommended: **[Nerospace](https://nerolandmc.net/mods/nerospace/)** for the planets, moons and biomes the roster spawns across.
-- Conventional `c:` material tags and Core space compat tags mean Create, AE2, Mekanism, Ad Astra and Energized Power interoperate as the 26.x ecosystem fills in — no hard dependency on any of them.
-- **Modpacks are allowed and encouraged** — any platform, no need to ask. Use the official files and credit *NeroCreatures by Neroland* with links to the [CurseForge page](https://www.curseforge.com/minecraft/mc-mods/nerocreatures) and the [GitHub repository](https://github.com/Neroland/nerocreatures). Full terms: [LICENSE](https://github.com/Neroland/nerocreatures/blob/main/LICENSE).
+- **Minecraft 1.20 to 26.4.1** on NeoForge (1.20.2 and later), Forge (every version except 1.20.5) and Fabric.
+- **Requires [Neroland Core](https://www.curseforge.com/minecraft/mc-mods/neroland-core)**, plus Fabric API on Fabric.
+- **Without a planet mod** three creatures live in the Overworld: the Lumen Moth, the Lode Tortoise and the Static Swarm. For the full set, play with Nerospace.
+- **Servers:** pets, mounts, drones, eggs and spawns all have limits you can change in the config.
+- **See everything:** operators in creative can run `/nerocreatures gallery`.
+- **Modpacks:** allowed and encouraged, no need to ask. Use the official files and credit *NeroCreatures by Neroland* with links to this page and the [GitHub repository](https://github.com/Neroland/nerocreatures). Full terms: [LICENSE](https://github.com/Neroland/nerocreatures/blob/main/LICENSE).
 
 ## Links
 
-- 📖 **[Wiki](https://github.com/Neroland/nerocreatures/wiki)** — every creature, drop and system documented.
-- 💬 **[Discord](https://discord.gg/ArPXvYUzJG)** — chat, help, and sneak peeks.
-- 🐞 **[Issues](https://github.com/Neroland/nerocreatures/issues)** — bug reports and feature requests.
-- 🗒️ **[Changelog](https://github.com/Neroland/nerocreatures/blob/main/CHANGELOG.md)**
-- 🔥 **[Also on CurseForge](https://www.curseforge.com/minecraft/mc-mods/nerocreatures)**
+- 🌐 [NeroCreatures on the Neroland website](https://nerolandmc.net/mods/nerocreatures/)
+- 📖 [Wiki](https://github.com/Neroland/nerocreatures/wiki)
+- 💬 [Discord](https://discord.gg/ArPXvYUzJG)
+- 🐞 [Issues](https://github.com/Neroland/nerocreatures/issues)
+- 🗒️ [Changelog](https://github.com/Neroland/nerocreatures/blob/main/CHANGELOG.md)
+- 📱 [NeroLink app](https://nerolandmc.net/nerolink/): see your Bestiary, pets, mounts and boss fights on your phone, and call your pets back to you.
+
+## Privacy
+
+Crash reports are on by default and contain the error, version numbers, your list of other mods, this mod's settings, recent mod actions and anonymous performance data, sent to Sentry in the EU. They never contain your name, IP address, player ID or world data. To turn them off, set `telemetryEnabled=false` in `config/nerocreatures.properties`. Your server stores your player ID with the creatures you own, damage in summoned boss fights until they end, and Bestiary progress. `/neroland data eraseme` removes it. Full details: [PRIVACY.md](https://github.com/Neroland/nerocreatures/blob/main/PRIVACY.md).
 
 ---
 

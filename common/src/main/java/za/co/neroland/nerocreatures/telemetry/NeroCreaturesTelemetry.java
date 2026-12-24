@@ -113,7 +113,7 @@ public final class NeroCreaturesTelemetry {
      * Called once per loader at bootstrap. Starts reporting iff a real DSN is configured AND the
      * player has not opted out ({@code telemetryEnabled=true}, the default). Dev (IDE) runs ALSO
      * report — so the developer can test error reporting end to end — but they are tagged
-     * {@code environment=development} / {@code runtime=development} so they are trivially filtered
+     * {@code environment=development} / {@code build=development} so they are trivially filtered
      * out of production metrics. Set {@code telemetryEnabled=false} to silence everything (incl.
      * dev).
      */
