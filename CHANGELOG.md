@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-24
+
+### Added
+
+- A NeroCreatures exhibit in Neroland Core's demo world (Singleplayer, Nero Mods Demo) on Minecraft 26.3 and newer: the
+  Cinder Tyrant on its dais, habitats from Glacira and Greenxertz, three companions, and pens of living Lode
+  Tortoises, Mossbacks and Prism Stags with a stocked Feeding Trough. Gold plates make the creatures act.
+
+### Changed
+
+- Requires Neroland Core 1.37.2.
+- Updated NeoForge, Forge and Fabric API to their latest builds.
+- Crash reports name two tags differently (mc_side and build), because Sentry reserves the old names.
+
+### Fixed
+
+- The creative inventory no longer crashes when a Forge client joins a server without NeroCreatures.
+- Posed gallery bosses keep the look of their phase after the world is saved and reopened.
+
 ## [0.13.0] - 2026-12-20
 
 ### Added

@@ -8,7 +8,8 @@
   "environment": "client",
   "entrypoints": {
     "fabric-client-gametest": [
-      "za.co.neroland.nerocreatures.gallery.GalleryCaptureClientGameTest"
+      "za.co.neroland.nerocreatures.gallery.GalleryCaptureClientGameTest",
+      "za.co.neroland.nerocreatures.gallery.DemoWorldClientGameTest"
     ]
   },
   "depends": {

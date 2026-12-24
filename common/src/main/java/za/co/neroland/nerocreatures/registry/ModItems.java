@@ -2,6 +2,7 @@ package za.co.neroland.nerocreatures.registry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.food.FoodProperties;
@@ -394,17 +395,13 @@ public final class ModItems {
     }
 
     /**
-     * The drops, then the deployables, for {@link ModCreativeTab}. Called only when the tab is built,
-     * by which point the items exist on every loader.
+     * The drops, then the deployables, for {@link ModCreativeTab}, unresolved: the tab skips an entry
+     * that is not bound in this session.
      */
-    public static List<ItemLike> creativeContents() {
-        List<ItemLike> contents = new ArrayList<>();
-        for (RegistryEntry<Item> drop : DROPS) {
-            contents.add(drop.get());
-        }
-        for (RegistryEntry<Item> deployable : DEPLOYABLES) {
-            contents.add(deployable.get());
-        }
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        List<Supplier<? extends ItemLike>> contents = new ArrayList<>();
+        contents.addAll(DROPS);
+        contents.addAll(DEPLOYABLES);
         return contents;
     }
 }

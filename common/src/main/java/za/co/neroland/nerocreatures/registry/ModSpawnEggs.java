@@ -1,6 +1,5 @@
 package za.co.neroland.nerocreatures.registry;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -192,12 +191,8 @@ public final class ModSpawnEggs {
     public static void init() {
     }
 
-    /** The spawn eggs, for {@link ModCreativeTab} (shown after the drops). Called when the tab is built. */
-    public static List<ItemLike> creativeContents() {
-        List<ItemLike> contents = new ArrayList<>();
-        for (RegistryEntry<Item> egg : EGGS) {
-            contents.add(egg.get());
-        }
-        return contents;
+    /** The spawn eggs, unresolved, for {@link ModCreativeTab} (shown after the drops). */
+    public static List<Supplier<? extends ItemLike>> creativeContents() {
+        return List.copyOf(EGGS);
     }
 }

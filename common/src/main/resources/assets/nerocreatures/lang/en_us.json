@@ -1010,5 +1010,20 @@
   "map.nerocreatures.kind.drone": "Drone",
   "blueprint.nerocreatures.menagerie_1": "Menagerie I",
   "blueprint.nerocreatures.menagerie_2": "Menagerie II",
-  "blueprint.nerocreatures.menagerie_3": "Menagerie III"
+  "blueprint.nerocreatures.menagerie_3": "Menagerie III",
+  "demo.nerocreatures.name": "NeroCreatures",
+  "demo.nerocreatures.guide.1": "Creatures, companions and a planet boss",
+  "demo.nerocreatures.guide.2": "Step on a gold plate to see a creature act",
+  "demo.nerocreatures.guide.3": "The livestock in the pens moves on its own",
+  "demo.nerocreatures.guide.4": "Everything here is harmless and has no owner",
+  "demo.nerocreatures.boss.title": "The Cinder Tyrant, last phase",
+  "demo.nerocreatures.boss.try": "Step on the gold plate to see its slam",
+  "demo.nerocreatures.glacira.title": "Life on Glacira",
+  "demo.nerocreatures.glacira.try": "The right-hand plate wakes a Frost Lurker",
+  "demo.nerocreatures.companions.title": "Companions you can tame",
+  "demo.nerocreatures.companions.try": "Step on a gold plate to see what each one does",
+  "demo.nerocreatures.greenxertz.title": "Life on Greenxertz",
+  "demo.nerocreatures.greenxertz.try": "Step on a gold plate to see a creature act",
+  "demo.nerocreatures.pens.title": "Livestock pens",
+  "demo.nerocreatures.pens.try": "Hold food from the trough and they follow you"
 }

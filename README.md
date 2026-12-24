@@ -6,10 +6,10 @@ NeroCreatures is the creature layer: hostile fauna for the planets other mods bu
 resource creatures, humanoid raiders, tameable companions and planet bosses. Its drops are raw
 materials the rest of the ecosystem spends.
 
-**Status:** feature-complete for 0.1.0 — version `0.0.1-alpha.1` until the release bump.
+**Version `0.14.0`.** What each release added is in the [changelog](CHANGELOG.md).
 
-- **Twelve creatures.** Four hostile fauna (Void Crawler, Lunar Stalker, Asteroid Worm, Plasma
-  Slime), a neutral Crystal Golem, a Space Pirate with equipment-driven kits, two Rogue Androids,
+- **38 creatures** (see the [bestiary](wiki/Bestiary.md)), among them four hostile fauna (Void Crawler,
+  Lunar Stalker, Asteroid Worm, Plasma Slime), a neutral Crystal Golem, a Space Pirate with equipment-driven kits, two Rogue Androids,
   two tameable alien pets, the deployable Terraforming Drone, and the first planet boss — the
   **Cinder Tyrant**.
 - **Entity framework and AI goal library** — tier-driven attributes, config scaling, population-cap
@@ -33,7 +33,7 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 
 ## Requirements
 
-- **Neroland Core 1.33.0 or newer** (below 2.0).
+- **Neroland Core 1.37.2 or newer** (below 2.0).
 - **NeroQuests** is optional. NeroCreatures ships a quest chapter, `nerocreatures:bestiary` "Bestiary",
   inside its own jar; it appears in the quest book when NeroQuests is installed and is inert data
   otherwise. There is no dependency in either direction.

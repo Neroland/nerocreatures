@@ -123,13 +123,23 @@ public final class GalleryDemos {
         LAST_PLATE.put(player, feet.immutable());
         GalleryDisplays.Anchor anchor = GalleryDisplays.nearestAnchor(level, player.position(),
                 MenagerieLayout.ANCHOR_RADIUS);
-        if (anchor == null || anchor.grid()) {
+        if (anchor == null) {
+            exhibitPlate(level, feet);
+            return;
+        }
+        if (anchor.grid()) {
             return;
         }
         BlockPos o = anchor.origin();
         Optional<String> slot = MenagerieLayout.plateAt(feet.getX() - o.getX(), feet.getY() - o.getY(),
                 feet.getZ() - o.getZ());
         slot.ifPresent(id -> trigger(level, o, id));
+    }
+
+    /** A plate outside a Menagerie: its marker names the slot, and the origin follows from the plate. */
+    private static void exhibitPlate(ServerLevel level, BlockPos feet) {
+        String slot = GalleryDisplays.exhibitSlot(level, feet);
+        MenagerieLayout.plateOf(slot).ifPresent(p -> trigger(level, feet.offset(-p[0], -1, -p[1]), slot));
     }
 
     // --- trigger ---------------------------------------------------------------------------------

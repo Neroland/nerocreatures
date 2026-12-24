@@ -117,6 +117,13 @@ public abstract class InventoryHabitatBlockEntity extends HabitatBlockEntity {
         Containers.dropContents(level, pos, this.stock);
     }
 
+    /** Fills the first slots of the stock for a showcase (server). Items only. */
+    public void stockForGallery(List<ItemStack> stacks) {
+        for (int i = 0; i < Math.min(SLOTS, stacks.size()); i++) {
+            this.stock.setItem(i, stacks.get(i).copy());
+        }
+    }
+
     @Override
     public void emptyForGallery() {
         this.stock.clearContent();

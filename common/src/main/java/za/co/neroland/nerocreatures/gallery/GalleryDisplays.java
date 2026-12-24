@@ -48,6 +48,8 @@ import za.co.neroland.nerocreatures.entity.visual.CreatureVisualsHolder;
  */
 public final class GalleryDisplays {
 
+    /** On the marker at a demo plate that stands outside a Menagerie; the rest of the tag is the slot. */
+    private static final String EXHIBIT_PLATE_PREFIX = "nerocreatures_exhibit_plate_";
     /** Temporary tag that finds a stand the summon command just made. */
     private static final String NEW_TAG = "nerocreatures_gallery_new";
     /** Equipment slots locked on every stand (place, take, replace for every slot). */
@@ -203,6 +205,54 @@ public final class GalleryDisplays {
             stand.setCustomName(name);
             stand.setCustomNameVisible(true);
         }
+    }
+
+    /**
+     * A living animal for a closed pen: the same tagged, invulnerable, persistent display as
+     * {@link #spawn}, but with its own movement. Made by {@code summon} with data, which never rolls a
+     * species set-up. Only for the peaceful livestock; the caller builds the fence.
+     *
+     * @param data extra entity data without braces, or {@code ""}
+     */
+    @Nullable
+    public static Mob penned(ServerLevel level, String entity, double x, double y, double z, float yaw, String data) {
+        command(level, String.format(java.util.Locale.ROOT,
+                "summon nerocreatures:%s %.3f %.3f %.3f {PersistenceRequired:1b,Invulnerable:1b,Rotation:[%.1ff,0f],"
+                        + "Tags:[\"%s\",\"%s\",\"%s\"]%s}",
+                entity, x, y, z, yaw, MenagerieLayout.TAG, NEW_TAG, MenagerieLayout.SLOT_TAG_PREFIX + entity,
+                data.isEmpty() ? "" : "," + data));
+        AABB box = new AABB(x - 0.5D, y - 0.5D, z - 0.5D, x + 0.5D, y + 2.5D, z + 0.5D);
+        for (Mob mob : level.getEntitiesOfClass(Mob.class, box, e -> tags(e).contains(NEW_TAG))) {
+            mob.removeTag(NEW_TAG);
+            //? if >=26.3 {
+            mob.setPermanentlyInvulnerable(true);
+            //?} else {
+            /*mob.setInvulnerable(true);
+            *///?}
+            return mob;
+        }
+        return null;
+    }
+
+    /**
+     * Makes a demo plate work away from a Menagerie (an exhibit has no anchor): one marker at the plate,
+     * tagged with the slot it plays. Saved with the world; names nobody.
+     */
+    public static void exhibitPlate(ServerLevel level, BlockPos plate, String slot) {
+        summonStand(level, plate.getX() + 0.5D, plate.getY() + 0.1D, plate.getZ() + 0.5D, 0.0F, false,
+                EXHIBIT_PLATE_PREFIX + slot);
+    }
+
+    /** The slot an {@link #exhibitPlate} at {@code plate} plays, or {@code ""}. */
+    public static String exhibitSlot(ServerLevel level, BlockPos plate) {
+        for (ArmorStand stand : level.getEntitiesOfClass(ArmorStand.class, new AABB(plate))) {
+            for (String tag : tags(stand)) {
+                if (tag.startsWith(EXHIBIT_PLATE_PREFIX)) {
+                    return tag.substring(EXHIBIT_PLATE_PREFIX.length());
+                }
+            }
+        }
+        return "";
     }
 
     /** The anchor: one marker at the origin, tagged with its layout. Names nobody. */
