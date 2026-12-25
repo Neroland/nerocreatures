@@ -38,6 +38,9 @@ import net.minecraft.world.phys.Vec3;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerocreatures.api.SaddlebagType;
+import za.co.neroland.nerocreatures.api.Saddlebags;
+import za.co.neroland.nerocreatures.api.WornSaddlebag;
 import za.co.neroland.nerocreatures.data.OwnedCreature;
 import za.co.neroland.nerocreatures.entity.base.CreatureTier;
 import za.co.neroland.nerocreatures.entity.tame.PetCommand;
@@ -75,7 +78,10 @@ import za.co.neroland.nerocreatures.trait.TraitPool;
  *       by the owner sneak-using the mount with an empty hand (vanilla {@code ChestMenu}, through the
  *       guarded opener in {@link MountHooks}). Without panniers, sneak-use cycles the standing order
  *       as for any pet.</li>
- *   <li><b>Shears</b> (owner): take the panniers off (chest and contents drop), or, with no panniers,
+ *   <li><b>Saddlebags</b>: another mod's backpack ({@link Saddlebags}) hangs where the panniers would. The
+ *       mount carries the very item, contents and all, and opens it the same way; off the mount it is that
+ *       same item again.</li>
+ *   <li><b>Shears</b> (owner): take the panniers off (chest and contents, or the bag, drop), or, with no panniers,
  *       take the saddle off.</li>
  *   <li>Saddle, panniers and contents drop on death, on release and on erasure-release.</li>
  * </ul>
@@ -102,6 +108,8 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
     private static final String MOUNT_KEY = "nerocreatures:mount";
     private static final String PANNIERS_KEY = "nerocreatures:mount.panniers";
 
+    private static final String SADDLEBAG_KEY = "nerocreatures:mount.saddlebag";
+
     private static final EntityDataAccessor<Integer> DATA_STAMINA =
             SynchedEntityData.defineId(MountCreature.class, EntityDataSerializers.INT);
     /** Server's {@code mountOwnerOnly}, inverted, synced so client and server agree on who controls. */
@@ -110,6 +118,9 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
 
     @Nullable
     private PannierContainer panniers;
+
+    /** Another mod's bag worn instead of panniers: the item itself, or empty. */
+    private ItemStack saddlebag = ItemStack.EMPTY;
 
     /** Controlling side only: a released jump bar waiting to be turned into motion. */
     private float pendingAbility;
@@ -159,7 +170,7 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
         return this.visuals().saddled();
     }
 
-    /** Synced through the visuals flags (bit 15); saved under {@value #MOUNT_KEY}. */
+    /** Panniers or a saddlebag. Synced through the visuals flags (bit 15); saved under {@value #MOUNT_KEY}. */
     public boolean hasPanniers() {
         return this.visuals().panniers();
     }
@@ -392,6 +403,16 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
             }
             return InteractionResult.SUCCESS;
         }
+        if (owner && this.isCreatureSaddled() && !this.hasPanniers() && Saddlebags.typeOf(held) != null) {
+            if (server) {
+                // The item moves, in creative too: a bag with contents must never be copied.
+                this.saddlebag = held.split(1);
+                this.setPanniers(true);
+                this.playSound(SoundEvents.DONKEY_CHEST, 1.0F, 1.0F);
+                return InteractionResult.SUCCESS_SERVER;
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (held.is(Items.SHEARS) && owner && (this.hasPanniers() || this.isCreatureSaddled())) {
             if (this.level() instanceof ServerLevel level) {
                 if (this.hasPanniers()) {
@@ -447,6 +468,13 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
     }
 
     private void openPanniers(ServerPlayer player) {
+        if (!this.saddlebag.isEmpty()) {
+            SaddlebagType type = Saddlebags.typeOf(this.saddlebag);
+            if (type != null) {
+                type.open(player, new SaddlebagView(this.saddlebag));
+            }
+            return;
+        }
         PannierContainer container = this.pannierContainer();
         //? if >=26.4 {
         int rows = Math.clamp(container.getContainerSize() / 9, 1, 6);
@@ -505,9 +533,48 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
         }
     }
 
+    /** The worn bag as its own mod sees it: valid only for the owner, near this mount, while that bag is on it. */
+    private final class SaddlebagView implements WornSaddlebag {
+
+        private final ItemStack bag;
+
+        SaddlebagView(ItemStack bag) {
+            this.bag = bag;
+        }
+
+        @Override
+        public ItemStack stack() {
+            return MountCreature.this.saddlebag == this.bag ? this.bag : ItemStack.EMPTY;
+        }
+
+        @Override
+        public void changed() {
+            // Entities are written with their chunk, so there is nothing to mark.
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            MountCreature mount = MountCreature.this;
+            return !this.stack().isEmpty() && mount.isAlive() && mount.isOwnedBy(player)
+                    && mount.distanceToSqr(player) <= PANNIER_REACH_SQR;
+        }
+
+        @Override
+        public Component title() {
+            return MountCreature.this.getDisplayName();
+        }
+    }
+
     // --- gear drops -----------------------------------------------------------------
 
     private void dropPanniers(ServerLevel level) {
+        if (!this.saddlebag.isEmpty()) {
+            ItemStack bag = this.saddlebag;
+            this.saddlebag = ItemStack.EMPTY;
+            this.setPanniers(false);
+            this.spawnAtLocation(level, bag);
+            return;
+        }
         if (this.panniers != null) {
             Containers.dropContents(level, this, this.panniers);
             this.panniers = null;
@@ -528,7 +595,7 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
         }
     }
 
-    /** Drops everything the mount carries: pannier contents, the chest, then the saddle. */
+    /** Drops everything the mount carries: pannier contents and the chest (or the bag), then the saddle. */
     protected void dropMountGear(ServerLevel level) {
         this.ejectPassengers();
         this.dropPanniers(level);
@@ -581,7 +648,10 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
         ValueOutput output = ValueOutput.of(nbt, this.registryAccess());
     *///?}
         output.store(MOUNT_KEY, MountState.CODEC,
-                new MountState(this.isCreatureSaddled(), this.hasPanniers(), this.stamina()));
+                new MountState(this.isCreatureSaddled(), this.hasPanniers() && this.saddlebag.isEmpty(), this.stamina()));
+        if (!this.saddlebag.isEmpty()) {
+            output.store(SADDLEBAG_KEY, ItemStack.CODEC, this.saddlebag.copy());
+        }
         if (this.panniers != null) {
             List<PannierSlot> slots = new ArrayList<>();
             for (int i = 0; i < this.panniers.getContainerSize(); i++) {
@@ -610,6 +680,10 @@ public abstract class MountCreature extends TameableCreature implements PlayerRi
         this.setSaddled(state.saddled());
         this.setPanniers(state.panniers());
         this.setStamina(state.stamina());
+        this.saddlebag = input.read(SADDLEBAG_KEY, ItemStack.CODEC).orElse(ItemStack.EMPTY);
+        if (!this.saddlebag.isEmpty()) {
+            this.setPanniers(true);
+        }
         List<PannierSlot> slots = input.read(PANNIERS_KEY, PannierSlot.CODEC.listOf()).orElse(List.of());
         if (state.panniers() || !slots.isEmpty()) {
             // Never smaller than the highest saved slot, so a save never loses an item.

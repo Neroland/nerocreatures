@@ -43,7 +43,19 @@ Use a chest on a saddled mount to give it panniers: 9 slots, or 18 with the Stou
 the mount with an empty hand to open them (owner only). Shears take the panniers off; the chest and
 everything in it drop.
 
-The saddle, the panniers and their contents also drop when the mount dies or is released, including
+### Saddlebags from other mods
+
+A mod with backpacks can let its packs hang on a mount in place of the chest. Use such a pack on a saddled mount
+that has no panniers: the mount then carries that very pack, with everything in it and its own number of slots.
+You open it and take it off the same way, and it always comes back as one item with its contents inside. The
+Stout trait only widens chest panniers.
+
+Mod developers register their item with `za.co.neroland.nerocreatures.api.Saddlebags` during mod construction, on
+both sides, and open their own menu for it.
+
+### When they drop
+
+The saddle, the panniers and their contents (or the pack) also drop when the mount dies or is released, including
 when its owner's data is erased.
 
 ## See also

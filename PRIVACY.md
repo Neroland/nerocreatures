@@ -95,7 +95,7 @@ For NeroCreatures the request:
 1. removes every ownership row for that UUID: pets, mounts, drones, eggs and parked pets;
 2. follows each row to its creature and frees it if it is loaded. A **pet** goes wild (owner cleared,
    order reset, Nest home cleared, despawnable again). A **mount** is unsaddled (saddle, panniers and
-   their contents drop where it stands) and goes wild. A **drone** is recalled into its shell. An
+   their contents, or the pack it carries, drop where it stands) and goes wild. A **drone** is recalled into its shell. An
    **egg** row is simply dropped: the egg still hatches, owned by nobody;
 3. sweeps every loaded level for any pet, mount or drone still carrying that UUID and frees it too, so
    erasure is complete even if the index and the world had drifted apart;
