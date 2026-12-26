@@ -22,9 +22,8 @@ import net.minecraft.resources.Identifier;
 *///?}
 
 /**
- * The emissive glow layer: draws {@code <id>_glow.png} full-bright with the eyes render type
- * (additive), its colour multiplied by the clip-driven intensity (0.35 dim, 1.0 full, after the
- * spec's glow rules) and a tint, first match wins: crimson {@code #FF2E4D} pulsing at about 1 Hz for
+ * The emissive glow layer: draws {@code <id>_glow.png} full-bright with the eyes render type,
+ * at the clip-driven intensity (0.35 dim, 1.0 full, after the spec's glow rules) and in a tint, first match wins: crimson {@code #FF2E4D} pulsing at about 1 Hz for
  * alphas; the spec's glow colour for the synced variant (ore families); white-gold {@code #FFF6D6}
  * for Radiant; white. Added only for creatures that have a glow texture.
  */
@@ -54,7 +53,11 @@ public class CreatureGlowLayer extends RenderLayer<CreatureRenderState, Creature
         this.variants = art.variants();
     }
 
-    /** Opaque ARGB for the layer: tint times intensity (the eyes blend is additive). */
+    /**
+     * ARGB for the layer. The eyes blend is translucent from 1.21.2, so the intensity is the alpha there (a darkened
+     * colour would paint dark texels instead of a dim glow); below, the blend is additive and ignores alpha, so the
+     * intensity scales the colour.
+     */
     static int color(double intensity, boolean radiant, boolean alpha, double age) {
         return color(intensity, radiant, alpha, age, -1);
     }
@@ -68,10 +71,14 @@ public class CreatureGlowLayer extends RenderLayer<CreatureRenderState, Creature
             k *= 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(age * Math.PI / 10.0));
         }
         k = Math.max(0.0, Math.min(1.0, k));
-        int r = (int) Math.round(((tint >> 16) & 0xFF) * k);
+        //? if >=1.21.2 {
+        return ((int) Math.round(255 * k) << 24) | tint;
+        //?} else {
+        /*int r = (int) Math.round(((tint >> 16) & 0xFF) * k);
         int g = (int) Math.round(((tint >> 8) & 0xFF) * k);
         int b = (int) Math.round((tint & 0xFF) * k);
         return 0xFF000000 | (r << 16) | (g << 8) | b;
+        *///?}
     }
 
     private int color(CreatureRenderState state) {
@@ -80,6 +87,7 @@ public class CreatureGlowLayer extends RenderLayer<CreatureRenderState, Creature
                 this.variants.glowTint(in.variant));
     }
 
+    // The shorter submitModel forms end in the outline colour, not the tint, so the glow's colour would be lost there.
     //? if >=26.3 {
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, CreatureRenderState state,
@@ -88,7 +96,7 @@ public class CreatureGlowLayer extends RenderLayer<CreatureRenderState, Creature
             return;
         }
         collector.submitModel(this.getParentModel(), state, poseStack, RenderTypes.eyes(this.texture), FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY, color(state));
+                OverlayTexture.NO_OVERLAY, color(state), null, state.outlineColor);
     }
     //?} else if >=1.21.11 {
     /*@Override
@@ -98,7 +106,7 @@ public class CreatureGlowLayer extends RenderLayer<CreatureRenderState, Creature
             return;
         }
         collector.submitModel(this.getParentModel(), state, poseStack, RenderTypes.eyes(this.texture), FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY, color(state), null);
+                OverlayTexture.NO_OVERLAY, color(state), null, state.outlineColor, null);
     }
     *///?} else if >=1.21.9 {
     /*@Override
@@ -108,7 +116,7 @@ public class CreatureGlowLayer extends RenderLayer<CreatureRenderState, Creature
             return;
         }
         collector.submitModel(this.getParentModel(), state, poseStack, RenderType.eyes(this.texture), FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY, color(state), null);
+                OverlayTexture.NO_OVERLAY, color(state), null, state.outlineColor, null);
     }
     *///?} else if >=1.21.2 {
     /*@Override
