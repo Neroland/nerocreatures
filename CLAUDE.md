@@ -11,7 +11,9 @@
   companions and planet bosses; its drops are raw materials the rest of the ecosystem spends.
 - Mod id: **`nerocreatures`** (matches the registry namespace + every loader manifest). Package
   root: `za.co.neroland.nerocreatures`. Author: **Neroland**.
-- Version: **0.14.0** (`mod_version` in `gradle.properties` is the source of truth). 0.14.0 adds
+- Version: **0.15.0** (`mod_version` in `gradle.properties` is the source of truth). 0.15.0 adds the public
+  saddlebag seam (`api/Saddlebags`, `SaddlebagType`, `WornSaddlebag`): `MountCreature` keeps another mod's bag as the
+  very item stack under `nerocreatures:mount.saddlebag`, moved with `split(1)` even in creative so it is never copied. 0.14.0 adds
   `demo/NeroCreaturesDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; it places gallery bays, a
   boss pose and penned livestock through `gallery/MenagerieBuilder.placeBay` / `placeBoss` and
   `GalleryDisplays.penned` / `exhibitPlate`, all tagged displays, so the gallery's no-player-data rules hold there too;
@@ -42,7 +44,7 @@
 ## Dependencies
 
 - **Neroland Core is the ONLY hard dependency** (`nerolandcore_version` in `gradle.properties`,
-  currently `1.37.3`). Declared in all three manifests as required with `ordering = "AFTER"`, with
+  currently `1.37.4`). Declared in all three manifests as required with `ordering = "AFTER"`, with
   the version range floored at the compiled Core version.
 - **No other Nero mod may appear in any manifest.** Cross-mod integration is soft: tag entries use
   `"required": false` and runtime checks go through `isModLoaded(...)`. Everything must degrade

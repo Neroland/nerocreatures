@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-25
+
+### Added
+
+- Saddlebags. A saddled mount can carry a backpack from another mod where its chest panniers would hang, once that mod
+  supports it. The mount carries the very item with everything in it: sneak-use with an empty hand opens it, shears take
+  it off, and it drops whole when the mount dies or is released.
+- For mod developers: `api.Saddlebags`, `api.SaddlebagType` and `api.WornSaddlebag`.
+
+### Changed
+
+- Requires Neroland Core 1.37.4.
+
 ## [0.14.0] - 2026-12-24
 
 ### Added
