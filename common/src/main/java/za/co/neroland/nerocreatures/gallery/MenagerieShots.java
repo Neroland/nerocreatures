@@ -192,7 +192,7 @@ public final class MenagerieShots {
         List<Shot> out = new ArrayList<>();
         out.add(shot("rows", "blocks_row", -44.5, 2.6, 30.5, -44.5, 2.0, 23.5));
         for (int b = 0; b < MenagerieLayout.HABITAT_BLOCKS.size(); b++) {
-            double x = MenagerieLayout.BLOCKS_FIRST_X + 2 * b + 0.5;
+            double x = MenagerieLayout.blockX(b) + 0.5;
             out.add(shot("rows", "block_" + MenagerieLayout.HABITAT_BLOCKS.get(b), x + 0.6, 2.9, 26.0, x, 2.5,
                     23.5));
         }

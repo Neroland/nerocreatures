@@ -10,7 +10,7 @@ resource creatures, humanoid raiders, tameable companions, mounts, livestock and
 drops are deliberately raw materials that other mods spend, and every drop also has a use inside the
 mod.
 
-> **Version 0.15.1.** 38 creatures across nine habitats, including four bosses
+> **Version 0.15.1.** 41 creatures across nine habitats, including four bosses
 > (the Cinder Tyrant and the altar-summoned Rime Matriarch, Bloom Sovereign and Facet Colossus);
 > mounts, husbanded livestock, traits and breeding; habitat blocks and creature gear; the Field
 > Scanner and Bestiary; alphas; a companion-app link (schema 2); and the walkable Menagerie gallery.
@@ -42,8 +42,10 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 - [Traits](Traits.md) — the two traits every tameable carries, inheritance, and the Radiant morph.
 - [Mounts](Mounts.md) — taming, the Creature Saddle, riding, stamina and panniers.
 - [Habitat Blocks](Habitat-Blocks.md) — Nest, Feeding Trough, Incubator, Lure Beacon, Sonic Ward,
-  Terrarium and Creature Plaque.
+  Terrarium, Creature Plaque and Fleece Mat.
 - [Livestock and Breeding](Livestock-and-Breeding.md) — breeding foods, eggs and hatchlings.
+- [Conservatory](Conservatory.md) — the glass animal house: what counts as a room, comfort and what it does.
+- [Rare Species](Rare-Species.md) — the Glimmer Hare, the Opal Strutter and the Nimbus Calf, and how to hatch them.
 - [Colony Menagerie](Colony-Menagerie.md) — the keeper's lodge NeroColonies (1.0.0 or later) can build: three
   levels of stalls, the Beastkeeper and Rancher trades, its pen and its morale bonus.
 - [Gear](Gear.md) — the creature gear and the Capture Pod.

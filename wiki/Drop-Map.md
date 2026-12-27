@@ -48,6 +48,9 @@ item id.
 | Static Swarm (bottled) | Static Jar | `nerocreatures:static_jar` | `neroland:materials/static_jar`, `neroland:highlight/tools` | NeroCreatures (thrown anti-machine tool; 2 Plasma Sacs with a redstone), Nerotech, Nerospace | A bottled charge: disables machines when thrown; EMP/capacitor reagent elsewhere. |
 | Pirate Captain | Captain's Ledger | `nerocreatures:captains_ledger` | `nerocreatures:treasure_maps`, `neroland:quest/treasure_maps`, `neroland:highlight/tools` | NeroCreatures (opens a pirate stash; Creature Plaque display), NeroQuests, structure mods | Marks one stash for the captain's killer; quest and structure hook. |
 | Void Manta | Leather (vanilla), Void Essence | `minecraft:leather`, `nerocreatures:void_essence` | see Void Essence | — | No new drop: Void Essence's second natural source after the Void Crawler. |
+| Glimmer Hare (brushing) | Glimmer Tuft | `nerocreatures:glimmer_tuft` | `neroland:materials/glimmer_tuft`, `neroland:highlight/materials` | NeroCreatures (glowstone; Glow Item Frame; Lure Beacon), NeroDecor, NeroTech | Living light: a renewable glow for lamps, displays and dyes. |
+| Opal Strutter (shedding) | Opal Plume | `nerocreatures:opal_plume` | `neroland:materials/opal_plume`, `neroland:highlight/materials` | NeroCreatures (Plume Brush), NeroDecor, NeroEconomy | A showpiece: ornaments, fine tools and trade. |
+| Nimbus Calf (shearing) | Cloud Fleece | `nerocreatures:cloud_fleece` | `neroland:materials/cloud_fleece`, `neroland:highlight/materials` | NeroCreatures (Fleece Mat; white wool), Nerospace, NeroDecor | Padding that weighs nothing: soft floors, seats and suit lining. |
 | **Any planet boss** | Apex Trophy | `nerocreatures:apex_trophy` | `neroland:materials/apex_trophy`, `neroland:highlight/materials` | NeroCreatures (Creature Plaque display), Nerotech (exotic recipes), NeroEconomy (high value) | The top of the ladder: proof of a boss kill, and the gating reagent for the ecosystem's most expensive recipes. Stacks to 8, because a trophy is meant to be counted rather than accumulated. |
 | Cinder Tyrant (always) | Tyrant Ember | `nerocreatures:tyrant_ember` | `neroland:materials/tyrant_ember`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Heat-gland Greaves from one ember; Creature Plaque display), Nerotech | High-heat fuel / catalyst. Never a commodity (`neroeconomy:never_commodity`). |
 | Rime Matriarch | Matriarch Frostcore | `nerocreatures:matriarch_frostcore` | `neroland:materials/matriarch_frostcore`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Rime Flask; Creature Plaque display), Nerotech, Nerospace | Cryogenic core: coolant and reactor cooling. Stacks to 16. |
@@ -77,6 +80,9 @@ their value even with no other Nero mod installed.
 | Matriarch Frostcore / Colossus Facet / Tyrant Ember | a Rime Flask (with a Glass Bottle) / a Mirror Shield / Heat-gland Greaves | 1 each | Yes |
 | Leviathan Barnacle | A [Capture Pod](Gear.md#capture-pod) (cheap recipe) | 1 per pod | Yes |
 | Lumen Dust, Resonant Membrane | [Habitat blocks](Habitat-Blocks.md): Incubator, Lure Beacon, Sonic Ward | per recipe | Yes |
+| Glimmer Tuft | Glowstone (4); a Glow Item Frame (1); a Lure Beacon in place of Lumen Dust (1) | 4 / 1 / 1 | Yes |
+| Opal Plume | A [Plume Brush](Rare-Species.md#plume-brush) | 1 | Yes |
+| Cloud Fleece | [Fleece Mats](Habitat-Blocks.md#fleece-mat) (2 for 2), or white wool (1 for 2) | 2 / 1 | Yes |
 | Apex Trophy and every signature/boss drop | Shown on a [Creature Plaque](Habitat-Blocks.md#creature-plaque) (`#nerocreatures:trophies`) | 1, returned when taken down | No |
 
 The reagent is consumed on a *failed* taming attempt as well as a successful one — but never when
@@ -132,6 +138,9 @@ table is a plain data file — a pack may override any of them without touching 
 | Bloom Sovereign | Apex Trophy 1, Sovereign Seed 1–2, Refined Crystal 4–8 | altar-summoned only (her pods drop nothing) |
 | Facet Colossus | Apex Trophy 1, Colossus Facet 1, Refined Crystal 6–12, Plasma Sac 4–8 | altar-summoned only |
 | Lumen Moth | Lumen Dust | 0–2 |
+| Glimmer Hare | Glimmer Tuft | 0–1 |
+| Opal Strutter | Opal Plume | 0–1 |
+| Nimbus Calf | Cloud Fleece | 0–1 |
 | Echo Shrike | Resonant Membrane | 0–2 |
 | Lode Tortoise | Lode Scute | 0–1 |
 | Dune Loper | Leather | 0–2 |

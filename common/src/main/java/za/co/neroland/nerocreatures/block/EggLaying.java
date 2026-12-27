@@ -68,7 +68,15 @@ public final class EggLaying {
 
     /** The breeding seam: drops the egg between the parents. */
     static boolean layEgg(ServerLevel level, TameableCreature mother, TameableCreature father, TraitSet traits) {
-        Identifier species = EntityType.getKey(mother.getType());
+        return layEggOf(level, EntityType.getKey(mother.getType()), mother, father, traits);
+    }
+
+    /**
+     * Two parents lay an egg of {@code species}, which may be another species than theirs (a rare find in
+     * a conservatory). Returns {@code false} when that species has no egg item.
+     */
+    public static boolean layEggOf(ServerLevel level, Identifier species, TameableCreature mother,
+            TameableCreature father, TraitSet traits) {
         Optional<Item> item = BuiltInRegistries.ITEM.getOptional(
                 Identifier.fromNamespaceAndPath(species.getNamespace(), eggPath(species.getPath())));
         if (item.isEmpty() || item.get() == Items.AIR) {

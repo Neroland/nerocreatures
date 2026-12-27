@@ -64,6 +64,14 @@ public final class ModBlocks {
             key -> new za.co.neroland.nerocreatures.block.WildNestBlock(
                     za.co.neroland.nerocreatures.block.WildNestBlock.wildNestProperties().setId(key)));
 
+    // Conservatory
+    public static final RegistryEntry<za.co.neroland.nerocreatures.block.ConservatoryHeartBlock> CONSERVATORY_HEART =
+            BLOCKS.register("conservatory_heart", key -> new za.co.neroland.nerocreatures.block.ConservatoryHeartBlock(
+                    za.co.neroland.nerocreatures.block.ConservatoryHeartBlock.heartProperties().setId(key)));
+    public static final RegistryEntry<za.co.neroland.nerocreatures.block.FleeceMatBlock> FLEECE_MAT =
+            BLOCKS.register("fleece_mat", key -> new za.co.neroland.nerocreatures.block.FleeceMatBlock(
+                    za.co.neroland.nerocreatures.block.FleeceMatBlock.matProperties().setId(key)));
+
     private ModBlocks() {
     }
 

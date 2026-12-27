@@ -88,6 +88,18 @@
     {
       "id": "nerocreatures:leviathan_barnacle",
       "required": false
+    },
+    {
+      "id": "nerocreatures:glimmer_tuft",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:opal_plume",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:cloud_fleece",
+      "required": false
     }
   ]
 }

@@ -19,6 +19,13 @@ a fresh mutation instead).
 | Rime Yak | Sweet Berries | live |
 | Mossback | Fern, Short Grass | live |
 | Prism Stag | Amethyst Shard | live |
+| Glimmer Hare | Glow Berries | egg |
+| Opal Strutter | Pumpkin Seeds | egg |
+| Nimbus Calf | Apple | egg |
+
+The last three are [rare species](Rare-Species.md): they never spawn in the wild and breed only in a
+[Conservatory](Conservatory.md). A conservatory also helps every other species: the young grow faster and their
+traits come out better.
 
 The foods are item tags (`nerocreatures:food/<species>`), so a data pack can change them.
 
@@ -43,8 +50,8 @@ a random incubation id and removed when the egg hatches, is taken out or the Inc
 
 ## Colony pens
 
-With NeroColonies (1.0.0 or later) installed, the four livestock species (Lode Tortoise, Mossback, Prism Stag
-and Rime Yak) can be kept in a colony's animal pen. The colony's Beastkeepers herd untamed livestock in the claim
+With NeroColonies (1.0.0 or later) installed, the livestock species (Lode Tortoise, Mossback, Prism Stag,
+Rime Yak, Opal Strutter and Nimbus Calf) can be kept in a colony's animal pen. The colony's Beastkeepers herd untamed livestock in the claim
 into the pen, breed them on their breeding food from colony storage and cull surplus adults; a Lode Tortoise pair
 lays an egg, which goes into colony storage. A colony never tames or owns a creature: its young are born wild, and
 nothing is recorded about any player. An animal inside a colony pen does not despawn. See
@@ -52,6 +59,8 @@ nothing is recorded about any player. An animal inside a colony pen does not des
 
 ## See also
 
+- [Conservatory](Conservatory.md)
+- [Rare Species](Rare-Species.md)
 - [Traits](Traits.md)
 - [Habitat Blocks](Habitat-Blocks.md)
 - [Pets & Drones](Pets-and-Drones.md)

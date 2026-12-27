@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "nerocreatures:block/conservatory_heart"
+    },
+    "lit=true": {
+      "model": "nerocreatures:block/conservatory_heart_lit"
+    }
+  }
+}

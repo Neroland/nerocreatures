@@ -41,6 +41,10 @@ public final class CreatureMilestones {
     /** The player came close to a migrating herd. */
     public static final Identifier FIRST_HERD_SEEN = gate("first_herd_seen");
 
+    // Conservatory: a player looked at a working one / hatched a rare species. Records, never locks.
+    public static final Identifier FIRST_CONSERVATORY = gate("first_conservatory");
+    public static final Identifier FIRST_RARE_SPECIES = gate("first_rare_species");
+
     private CreatureMilestones() {
     }
 

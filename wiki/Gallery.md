@@ -17,7 +17,7 @@ be re-rendered identically after a model or texture change.
 ## `/ncgallery capture`
 
 ```text
-/ncgallery capture [time]               the Menagerie pass (160 shots)
+/ncgallery capture [time]               the Menagerie pass (171 shots)
 /ncgallery capture grid [time]          the grid pass (9 shots)
 /ncgallery capture set <set> [time]     one set (see below)
 /ncgallery capture shot <name>          grab the current view once
@@ -49,12 +49,12 @@ and the shots cannot drift apart.
 | --- | --- | --- | --- |
 | `overview` | top-down, three-quarter, down Central Street | `overview_top`, `gallery_overview`, `overview_street` | 3 |
 | `pavilions` | each habitat bay from its street, and the Leviathan from below | `pavilion_<bay>`, `pavilion_leviathan` | 11 |
-| `creatures` | a portrait of every creature (bosses in phase 1) | `creature_<id>` | 38 |
-| `abilities` | the same portrait during the creature's demo, and each boss pose | `ability_<slot>` | 46 |
+| `creatures` | a portrait of every creature (bosses in phase 1) | `creature_<id>` | 41 |
+| `abilities` | the same portrait during the creature's demo, and each boss pose | `ability_<slot>` | 49 |
 | `alphas` | each alpha beside its base form | `alpha_<id>` | 16 |
-| `radiant` | each Radiant morph, and the whole Trait Wall | `radiant_<id>`, `trait_wall` | 14 |
+| `radiant` | each Radiant morph, and the whole Trait Wall | `radiant_<id>`, `trait_wall` | 17 |
 | `bosses` | each alcove, and each phase pose | `boss_<id>`, `boss_<id>_p<n>` | 16 |
-| `rows` | the habitat blocks (and each block), gear, drops, hatchery, kiosk, both paddock yards | `blocks_row`, `block_<id>`, `gear_row`, `drops_row`, `hatchery`, `kiosk`, `paddock_lopers`, `paddock_mantas` | 16 |
+| `rows` | the habitat blocks (and each block), gear, drops, hatchery, kiosk, both paddock yards | `blocks_row`, `block_<id>`, `gear_row`, `drops_row`, `hatchery`, `kiosk`, `paddock_lopers`, `paddock_mantas` | 18 |
 
 The grid pass shoots `creature_lineup`, `creature_hostiles`, `creature_machines`, `boss_closeup`,
 `drops`, `spawn_eggs`, `grid_radiant`, `grid_alphas` and `grid_overview`.

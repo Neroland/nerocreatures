@@ -13,6 +13,9 @@
     "mossback": {"birth": "live", "studied_threshold": 1},
     "prism_stag": {"birth": "live", "studied_threshold": 1, "product_interval_ticks": 12000},
     "magnet_crab": {"birth": "egg", "studied_threshold": 1},
-    "void_manta": {"birth": "egg", "studied_threshold": 1}
+    "void_manta": {"birth": "egg", "studied_threshold": 1},
+    "glimmer_hare": {"birth": "egg", "studied_threshold": 1, "product_interval_ticks": 8000},
+    "opal_strutter": {"birth": "egg", "studied_threshold": 1, "product_interval_ticks": 9000},
+    "nimbus_calf": {"birth": "egg", "studied_threshold": 1, "product_interval_ticks": 7000}
   }
 }

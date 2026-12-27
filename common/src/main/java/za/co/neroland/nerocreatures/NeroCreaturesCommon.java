@@ -118,6 +118,11 @@ public final class NeroCreaturesCommon {
         IncubatorBlockEntity.configure(() -> NeroCreaturesConfig.INCUBATOR_HATCH_TICKS.get(),
                 () -> NeroCreaturesConfig.INCUBATOR_POWERED_HATCH_TICKS.get(),
                 () -> NeroCreaturesConfig.INCUBATOR_ENERGY_PER_TICK.get());
+        za.co.neroland.nerocreatures.block.ConservatoryHeartBlockEntity.configure(
+                () -> NeroCreaturesConfig.CONSERVATORY_ENABLED.get(), () -> NeroCreaturesConfig.CONSERVATORY_MAX_CELLS.get(),
+                () -> NeroCreaturesConfig.CONSERVATORY_GROWTH_FACTOR.get(),
+                () -> NeroCreaturesConfig.CONSERVATORY_RARE_CHANCE.get(),
+                () -> NeroCreaturesConfig.CONSERVATORY_ENERGY_PER_TICK.get());
         LureBeaconBlockEntity.configure(() -> NeroCreaturesConfig.LURE_BEACON_BAIT_TICKS.get(),
                 () -> NeroCreaturesConfig.LURE_BEACON_WEIGHT_MULTIPLIER.get());
         SonicWardBlockEntity.configure(() -> NeroCreaturesConfig.SONIC_WARD_FUEL_TICKS.get());

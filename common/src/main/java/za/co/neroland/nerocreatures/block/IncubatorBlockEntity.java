@@ -226,6 +226,9 @@ public class IncubatorBlockEntity extends HabitatBlockEntity implements HabitatD
         IncubatorBlock.setPowered(level, pos, state, got > 0L);
         this.progress += IncubatorRules.progressFor(IncubatorRules.PULSE_TICKS, got, wanted, hatch,
                 poweredHatchTicks.getAsInt());
+        // An egg in a working conservatory comes on as fast as the young there grow.
+        this.progress += Math.round(IncubatorRules.PULSE_TICKS
+                * za.co.neroland.nerocreatures.conservatory.ConservatoryRooms.extraGrowthAt(level, pos));
         this.setChanged();
         if (IncubatorRules.ready(this.progress, hatch)) {
             this.hatch(level, pos);

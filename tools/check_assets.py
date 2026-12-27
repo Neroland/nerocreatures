@@ -275,7 +275,8 @@ class Checker:
 
 
 # Vanilla items our recipes may produce, with their max stack size.
-VANILLA_STACKS = {"minecraft:glowstone_dust": 64}
+VANILLA_STACKS = {"minecraft:glowstone_dust": 64, "minecraft:glowstone": 64, "minecraft:glow_item_frame": 64,
+                  "minecraft:white_wool": 64}
 
 
 def item_max_stacks() -> dict:

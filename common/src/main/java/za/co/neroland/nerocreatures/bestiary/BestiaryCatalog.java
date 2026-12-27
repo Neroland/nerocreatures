@@ -114,10 +114,12 @@ public final class BestiaryCatalog {
         h = Habitat.GLACIRA;
         all.add(e("glacite_wisp", h, Kind.TAMEABLE, true));
         all.add(e("rime_yak", h, Kind.LIVESTOCK, true, "rime_wool", "coolant_milk"));
+        all.add(e("nimbus_calf", h, Kind.LIVESTOCK, true, "cloud_fleece")); // rare: hatched only
         all.add(e("frost_lurker", h, Kind.HOSTILE, false, "cryo_fang"));
         all.add(boss("rime_matriarch", h, "rime_matriarch_sigil", "apex_trophy", "matriarch_frostcore"));
         h = Habitat.GREENXERTZ;
         all.add(e("xertz_forager", h, Kind.TAMEABLE, true));
+        all.add(e("glimmer_hare", h, Kind.TAMEABLE, true, "glimmer_tuft")); // rare: hatched only
         all.add(e("spore_drifter", h, Kind.TAMEABLE, true, "drifter_spores"));
         all.add(e("bloom_host", h, Kind.HOSTILE, false, "bloom_heart"));
         all.add(e("mossback", h, Kind.LIVESTOCK, true, "mossback_hide", "raw_mossback"));
@@ -126,6 +128,7 @@ public final class BestiaryCatalog {
         h = Habitat.NYXARA;
         all.add(e("crystal_golem", h, Kind.NEUTRAL, false, "refined_crystal"));
         all.add(e("prism_stag", h, Kind.LIVESTOCK, true, "prism_antler"));
+        all.add(e("opal_strutter", h, Kind.LIVESTOCK, true, "opal_plume")); // rare: hatched only
         all.add(e("shardback", h, Kind.HOSTILE, false, "mirror_scale"));
         all.add(boss("facet_colossus", h, "facet_colossus_sigil", "apex_trophy", "colossus_facet"));
         h = Habitat.ASTEROID;
@@ -167,7 +170,7 @@ public final class BestiaryCatalog {
         return new Entry(id, habitat, Kind.BOSS, false, false, Optional.of(sigil), plain.drops());
     }
 
-    /** All 38 entries in list order. */
+    /** All 41 entries in list order. */
     public static List<Entry> entries() {
         return ENTRIES;
     }

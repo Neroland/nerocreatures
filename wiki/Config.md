@@ -131,6 +131,11 @@ The habitat-block keys are on [Habitat Blocks](Habitat-Blocks.md#config) and the
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
+| `conservatoryEnabled` | true | | false = [Conservatory](Conservatory.md) Hearts do nothing. |
+| `conservatoryMaxCells` | 4096 | 256-4096 | The largest room one heart can tend, in blocks of space. |
+| `conservatoryGrowthFactor` | 2.0 | 1-4 | Growth speed at comfort 100 without power. 1 = no bonus. |
+| `conservatoryRareChance` | 0.15 | 0-1 | The chance of a [rare egg](Rare-Species.md) for each matching pair. 0 = never. |
+| `conservatoryEnergyPerTick` | 20 | 0-10000 | Energy a powered heart uses each tick. 0 = power ignored. |
 | `spacePirateTakesContraband` | true | | Space Pirates pick up loose contraband (max 16, dropped on death). Also needs `mobGriefing`. false = they ignore items. |
 
 ## See also

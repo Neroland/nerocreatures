@@ -250,6 +250,9 @@ public final class MenagerieLayout {
             s("greenxertz", "bloom_host_alpha", "bloom_host", "swift", 22, 22.5, 0),
             s("greenxertz", "mossback", "mossback", "", 27, 27.5, 0),
             s("greenxertz", "drift_leviathan", "drift_leviathan", "", 42, 42.5, 4.0),
+            s("greenxertz", "glimmer_hare", "glimmer_hare", "", 32, 32.5, 0),
+            s("greenxertz", "opal_strutter", "opal_strutter", "", 47, 47.5, 0),
+            s("greenxertz", "nimbus_calf", "nimbus_calf", "", 52, 52.5, 0),
             s("nyxara", "crystal_golem", "crystal_golem", "", -7, -6.5, 0),
             s("nyxara", "prism_stag", "prism_stag", "", -12, -11.5, 0),
             s("nyxara", "shardback", "shardback", "", -17, -16.5, 0),
@@ -387,19 +390,22 @@ public final class MenagerieLayout {
     }
 
     public static final List<TraitDisplay> TRAIT_WALL = List.of(
-            new TraitDisplay("lumen_moth", 6, 8, 7, 1.2),
-            new TraitDisplay("lode_tortoise", 9, 11, 10, 0),
-            new TraitDisplay("dune_loper", 12, 15, 14, 0),
-            new TraitDisplay("strata_hound", 16, 18, 17, 0),
-            new TraitDisplay("slag_beetle", 19, 21, 20, 0),
-            new TraitDisplay("glacite_wisp", 22, 24, 23, 1.2),
-            new TraitDisplay("rime_yak", 25, 28, 27, 0),
+            new TraitDisplay("lumen_moth", 6, 7, 6, 1.2),
+            new TraitDisplay("lode_tortoise", 8, 10, 9, 0),
+            new TraitDisplay("dune_loper", 11, 13, 12, 0),
+            new TraitDisplay("strata_hound", 14, 16, 15, 0),
+            new TraitDisplay("slag_beetle", 17, 19, 18, 0),
+            new TraitDisplay("glacite_wisp", 20, 22, 21, 1.2),
+            new TraitDisplay("rime_yak", 23, 25, 24, 0),
+            new TraitDisplay("nimbus_calf", 26, 28, 27, 0),
             new TraitDisplay("xertz_forager", 29, 31, 30, 0),
             new TraitDisplay("spore_drifter", 32, 34, 33, 1.5),
-            new TraitDisplay("mossback", 35, 38, 37, 0),
-            new TraitDisplay("prism_stag", 39, 41, 40, 0),
-            new TraitDisplay("magnet_crab", 42, 44, 43, 0),
-            new TraitDisplay("void_manta", 45, 51, 48, 1.0));
+            new TraitDisplay("glimmer_hare", 35, 36, 35, 0),
+            new TraitDisplay("mossback", 37, 39, 38, 0),
+            new TraitDisplay("prism_stag", 40, 42, 41, 0),
+            new TraitDisplay("opal_strutter", 43, 45, 44, 0),
+            new TraitDisplay("magnet_crab", 46, 48, 47, 0),
+            new TraitDisplay("void_manta", 49, 53, 51, 1.0));
 
     /** Trait glossary order (the trait pool order). */
     public static final List<String> TRAITS = List.of("hardy", "swift", "keen", "bountiful", "calm", "thrifty",
@@ -447,7 +453,7 @@ public final class MenagerieLayout {
     public record Stand(String item, int x, int z, int y, String variant) {
     }
 
-    /** Gear bay: 14 visible stands. Variant {@code filled} is a Capture Pod holding a Lumen Moth. */
+    /** Gear bay: 15 visible stands. Variant {@code filled} is a Capture Pod holding a Lumen Moth. */
     public static final List<Stand> GEAR = List.of(
             new Stand("mirror_shield", -52, -25, 1, ""),
             new Stand("lurker_cloak", -50, -25, 1, ""),
@@ -456,6 +462,7 @@ public final class MenagerieLayout {
             new Stand("heat_gland_greaves", -44, -25, 1, ""),
             new Stand("graviton_boots", -42, -25, 1, ""),
             new Stand("static_jar", -40, -25, 1, ""),
+            new Stand("plume_brush", -38, -25, 1, ""),
             new Stand("resonant_whistle", -52, -22, 2, ""),
             new Stand("chitin_bulwark", -50, -22, 2, ""),
             new Stand("bloom_amulet", -48, -22, 2, ""),
@@ -464,14 +471,26 @@ public final class MenagerieLayout {
             new Stand("capture_pod", -42, -22, 2, "filled"),
             new Stand("field_scanner", -40, -22, 2, ""));
 
-    /** The six egg items, west to east, in the Hatchery bay. */
+    /** The egg items, west to east, in the Hatchery bay. */
     public static final List<String> EGGS = List.of("lumen_moth_egg", "lode_tortoise_egg", "slag_beetle_egg",
-            "magnet_crab_egg", "spore_drifter_egg", "void_manta_egg");
+            "magnet_crab_egg", "spore_drifter_egg", "void_manta_egg", "glimmer_hare_egg", "opal_strutter_egg",
+            "nimbus_calf_egg");
+
+    /** The column of egg {@code i}: three eggs every five blocks, so nine fit the bay. */
+    public static int eggX(int i) {
+        return 41 + (3 * i + 1) / 2;
+    }
 
     /** Habitat Blocks bay: the real blocks, west to east, at depth 4 on a bench. */
     public static final List<String> HABITAT_BLOCKS = List.of("nest", "feeding_trough", "incubator",
-            "lure_beacon", "sonic_ward", "terrarium", "trophy_plaque", "apex_altar");
-    public static final int BLOCKS_FIRST_X = -52;
+            "lure_beacon", "sonic_ward", "terrarium", "trophy_plaque", "apex_altar", "conservatory_heart",
+            "fleece_mat");
+
+    /** The column of habitat block {@code i}: two blocks every three columns, west of the crust stand. */
+    public static int blockX(int i) {
+        return -53 + (3 * i + 1) / 2;
+    }
+
     public static final int BLOCKS_Z = 23;
     /** The three crust variants' columns, and the crust plate. */
     public static final int[] CRUST_X = {-37, -36, -35};
@@ -505,17 +524,19 @@ public final class MenagerieLayout {
         return out;
     }
 
-    /** Drop stands: 7 columns by 5 rows; row {@code r} stands {@code r} blocks up. */
+    /**
+     * Drop stands on five steps; step {@code r} stands {@code r} blocks up. Four steps of seven, then the
+     * back step: the remaining creature drops side by side, and the four signature drops at its end.
+     */
     public static List<Stand> dropStands() {
         List<String> drops = drops();
         List<Stand> out = new ArrayList<>();
         int creatureDrops = drops.size() - SIGNATURE_DROPS.size();
         int i = 0;
         for (String id : drops) {
-            int index = i < creatureDrops ? i : 35 - SIGNATURE_DROPS.size() + (i - creatureDrops);
-            int row = Math.min(4, index / 7);
-            int col = index % 7;
-            out.add(new Stand(id, 41 + 2 * col, Row.C.z(2 + 2 * row), 1 + row, ""));
+            int row = i < creatureDrops ? Math.min(4, i / 7) : 4;
+            int x = row < 4 ? 41 + 2 * (i % 7) : i < creatureDrops ? 41 + i - 28 : 47 + 2 * (i - creatureDrops);
+            out.add(new Stand(id, x, Row.C.z(2 + 2 * row), 1 + row, ""));
             i++;
         }
         return out;
@@ -525,8 +546,8 @@ public final class MenagerieLayout {
     public static List<Stand> eggStands() {
         List<Stand> out = new ArrayList<>();
         for (int i = 0; i < EGGS.size(); i++) {
-            out.add(new Stand(EGGS.get(i), 42 + 2 * i, Row.B.z(3), 1, ""));
-            out.add(new Stand(EGGS.get(i), 42 + 2 * i, Row.B.z(5), 2, "radiant"));
+            out.add(new Stand(EGGS.get(i), eggX(i), Row.B.z(3), 1, ""));
+            out.add(new Stand(EGGS.get(i), eggX(i), Row.B.z(5), 2, "radiant"));
         }
         return out;
     }
@@ -678,6 +699,9 @@ public final class MenagerieLayout {
             new Demo("drift_leviathan", "ability", 120, 60, "spore_mote", "drift_leviathan.song"),
             new Demo("crystal_golem", "ability", 40, 16, "prism_glint", "crystal_golem.smash"),
             new Demo("prism_stag", "ability", 80, 55, "prism_glint", "prism_stag.shed"),
+            new Demo("glimmer_hare", "ability", 60, 30, "lumen_mote", "glimmer_hare.ambient"),
+            new Demo("opal_strutter", "ability", 80, 40, "prism_glint", "opal_strutter.ambient"),
+            new Demo("nimbus_calf", "ability", 60, 30, "rime_mote", "nimbus_calf.ambient"),
             new Demo("shardback", "ability", 40, 10, "prism_glint", "shardback.deflect"),
             new Demo("asteroid_worm", "ability", 50, 26, "", "asteroid_worm.emerge"),
             new Demo("magnet_crab", "ability", 50, 24, "magnet_spark", "magnet_crab.magnet"),
@@ -871,6 +895,9 @@ public final class MenagerieLayout {
             case "mossback" -> new double[] {1.3, 1.2};
             case "drift_leviathan" -> new double[] {8.75, 3.0};
             case "prism_stag" -> new double[] {0.9, 1.6};
+            case "glimmer_hare" -> new double[] {0.5, 0.5};
+            case "opal_strutter" -> new double[] {0.6, 1.1};
+            case "nimbus_calf" -> new double[] {0.9, 1.0};
             case "shardback" -> new double[] {1.2, 1.1};
             case "magnet_crab" -> new double[] {0.9, 0.55};
             case "gravity_leech" -> new double[] {0.8, 0.5};

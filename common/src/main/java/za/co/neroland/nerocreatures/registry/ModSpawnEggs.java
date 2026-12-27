@@ -154,6 +154,14 @@ public final class ModSpawnEggs {
     public static final RegistryEntry<Item> FACET_COLOSSUS_SPAWN_EGG =
             egg("facet_colossus_spawn_egg", ModEntities.FACET_COLOSSUS);
 
+    // Rare species
+    public static final RegistryEntry<Item> GLIMMER_HARE_SPAWN_EGG =
+            egg("glimmer_hare_spawn_egg", ModEntities.GLIMMER_HARE);
+    public static final RegistryEntry<Item> OPAL_STRUTTER_SPAWN_EGG =
+            egg("opal_strutter_spawn_egg", ModEntities.OPAL_STRUTTER);
+    public static final RegistryEntry<Item> NIMBUS_CALF_SPAWN_EGG =
+            egg("nimbus_calf_spawn_egg", ModEntities.NIMBUS_CALF);
+
     /**
      * Every egg, in roster order — used for the creative tab.
      *
@@ -176,6 +184,7 @@ public final class ModSpawnEggs {
             MAGNET_CRAB_SPAWN_EGG, GRAVITY_LEECH_SPAWN_EGG,
             CACHE_MIMIC_SPAWN_EGG, STATIC_SWARM_SPAWN_EGG, SCRAP_HULK_SPAWN_EGG, PIRATE_CAPTAIN_SPAWN_EGG,
             VOID_MANTA_SPAWN_EGG,
+            GLIMMER_HARE_SPAWN_EGG, OPAL_STRUTTER_SPAWN_EGG, NIMBUS_CALF_SPAWN_EGG,
             RIME_MATRIARCH_SPAWN_EGG, BLOOM_SOVEREIGN_SPAWN_EGG, FACET_COLOSSUS_SPAWN_EGG);
 
     private ModSpawnEggs() {

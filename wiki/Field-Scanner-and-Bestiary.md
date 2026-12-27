@@ -41,7 +41,7 @@ comes in words, never as coordinates. [Living Ecosystems](Living-Ecosystems.md#t
 
 ## Discovery tiers
 
-Each of the 38 creatures has two tiers.
+Each of the 41 creatures has two tiers.
 
 | Tier | How | What it unlocks |
 | --- | --- | --- |

@@ -694,7 +694,7 @@ public final class MenagerieBuilder {
         }
         for (int i = 0; i < MenagerieLayout.EGGS.size(); i++) {
             String egg = MenagerieLayout.EGGS.get(i);
-            sign(w, 42 + 2 * i, 1, MenagerieLayout.Row.B.z(1), sign + "[rotation=8]", false,
+            sign(w, MenagerieLayout.eggX(i), 1, MenagerieLayout.Row.B.z(1), sign + "[rotation=8]", false,
                     Component.translatable("item.nerocreatures." + egg),
                     Component.translatable("gallery.nerocreatures.sign.egg_food"),
                     Component.translatable("gallery.nerocreatures.sign.egg." + egg), Component.empty());
@@ -708,7 +708,7 @@ public final class MenagerieBuilder {
         w.fill(-53, 1, MenagerieLayout.BLOCKS_Z, -35, 1, MenagerieLayout.BLOCKS_Z, "minecraft:smooth_stone");
         for (int i = 0; i < MenagerieLayout.HABITAT_BLOCKS.size(); i++) {
             String id = MenagerieLayout.HABITAT_BLOCKS.get(i);
-            int x = MenagerieLayout.BLOCKS_FIRST_X + 2 * i;
+            int x = MenagerieLayout.blockX(i);
             String spec = "nerocreatures:" + id + (id.equals("trophy_plaque") ? "[facing=south]" : "");
             if (state(spec).isAir()) {
                 w.missing.add(id);

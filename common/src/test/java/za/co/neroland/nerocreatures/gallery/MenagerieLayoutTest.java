@@ -47,7 +47,7 @@ class MenagerieLayoutTest {
                 assertEquals(1, base, entry.id() + " has exactly one base slot");
             }
         }
-        assertEquals(34, MenagerieLayout.baseSlots().size());
+        assertEquals(37, MenagerieLayout.baseSlots().size());
         assertEquals(4, MenagerieLayout.BOSSES.size());
     }
 
@@ -61,7 +61,7 @@ class MenagerieLayoutTest {
             assertEquals(entry.radiant(), wall.contains(entry.id()), entry.id());
         }
         assertEquals(16, MenagerieLayout.alphaSlots().size());
-        assertEquals(13, MenagerieLayout.TRAIT_WALL.size());
+        assertEquals(16, MenagerieLayout.TRAIT_WALL.size());
         Map<String, Integer> modifiers = new HashMap<>();
         MenagerieLayout.alphaSlots().forEach(s -> modifiers.merge(s.alpha(), 1, Integer::sum));
         assertEquals(7, modifiers.size(), "all seven modifiers shown");
@@ -84,9 +84,9 @@ class MenagerieLayoutTest {
                 assertTrue(blocks.contains(parts[2]), "block placed: " + parts[2]);
             }
         }
-        assertEquals(35, MenagerieLayout.dropStands().size(), "35 drops on the stepped stand");
-        assertEquals(14, MenagerieLayout.GEAR.size());
-        assertEquals(12, MenagerieLayout.eggStands().size());
+        assertEquals(38, MenagerieLayout.dropStands().size(), "38 drops on the stepped stand");
+        assertEquals(15, MenagerieLayout.GEAR.size());
+        assertEquals(18, MenagerieLayout.eggStands().size());
     }
 
     // --- 2. fit ------------------------------------------------------------------------------------
@@ -152,7 +152,7 @@ class MenagerieLayoutTest {
         for (int[] p : MenagerieLayout.plates()) {
             plates.add(p[0] + "," + p[1]);
         }
-        assertEquals(34 + 12 + 1, plates.size(), "47 plates");
+        assertEquals(37 + 12 + 1, plates.size(), "50 plates");
         MenagerieLayout.Box box = MenagerieLayout.BUILD_BOX;
         for (int x = box.minX(); x <= box.maxX(); x++) {
             for (int z = box.minZ(); z <= box.maxZ(); z++) {
@@ -187,13 +187,13 @@ class MenagerieLayoutTest {
 
     @Test
     void budgetWithinCaps() {
-        assertEquals(82, MenagerieLayout.menagerieMobs());
-        assertEquals(124, MenagerieLayout.menagerieItemStands());
+        assertEquals(88, MenagerieLayout.menagerieMobs());
+        assertEquals(137, MenagerieLayout.menagerieItemStands());
         assertEquals(23, MenagerieLayout.labels().size());
-        assertEquals(230, MenagerieLayout.menagerieEntities());
+        assertEquals(249, MenagerieLayout.menagerieEntities());
         assertTrue(MenagerieLayout.menagerieMobs() <= MenagerieLayout.MAX_MOBS);
         assertTrue(MenagerieLayout.menagerieEntities() <= MenagerieLayout.MAX_ENTITIES);
-        assertEquals(67, MenagerieLayout.gridMobs());
+        assertEquals(73, MenagerieLayout.gridMobs());
         assertTrue(MenagerieLayout.gridMobs() <= MenagerieLayout.MAX_MOBS);
         assertEquals(4, MenagerieLayout.MAX_RUNNING_DEMOS);
     }
@@ -254,7 +254,7 @@ class MenagerieLayoutTest {
         for (MenagerieLayout.BossPose p : MenagerieLayout.BOSS_POSES) {
             assertTrue(MenagerieLayout.demo(p.suffix()).isPresent(), p.suffix());
         }
-        assertEquals(47, MenagerieLayout.DEMOS.size());
+        assertEquals(50, MenagerieLayout.DEMOS.size());
         for (MenagerieLayout.Demo demo : MenagerieLayout.DEMOS) {
             assertTrue(demo.shoot() < demo.ticks(), demo.slot());
             MenagerieLayout.Box box = MenagerieLayout.slotBox(demo.slot()).orElseThrow();
@@ -283,15 +283,15 @@ class MenagerieLayoutTest {
     // --- shots -------------------------------------------------------------------------------------
 
     @Test
-    void harnessShotListIs160NamedShots() {
+    void harnessShotListIs171NamedShots() {
         List<MenagerieShots.Shot> shots = MenagerieShots.menagerie();
-        assertEquals(160, shots.size());
+        assertEquals(171, shots.size());
         Set<String> names = new HashSet<>();
         shots.forEach(s -> assertTrue(names.add(s.name()), "unique " + s.name()));
         Map<String, Integer> perSet = new HashMap<>();
         shots.forEach(s -> perSet.merge(s.set(), 1, Integer::sum));
-        assertEquals(Map.of("overview", 3, "pavilions", 11, "creatures", 38, "abilities", 46, "alphas", 16,
-                "radiant", 14, "bosses", 16, "rows", 16), perSet);
+        assertEquals(Map.of("overview", 3, "pavilions", 11, "creatures", 41, "abilities", 49, "alphas", 16,
+                "radiant", 17, "bosses", 16, "rows", 18), perSet);
         assertTrue(names.contains("gallery_overview"), "the published lead image keeps its name");
         for (MenagerieShots.Shot s : shots) {
             if (s.set().equals("abilities")) {

@@ -1,0 +1,70 @@
+{
+  "parent": "minecraft:block/thin_block",
+  "textures": {
+    "particle": "nerocreatures:block/fleece_mat",
+    "wool": "nerocreatures:block/fleece_mat"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#wool",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#wool"
+        },
+        "north": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#wool",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#wool",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#wool",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0,
+            13,
+            16,
+            16
+          ],
+          "texture": "#wool",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

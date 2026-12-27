@@ -51,6 +51,11 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("wild_nest", key -> BlockEntityTypeCompat.create(
                     za.co.neroland.nerocreatures.block.WildNestBlockEntity::new, ModBlocks.WILD_NEST.get()));
 
+    // Conservatory
+    public static final RegistryEntry<BlockEntityType<za.co.neroland.nerocreatures.block.ConservatoryHeartBlockEntity>> CONSERVATORY_HEART =
+            BLOCK_ENTITIES.register("conservatory_heart", key -> BlockEntityTypeCompat.create(
+                    za.co.neroland.nerocreatures.block.ConservatoryHeartBlockEntity::new, ModBlocks.CONSERVATORY_HEART.get()));
+
     private ModBlockEntities() {
     }
 
