@@ -55,8 +55,10 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 - [Bosses and the Apex Altar](Bosses.md) — the four bosses, their phases and arenas, the Apex Altar
   and its sigils, the exact contribution reward split, and the `nerocreatures:boss_pressure` event
   channel other mods can listen to.
+- [Titans](Titans.md) — the three giants that roam the open land, the Hunt Horn, the fight, and what a
+  hunt pays.
 - [Commands](Commands.md) — the `/nerocreatures` operator tree: `list`, `caps`, `summon-boss`,
-  `export`, `budget`, `ecosystem`, `telemetry-test` and `gallery` (`grid`, `tour`, `demo`, `clear`).
+  `export`, `budget`, `ecosystem`, `titan`, `telemetry-test` and `gallery` (`grid`, `tour`, `demo`, `clear`).
 - [Menagerie](Menagerie.md) — the creative showcase: every creature with a sign and a demo plate,
   the boss hall, the paddock, the Trait Wall, the tour and `gallery clear`.
 - [Gallery & screenshot capture](Gallery.md) — the `/ncgallery` capture harness, the shot list, and

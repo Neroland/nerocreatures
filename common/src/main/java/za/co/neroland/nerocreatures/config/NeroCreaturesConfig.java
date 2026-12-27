@@ -438,6 +438,23 @@ public final class NeroCreaturesConfig {
             "conservatoryEnergyPerTick", 20, 0, 10000, true,
             "Energy a working Conservatory Heart takes per tick from adjacent storages for half as much extra growth again. 0 = power ignored.");
 
+    // Titans and the Hunt Horn
+    public static final ConfigValue<Boolean> TITANS_ENABLED = SCHEMA.bool(
+            "titansEnabled", true, true,
+            "One titan may roam each world. false = none comes and one that is there stays out of sight until this is on again.");
+
+    public static final ConfigValue<Integer> TITAN_RETURN_DAYS = SCHEMA.intRange(
+            "titanReturnDays", 5, 1, 100, true,
+            "Minecraft days after a titan fell before the next one may come to that world.");
+
+    public static final ConfigValue<Integer> HUNT_HORN_COOLDOWN_SECONDS = SCHEMA.intRange(
+            "huntHornCooldownSeconds", 30, 1, 3600, true,
+            "Seconds between two calls of the Hunt Horn.");
+
+    public static final ConfigValue<Integer> TITAN_GLIDER_SINK_PERCENT = SCHEMA.intRange(
+            "titanGliderSinkPercent", 12, 5, 60, true,
+            "How fast a worn Sky Sail Glider sinks, in hundredths of a block a tick (12 = 2.4 blocks a second).");
+
     private NeroCreaturesConfig() {
     }
 

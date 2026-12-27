@@ -131,6 +131,20 @@ one of each species 0.58 ms. No species costs more than 0.05 ms per creature. Bu
 `gradlew :neoforge:<mc>:runBudgetProbe -PbudgetProbe` (a throwaway flat world; it writes
 `runs/probe/budget-probe-<mc>.txt` and stops on its own).
 
+## `/nerocreatures titan`
+
+Looks after the [titan](Titans.md) of the world you are in.
+
+```text
+/nerocreatures titan                     which titan roams here, where, and how it is doing
+/nerocreatures titan status              the same
+/nerocreatures titan summon <species>    puts one 48 blocks ahead of you: mountainback, stiltstrider or skyrafter
+/nerocreatures titan remove              takes it away, without loot; the next one comes as usual
+```
+
+A world holds one titan, so `summon` refuses while there is one. The answer names the titan's place and
+condition, never a player's.
+
 ## `/nerocreatures telemetry-test`
 
 Fires one synthetic crash-reporting event, to confirm end-to-end reporting on a real jar.
@@ -190,8 +204,8 @@ Write the creature as `lunar_stalker` or `mossback`; tab completion lists those 
 
 ## Commands NeroCreatures deliberately does not add
 
-- **No spawn command.** Spawn eggs already exist for every creature except the Terraforming Drone,
-  and `/summon` already works.
+- **No general spawn command.** Spawn eggs already exist for every creature except the Terraforming
+  Drone and the titans, and `/summon` already works.
 - **No "give me a pet" or "untame" command.** Taming is a thing you do to an animal in front of you;
   ownership is checked at tame time and would be trivially defeated by a command that skipped it.
 - **No cap override command.** The caps are configuration, hot-reloadable with

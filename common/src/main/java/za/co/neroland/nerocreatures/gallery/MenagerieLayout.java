@@ -508,7 +508,7 @@ public final class MenagerieLayout {
     public static List<String> drops() {
         Set<String> ordered = new LinkedHashSet<>();
         for (BestiaryCatalog.Entry entry : BestiaryCatalog.entries()) {
-            if (entry.boss()) {
+            if (entry.boss() || entry.titan()) {
                 continue;
             }
             for (String id : entry.drops()) {
@@ -822,7 +822,7 @@ public final class MenagerieLayout {
         int i = 0;
         for (BestiaryCatalog.Entry entry : BestiaryCatalog.entries()) {
             String id = entry.id();
-            if (entry.boss() || id.equals("void_manta") || id.equals("drift_leviathan")) {
+            if (entry.boss() || entry.titan() || id.equals("void_manta") || id.equals("drift_leviathan")) {
                 continue;
             }
             out.add(new GridExhibit(id, 14 + 4 * (i % 10), rows[i / 10], hover(id), "", false));

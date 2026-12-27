@@ -692,7 +692,8 @@ public final class BestiaryScreen extends Screen {
             goal = study == StudyKind.KILLS ? (entry.elite() ? BestiaryRules.KILLS_ELITE : BestiaryRules.KILLS_COMMON) : 1;
             progress = ClientBestiary.tier(entry.id()) == Tier.STUDIED ? goal : 0;
         }
-        return Component.translatable(K + "goal." + study.name().toLowerCase(Locale.ROOT), progress, goal);
+        String rule = entry.titan() ? "titan_hunt" : study.name().toLowerCase(Locale.ROOT);
+        return Component.translatable(K + "goal." + rule, progress, goal);
     }
 
     // --- viewport -------------------------------------------------------------------------------

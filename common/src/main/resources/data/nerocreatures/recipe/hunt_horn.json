@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "L": "nerocreatures:lumen_dust",
+    "S": "nerocreatures:lode_scute"
+  },
+  "pattern": [
+    "  S",
+    "LCS",
+    "CC "
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerocreatures:hunt_horn"
+  }
+}

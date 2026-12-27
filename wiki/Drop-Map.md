@@ -56,6 +56,9 @@ item id.
 | Rime Matriarch | Matriarch Frostcore | `nerocreatures:matriarch_frostcore` | `neroland:materials/matriarch_frostcore`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Rime Flask; Creature Plaque display), Nerotech, Nerospace | Cryogenic core: coolant and reactor cooling. Stacks to 16. |
 | Bloom Sovereign | Sovereign Seed | `nerocreatures:sovereign_seed` | `neroland:materials/sovereign_seed`, `neroland:highlight/materials`, `nerocreatures:drops/organic` | NeroCreatures (breaks down into 4 Bloom Hearts), NeroAgriculture | Growth catalyst / resource seed. Stacks to 16. |
 | Facet Colossus (always) | Colossus Facet | `nerocreatures:colossus_facet` | `neroland:materials/colossus_facet`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Mirror Shield from one facet; Creature Plaque display), Nerotech, Nerospace | Optical focus: lasers and resonators. Never a commodity. |
+| Any [titan](Titans.md) | Titan Plate | `nerocreatures:titan_plate` | `neroland:materials/titan_plate`, `neroland:highlight/materials`, `nerocreatures:drops/organic` | NeroCreatures (Titan Harness, Sky Sail Glider; Creature Plaque display), Nerotech, Nerospace | Living armour plate: heavy hull and casing. Never a commodity. |
+| Any [titan](Titans.md) | Titan Sinew | `nerocreatures:titan_sinew` | `neroland:materials/titan_sinew`, `neroland:highlight/materials`, `nerocreatures:drops/organic` | NeroCreatures (Titan Harness, Sky Sail Glider; Creature Plaque display), NeroLogistics | The strongest cable there is. Never a commodity. |
+| Skyrafter | Sky Sail | `nerocreatures:sky_sail` | `neroland:materials/sky_sail`, `neroland:highlight/materials`, `nerocreatures:drops/organic` | NeroCreatures (Sky Sail Glider; Creature Plaque display), Nerospace | Sail and parachute cloth. Never a commodity. |
 | (crafted from habitat drops) | Boss sigils (4) | `nerocreatures:<boss>_sigil` | `nerocreatures:sigils`, `neroland:highlight/tools` | NeroCreatures (summon a boss at an [Apex Altar](Bosses.md#the-apex-altar)), NeroQuests | Not a drop. No sigil uses a boss signature drop. |
 
 ## Consumption inside NeroCreatures
@@ -78,6 +81,9 @@ their value even with no other Nero mod installed.
 | Sovereign Seed | Breaking down into Bloom Hearts | 1 → 4 | Yes |
 | Graviton Node, Resonant Membrane, Lode Scute + Slag Carapace + Worm Chitin, Charged Sand + Void Essence, Heat Gland, Rime Wool + Cryo Fang, Coolant Milk, Bloom Heart, Mirror Scale | Crafting the nine [creature gear](Gear.md) items | see [Gear](Gear.md) | Yes (the milk bucket comes back) |
 | Matriarch Frostcore / Colossus Facet / Tyrant Ember | a Rime Flask (with a Glass Bottle) / a Mirror Shield / Heat-gland Greaves | 1 each | Yes |
+| Titan Plate, Titan Sinew | A [Titan Harness](Titans.md#what-to-make-of-it) | 6, 2 | Yes |
+| Sky Sail, Titan Plate, Titan Sinew | A [Sky Sail Glider](Titans.md#what-to-make-of-it) | 3, 1, 2 | Yes |
+| Lode Scute, Lumen Dust | A [Hunt Horn](Titans.md#the-hunt-horn) (with 3 copper) | 2, 1 | Yes |
 | Leviathan Barnacle | A [Capture Pod](Gear.md#capture-pod) (cheap recipe) | 1 per pod | Yes |
 | Lumen Dust, Resonant Membrane | [Habitat blocks](Habitat-Blocks.md): Incubator, Lure Beacon, Sonic Ward | per recipe | Yes |
 | Glimmer Tuft | Glowstone (4); a Glow Item Frame (1); a Lure Beacon in place of Lumen Dust (1) | 4 / 1 / 1 | Yes |
@@ -167,6 +173,8 @@ table is a plain data file — a pack may override any of them without touching 
 | Pirate Captain | Contraband 2–5, Gold Ingot 1–3 | (+ the Captain's Ledger, to the killer only) |
 | Pirate stash (ledger) | Contraband 4–8, Gold Ingot 3–7, Plasma Sac 1–3, Salvaged Circuitry 2–5, Emerald 1–4; Android Core 25%, Diamond 30% | `nerocreatures:gameplay/pirate_stash` |
 | Void Manta | Leather 0–2, Void Essence 0–1 | |
+| Mountainback, Stiltstrider | Titan Plate 1–2, Titan Sinew 1–2 | a called hunt pays far more, see [Titans](Titans.md#what-a-hunt-pays) |
+| Skyrafter | Titan Plate 1–2, Titan Sinew 1–2, Sky Sail 1 at 50% | a called hunt pays far more |
 
 Lode Tortoise **nodules** are not loot: they are harvested from a living tortoise and yield vanilla
 coal, raw copper, iron or gold nuggets, redstone, lapis, diamond or emerald, capped by

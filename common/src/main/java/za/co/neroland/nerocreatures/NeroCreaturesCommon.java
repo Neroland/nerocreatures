@@ -141,6 +141,7 @@ public final class NeroCreaturesCommon {
         GearSettings.resonantWhistleRange = () -> NeroCreaturesConfig.RESONANT_WHISTLE_RANGE.get();
         GearSettings.chitinBulwarkCooldownTicks = () -> NeroCreaturesConfig.CHITIN_BULWARK_COOLDOWN_TICKS.get();
         GearSettings.bloomAmuletCooldownTicks = () -> NeroCreaturesConfig.BLOOM_AMULET_COOLDOWN_TICKS.get();
+        GearSettings.titanGliderSinkPercent = () -> NeroCreaturesConfig.TITAN_GLIDER_SINK_PERCENT.get();
         SpacePirate.configureContraband(NeroCreaturesConfig.SPACE_PIRATE_TAKES_CONTRABAND);
         // 8h. Egg layer: egg-birth species drop <species>_egg instead of a baby (live birth if the item is missing).
         EggLaying.init();
@@ -153,6 +154,8 @@ public final class NeroCreaturesCommon {
         // 10. The summonable-boss registry. After the entity types for the same reason as the spawn
         //     table, and after the spawn table because a boss's natural-spawn rule is part of it.
         BossSummons.init();
+        // 10b. Titans: the Field Scanner's line about tracks. The book itself is read on the first tick.
+        za.co.neroland.nerocreatures.titan.Titans.init();
         // 11. The NeroLink module registers NeroCreatures' read/write/live surfaces with Core's link
         //     registry. It goes LAST so a companion client is never told about something before the
         //     mod itself has finished reacting to it, and its own init swallows any failure — a

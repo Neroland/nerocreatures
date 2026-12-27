@@ -11,6 +11,8 @@ public final class BestiaryRules {
 
     /** Scan reach and the hit-box inflation of the ray. */
     public static final double SCAN_RANGE = 8.0D;
+    /** A titan is read from further off: up close there is only a wall of hide. */
+    public static final double TITAN_SCAN_RANGE = 48.0D;
     public static final double SCAN_INFLATE = 0.3D;
     /** On-target server ticks a scan needs. */
     public static final int SCAN_TICKS = 40;
@@ -58,7 +60,7 @@ public final class BestiaryRules {
         return switch (kind) {
             case TAMEABLE, DRONE, MOUNT -> StudyKind.TAME_OR_BREED;
             case LIVESTOCK, AMBIENT -> StudyKind.HARVEST_OR_BREED;
-            case BOSS -> StudyKind.BOSS_FIGHT;
+            case BOSS, TITAN -> StudyKind.BOSS_FIGHT;
             case NEUTRAL, HOSTILE, ELITE -> StudyKind.KILLS;
         };
     }
@@ -105,7 +107,7 @@ public final class BestiaryRules {
     /** The Studied reward in experience points. */
     public static int rewardXp(Kind kind) {
         return switch (kind) {
-            case BOSS -> REWARD_XP_BOSS;
+            case BOSS, TITAN -> REWARD_XP_BOSS;
             case ELITE -> REWARD_XP_ELITE;
             default -> REWARD_XP;
         };

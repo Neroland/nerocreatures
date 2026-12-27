@@ -36,6 +36,8 @@ import za.co.neroland.nerocreatures.entity.mount.MountCreature;
 import za.co.neroland.nerocreatures.entity.tame.TameableCreature;
 import za.co.neroland.nerocreatures.spawn.CreatureSpawns;
 import za.co.neroland.nerocreatures.spawn.SpawnRule;
+import za.co.neroland.nerocreatures.titan.TitanRules;
+import za.co.neroland.nerocreatures.titan.Titans;
 import za.co.neroland.nerocreatures.trait.TraitSet;
 import za.co.neroland.nerocreatures.telemetry.NeroCreaturesTelemetry;
 
@@ -236,6 +238,10 @@ public final class CreatureLinkSnapshots implements LinkSnapshotProvider {
             }
             fights.add(new CreatureLinkJson.Fight(fight, controller.bossId(), controller.dimensionId(),
                     controller.phaseNumber(), controller.phaseCount(), controller.healthFraction()));
+        }
+        for (Titans.Hunt hunt : Titans.hunts(server)) {
+            fights.add(new CreatureLinkJson.Fight(hunt.fight(), hunt.titan(), hunt.dimension(), hunt.phase(),
+                    TitanRules.PHASES, hunt.health()));
         }
         return CreatureLinkJson.bosses(fights, BossContributionState.get(server), playerId,
                 AltarUses.rows(server, playerId), CreatureLinkAccess.isOnline(server, playerId));

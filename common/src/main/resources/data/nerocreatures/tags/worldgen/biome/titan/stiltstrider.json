@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "#nerocreatures:habitat/mars",
+    "#nerocreatures:habitat/cindara",
+    "#nerocreatures:habitat/luna",
+    "minecraft:desert",
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna",
+    "minecraft:badlands",
+    "minecraft:wooded_badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ]
+}

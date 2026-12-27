@@ -1,0 +1,9 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "nerocreatures:titan_harness"
+      }
+    ]
+  }
+}

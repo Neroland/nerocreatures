@@ -1,9 +1,10 @@
 # Gear
 
-Ten creature-gear items, each made from a habitat drop, plus the Capture Pod. Gear does not stack,
+Twelve creature-gear items, each made from what creatures drop, plus the Capture Pod. Gear does not stack,
 is not enchantable and keeps its effect on a vanilla item cooldown (never shorter than one second).
 **Passive** gear works when worn in its slot (Minecraft 1.21.2 and newer) or held in either hand
-(the only way on 1.21.1). **Active** gear works on use. Every number is a server config key.
+(the only way on 1.21.1). The two titan pieces work only when worn; on 1.21.1 and older the off hand
+stands in for the chest slot. **Active** gear works on use. Every number is a server config key.
 
 | Item | Made from | Kind | Effect | Config |
 | --- | --- | --- | --- | --- |
@@ -16,6 +17,8 @@ is not enchantable and keeps its effect on a vanilla item cooldown (never shorte
 | Resonant Whistle | Resonant Membrane x2 + Copper | use | Calls up to 8 of your own loaded pets and mounts in this dimension within range; ones on Sit or Stay stay put. | `resonantWhistleCooldownTicks` 600, `resonantWhistleRange` 48 |
 | Chitin Bulwark | Slag Carapace + Worm Chitin + Lode Scute | held | +0.4 knockback resistance while held; braces (Absorption II, 10 s) at 40% health or less. | `chitinBulwarkCooldownTicks` 1800 |
 | Bloom Amulet | Bloom Heart + String + Gold | held | Regeneration I for 5 s at 60% health or less; never stacks. | `bloomAmuletCooldownTicks` 900 |
+| Titan Harness | 6 Titan Plates + 2 Titan Sinew | chest | 8 armour, 3 toughness and a quarter less knockback. See [Titans](Titans.md). | |
+| Sky Sail Glider | 3 Sky Sails + Titan Plate + 2 Titan Sinew | chest | Opens after a two-block fall and glides where you look; sneak to fold it. | `titanGliderSinkPercent` 12 |
 | Static Jar | bottling a weakened Static Swarm | thrown | Disables mechanical creatures for 5 s. See [Wrecks & Pirates](Wrecks-and-Pirates.md). | |
 
 ## Capture Pod

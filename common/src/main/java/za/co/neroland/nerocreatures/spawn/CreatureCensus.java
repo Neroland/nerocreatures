@@ -24,6 +24,7 @@ import net.minecraft.world.phys.AABB;
 import za.co.neroland.nerocreatures.config.NeroCreaturesConfig;
 import za.co.neroland.nerocreatures.entity.base.NeroCreatureEntity;
 import za.co.neroland.nerocreatures.entity.tame.TameableCreature;
+import za.co.neroland.nerocreatures.entity.titan.TitanEntity;
 
 /**
  * Population accounting for the spawn caps — "how many NeroCreatures are alive here right now".
@@ -135,8 +136,8 @@ public final class CreatureCensus {
         Set<EntityType<?>> capped = overworld ? overworldCappedTypes() : Set.of();
         int[] cappedCount = new int[1];
         Predicate<Entity> tally = entity -> {
-            if (za.co.neroland.nerocreatures.gallery.GalleryDisplays.isDisplay(entity)) {
-                return false; // gallery displays never count toward any cap
+            if (za.co.neroland.nerocreatures.gallery.GalleryDisplays.isDisplay(entity) || entity instanceof TitanEntity) {
+                return false; // gallery displays and titans never count toward any cap
             }
             if (!capped.isEmpty() && capped.contains(entity.getType())) {
                 cappedCount[0]++;
@@ -202,7 +203,9 @@ public final class CreatureCensus {
         AABB box = new AABB(
                 chunk.getMinBlockX(), minY, chunk.getMinBlockZ(),
                 chunk.getMaxBlockX() + 1.0D, minY + level.getHeight(), chunk.getMaxBlockZ() + 1.0D);
-        return level.getEntitiesOfClass(NeroCreatureEntity.class, box, entity -> !za.co.neroland.nerocreatures.gallery.GalleryDisplays.isDisplay(entity)).size()
+        return level.getEntitiesOfClass(NeroCreatureEntity.class, box,
+                        entity -> !(entity instanceof TitanEntity)
+                                && !za.co.neroland.nerocreatures.gallery.GalleryDisplays.isDisplay(entity)).size()
                 + level.getEntitiesOfClass(TameableCreature.class, box, entity -> !za.co.neroland.nerocreatures.gallery.GalleryDisplays.isDisplay(entity)).size();
     }
 

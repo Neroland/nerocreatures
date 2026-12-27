@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "K": "nerocreatures:sky_sail",
+    "P": "nerocreatures:titan_plate",
+    "S": "nerocreatures:titan_sinew"
+  },
+  "pattern": [
+    "KKK",
+    "SPS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerocreatures:titan_glider"
+  }
+}

@@ -21,6 +21,10 @@ other mobs do nothing to it. `/kill` and the void still work. A boss never goes 
 never rides a minecart or boat, so it cannot be carried out of its arena. Every boss drops one **Apex Trophy**, its
 signature drop and Refined Crystal (see each boss and the [Drop Map](Drop-Map.md)).
 
+**Titans are something else.** They roam the open land, leave you alone until attacked and are hunted
+with a Hunt Horn instead of a sigil. A called hunt shares its rewards by the same rule as a summoned
+fight. See [Titans](Titans.md).
+
 ## The Cinder Tyrant
 
 *Something the ember world made out of its own crust, and then could not put back.*
@@ -241,7 +245,7 @@ the loot table alone.
 
 ## What is stored about you, and for how long
 
-A summoned fight keeps one thing: **your game UUID and a running damage total**, in a world-save
+A summoned fight, or a called [titan hunt](Titans.md), keeps one thing: **your game UUID and a running damage total**, in a world-save
 store called `nerocreatures:boss_contribution`, plus one "last updated" timestamp per player.
 
 - **No names, no coordinates, no per-hit history.** A row is a UUID and a number.

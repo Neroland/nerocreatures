@@ -11,7 +11,7 @@ data from the mod.
 | Record | Where | What it holds | How long |
 | --- | --- | --- | --- |
 | Ownership index | the world save | your game UUID and, per creature you own, its id, kind (pet, mount, drone, egg), type, dimension and `parked` flag; an egg's hatch time | until you are erased |
-| Boss contribution | the world save | per **summoned** fight: a random fight id, the boss, and each participant's damage | deleted when the fight ends |
+| Boss contribution | the world save | per **summoned** fight or called titan hunt: a random fight id, the boss, and each participant's damage | deleted when the fight ends |
 | Owner on the creature | the creature itself | your UUID on a tamed pet or mount (vanilla's own field) or a deployed drone | until it is freed |
 | Nest home | the creature itself | the Nest's dimension and block position | until un-homed or freed |
 | Bestiary and milestone gates | Neroland Core's progression store | which species you scanned or studied; first tame, deploy and breed | Core's retention |

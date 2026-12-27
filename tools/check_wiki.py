@@ -151,7 +151,7 @@ def parse_tree(text: str, splices: dict) -> Node:
         elif match.group(4):
             frame = frames[-1]
             if frame[2] is None and depth == frame[0]:
-                frame[2] = splices[match.group(4).lower()]
+                frame[2] = splices[match.group(4)]
                 frame[1].children.append(frame[2])
         elif tok == "(":
             depth += 1
@@ -180,12 +180,13 @@ def segment(text: str, start: str) -> str:
 
 
 def code_commands() -> tuple:
-    splices = {}
-    for name in ("Budget", "Ecosystem"):
-        src = read(os.path.join(JAVA, "command", name + "Command.java"))
-        splices[name.lower()] = parse_tree(segment(src, "node() {\n        return ").replace("\r", ""), {}).children[0]
     main_src = read(os.path.join(JAVA, "command", "CreatureCommands.java"))
-    main = parse_tree(segment(main_src, "dispatcher.register("), splices)
+    # Every subtree in a file of its own: ``.then(TitanCommand.node())``.
+    nodes = {}
+    for name in re.findall(r"\b(\w+)Command\.node\(\)", main_src):
+        src = read(os.path.join(JAVA, "command", name + "Command.java")).replace("\r", "")
+        nodes[name] = parse_tree(segment(src, "node() {\n        return "), {}).children[0]
+    main = parse_tree(segment(main_src, "dispatcher.register("), nodes)
     client_src = read(os.path.join(JAVA, "client", "GalleryCaptureHarness.java"))
     client = parse_tree(segment(client_src, "dispatcher.register("), {})
     return ["/" + p for p in runnable_paths(main)], ["/" + p for p in runnable_paths(client)]

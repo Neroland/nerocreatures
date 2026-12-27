@@ -1,0 +1,7 @@
+{
+  "scope": "player",
+  "requires": [
+    "nerocreatures:bestiary/scanned/stiltstrider"
+  ],
+  "title": "Stiltstrider studied"
+}

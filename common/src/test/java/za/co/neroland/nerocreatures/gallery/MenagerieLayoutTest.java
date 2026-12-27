@@ -40,7 +40,9 @@ class MenagerieLayoutTest {
         for (BestiaryCatalog.Entry entry : BestiaryCatalog.entries()) {
             long base = MenagerieLayout.baseSlots().stream().filter(s -> s.entity().equals(entry.id())).count();
             long poses = MenagerieLayout.BOSS_POSES.stream().filter(p -> p.boss().equals(entry.id())).count();
-            if (entry.boss()) {
+            if (entry.titan()) {
+                assertEquals(0, base, entry.id() + " is far too big for a pavilion");
+            } else if (entry.boss()) {
                 assertEquals(0, base, entry.id());
                 assertEquals(3, poses, entry.id() + " is posed once per phase");
             } else {
@@ -68,6 +70,10 @@ class MenagerieLayoutTest {
         modifiers.values().forEach(n -> assertTrue(n >= 2, "each modifier shows at least twice"));
     }
 
+    /** Things of the titan hunt, shown with the titans and not in the Menagerie. */
+    private static final Set<String> TITAN_ITEMS = Set.of("titan_plate", "titan_sinew", "sky_sail", "hunt_horn",
+            "titan_harness", "titan_glider");
+
     @Test
     void everyModItemAndBlockIsPlaced() throws IOException {
         JsonObject lang = lang();
@@ -78,7 +84,7 @@ class MenagerieLayoutTest {
             if (parts.length != 3 || !parts[1].equals("nerocreatures")) {
                 continue;
             }
-            if (parts[0].equals("item")) {
+            if (parts[0].equals("item") && !TITAN_ITEMS.contains(parts[2])) {
                 assertTrue(items.contains(parts[2]), "item placed: " + parts[2]);
             } else if (parts[0].equals("block")) {
                 assertTrue(blocks.contains(parts[2]), "block placed: " + parts[2]);
