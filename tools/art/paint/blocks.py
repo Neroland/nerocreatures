@@ -605,6 +605,21 @@ for _x, _y in ((2, 2), (13, 2), (2, 13), (13, 13)):
     t.px(_x, _y, "rosegold", 3)
 t.rect(6, 7, 4, 2, "teal", 1)
 
+# Fleece Mat (a 3-texel slab; its sides read rows 13..15): cloud fleece in soft curls.
+t = ext("fleece_mat", "conservatory", "cloud", 3)
+for _y in range(SIZE):
+    for _x in range(SIZE):
+        _cx, _cy = (_x + (2 if (_y // 4) % 2 else 0)) % 4, _y % 4
+        _step = 3 + (1 if (_cx, _cy) in ((0, 0), (1, 0), (0, 1)) else 0) - (1 if (_cx == 3 or _cy == 3) else 0)
+        if _speck(_x, _y, 31) == 0:
+            _step -= 1
+        t.px(_x, _y, "cloud", _step)
+for _x in range(SIZE):                      # the slab's side band: a lit lip, a shadowed foot
+    t.px(_x, 13, "cloud", 4 if _x % 4 != 3 else 3)
+    t.px(_x, 15, "cloud" if _x % 4 != 1 else "storm", 1 if _x % 4 != 1 else 3)
+for _x, _y in ((5, 2), (10, 9), (2, 10)):
+    t.px(_x, _y, "accent", 3)
+
 GLASS.add("conservatory_heart_glass")
 t = ext("conservatory_heart_glass", "conservatory")   # clear pane, rose-gold leading
 t.frame(0, 0, 16, 16, "rosegold", 3)

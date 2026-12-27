@@ -68,12 +68,13 @@ WHITE = "#FFFFFF"
 # Bestiary order: habitats in travel order, creatures in roster order inside each, bosses last.
 HABITATS = [
     ("luna", "Luna", ["lunar_stalker", "lumen_moth", "echo_shrike", "lode_tortoise"]),
-    ("mars", "Mars", ["dune_loper", "strata_hound", "dust_devil"]),
+    ("mars", "Mars", ["dune_loper", "strata_hound", "dust_devil", "stiltstrider"]),
     ("cindara", "Cindara", ["slag_beetle", "magma_wader", "cinder_tyrant"]),
-    ("glacira", "Glacira", ["glacite_wisp", "rime_yak", "frost_lurker", "rime_matriarch"]),
-    ("greenxertz", "Greenxertz", ["xertz_forager", "spore_drifter", "bloom_host", "mossback",
-                                  "drift_leviathan", "bloom_sovereign"]),
-    ("nyxara", "Nyxara", ["crystal_golem", "prism_stag", "shardback", "facet_colossus"]),
+    ("glacira", "Glacira", ["glacite_wisp", "rime_yak", "nimbus_calf", "frost_lurker", "skyrafter",
+                            "rime_matriarch"]),
+    ("greenxertz", "Greenxertz", ["xertz_forager", "glimmer_hare", "spore_drifter", "bloom_host", "mossback",
+                                  "drift_leviathan", "mountainback", "bloom_sovereign"]),
+    ("nyxara", "Nyxara", ["crystal_golem", "prism_stag", "opal_strutter", "shardback", "facet_colossus"]),
     ("asteroid", "Asteroid Fields", ["asteroid_worm", "magnet_crab", "gravity_leech"]),
     ("wrecks", "Wrecks and Stations", ["rogue_drone", "rogue_android", "terraforming_drone", "space_pirate",
                                        "cache_mimic", "static_swarm", "scrap_hulk", "pirate_captain"]),
@@ -373,6 +374,7 @@ def paint_hud() -> Image:
 PORTRAIT = 24
 PORTRAIT_FILL = 22          # the creature's longest side, in portrait pixels
 PORTRAIT_VIEW = (140, 22)   # yaw, pitch: the kit's three-quarter view
+PORTRAIT_STATES = {"nimbus_calf": {"stage": 3}}   # shown in full fleece, not shorn
 
 
 def render_creature(entity_id: str, palette: Palette, size: int, flags=()) -> Image:
@@ -381,7 +383,9 @@ def render_creature(entity_id: str, palette: Palette, size: int, flags=()) -> Im
     import spec as specs
 
     spec = specs.load(entity_id)
-    state = {"flags": list(flags)} if flags else {}
+    state = dict(PORTRAIT_STATES.get(entity_id, {}))
+    if flags:
+        state["flags"] = list(flags)
     deltas, level = specs.evaluate(spec, palette, state)
     centre, radius = preview.bounds(spec)
     canvas = max(96, size * 2)
