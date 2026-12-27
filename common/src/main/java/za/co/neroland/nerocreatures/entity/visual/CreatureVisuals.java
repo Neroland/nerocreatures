@@ -19,6 +19,8 @@ import net.minecraft.world.entity.Entity;
  *   <li>{@code variant} 0-7: colour family or skin.</li>
  *   <li>{@code form} 0-7: body form of one entity type (bloom host: 0 host, 1 sporeling, 2 pod).</li>
  *   <li>flags {@code radiant}, {@code alpha}, {@code saddled}, {@code panniers}.</li>
+ *   <li>{@code brokenMask}: one bit per weak point 0-5 that is broken (titans); a model shows the
+ *       whole or the broken part by its spec flags {@code broken_0} .. {@code broken_5}.</li>
  * </ul>
  *
  * <h2>Wiring in a class root (once per root, not per species)</h2>
@@ -132,6 +134,11 @@ public final class CreatureVisuals {
         return VisualsBits.flag(state(), VisualsBits.FLAG_PANNIERS);
     }
 
+    /** Bit {@code n} set = weak point {@code n} is broken. */
+    public int brokenMask() {
+        return VisualsBits.broken(state());
+    }
+
     /** Everything the renderer needs for this frame. */
     public VisualsSnapshot snapshot(float partialTick) {
         return VisualsSnapshot.of(state(), timerValue(), partialTick);
@@ -182,6 +189,21 @@ public final class CreatureVisuals {
     public void setForm(int form) {
         if (server()) {
             setState(VisualsBits.withForm(state(), form));
+        }
+    }
+
+    /** Sets which weak points show broken: bit {@code n} = weak point {@code n} (0-5). Saved with the persistent bits. */
+    public void setBrokenMask(int mask) {
+        if (server()) {
+            setState(VisualsBits.withBroken(state(), mask));
+        }
+    }
+
+    /** Shows weak point {@code index} (0-5) broken or whole. */
+    public void setBroken(int index, boolean broken) {
+        if (index >= 0 && index < VisualsBits.BROKEN_PARTS) {
+            int mask = brokenMask();
+            setBrokenMask(broken ? mask | (1 << index) : mask & ~(1 << index));
         }
     }
 

@@ -220,4 +220,9 @@ def tint(hab, r, p, d):
         return at(mul(osc("sq", 1250 * p, 0.04), perc(0.04, 0.002, 2.0)), d * 0.85)
     if hab == "deep":        # sub-bass, slow sweep
         return mul(mix(osc("sin", E([(0, 62 * p), (1, 48 * p)], d, True), d), (osc("sin", 124 * p, d), 0.3)), swell(d, 0.4, 1.0))
+    if hab == "titan":       # ground-shaking: a sub swell and falling grit
+        return mix(mul(osc("sin", E([(0, 44 * p), (1, 31 * p)], d, True), d), swell(d, 0.35, 1.0)),
+                   (mul(crackle(d, r, 60, 500, 1.5), swell(d, 0.6, 1.5)), 0.5))
+    if hab == "conservatory":  # small and bright: a soft two-note chime
+        return lay((d * 0.25, bell(1568 * p, min(0.4, d), GLASS, 8.0), 0.6), (d * 0.25 + 0.09, bell(2093 * p, min(0.35, d), GLASS, 9.0), 0.4))
     raise ValueError(hab)

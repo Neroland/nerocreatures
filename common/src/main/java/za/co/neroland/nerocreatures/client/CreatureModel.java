@@ -230,7 +230,8 @@ public abstract class CreatureModel extends net.minecraft.client.model.Hierarchi
         in.flags = (visuals.saddled() ? AnimInput.FLAG_SADDLED : 0)
                 | (visuals.panniers() ? AnimInput.FLAG_PANNIERS : 0)
                 | (visuals.radiant() ? AnimInput.FLAG_RADIANT : 0)
-                | (alpha ? AnimInput.FLAG_ALPHA : 0);
+                | (alpha ? AnimInput.FLAG_ALPHA : 0)
+                | (visuals.broken() << AnimInput.BROKEN_SHIFT);
         in.hurtTicks = -1.0;
         if (entity instanceof LivingEntity living && living.hurtTime > 0) {
             in.hurtTicks = Math.max(0.0F, living.hurtDuration - living.hurtTime + partialTick);

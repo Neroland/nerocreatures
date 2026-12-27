@@ -232,6 +232,38 @@ public final class ModSounds {
     public static final CreatureSound VOID_MANTA_HURT = CreatureSound.register(SOUNDS, "void_manta.hurt", 24, 0.90F, 1.15F);
     public static final CreatureSound VOID_MANTA_DEATH = CreatureSound.register(SOUNDS, "void_manta.death", 24, 0.92F, 1.05F);
     public static final CreatureSound VOID_MANTA_BLINK = CreatureSound.register(SOUNDS, "void_manta.blink", 32, 0.95F, 1.05F);
+    // mountainback (entity)
+    public static final CreatureSound MOUNTAINBACK_AMBIENT = CreatureSound.register(SOUNDS, "mountainback.ambient", 56, 0.90F, 1.10F);
+    public static final CreatureSound MOUNTAINBACK_HURT = CreatureSound.register(SOUNDS, "mountainback.hurt", 56, 0.90F, 1.15F);
+    public static final CreatureSound MOUNTAINBACK_DEATH = CreatureSound.register(SOUNDS, "mountainback.death", 56, 0.92F, 1.05F);
+    public static final CreatureSound MOUNTAINBACK_STEP = CreatureSound.register(SOUNDS, "mountainback.step", 48, 0.95F, 1.05F);
+    public static final CreatureSound MOUNTAINBACK_STOMP = CreatureSound.register(SOUNDS, "mountainback.stomp", 64, 0.95F, 1.05F);
+    // stiltstrider (entity)
+    public static final CreatureSound STILTSTRIDER_AMBIENT = CreatureSound.register(SOUNDS, "stiltstrider.ambient", 48, 0.90F, 1.10F);
+    public static final CreatureSound STILTSTRIDER_HURT = CreatureSound.register(SOUNDS, "stiltstrider.hurt", 48, 0.90F, 1.15F);
+    public static final CreatureSound STILTSTRIDER_DEATH = CreatureSound.register(SOUNDS, "stiltstrider.death", 48, 0.92F, 1.05F);
+    public static final CreatureSound STILTSTRIDER_STEP = CreatureSound.register(SOUNDS, "stiltstrider.step", 48, 0.95F, 1.05F);
+    public static final CreatureSound STILTSTRIDER_SWEEP = CreatureSound.register(SOUNDS, "stiltstrider.sweep", 56, 0.95F, 1.05F);
+    // skyrafter (entity)
+    public static final CreatureSound SKYRAFTER_AMBIENT = CreatureSound.register(SOUNDS, "skyrafter.ambient", 64, 0.90F, 1.10F);
+    public static final CreatureSound SKYRAFTER_HURT = CreatureSound.register(SOUNDS, "skyrafter.hurt", 64, 0.90F, 1.15F);
+    public static final CreatureSound SKYRAFTER_DEATH = CreatureSound.register(SOUNDS, "skyrafter.death", 64, 0.92F, 1.05F);
+    public static final CreatureSound SKYRAFTER_GUST = CreatureSound.register(SOUNDS, "skyrafter.gust", 64, 0.95F, 1.05F);
+    public static final CreatureSound SKYRAFTER_FALL = CreatureSound.register(SOUNDS, "skyrafter.fall", 64, 0.95F, 1.05F);
+    // titan (entity)
+    public static final CreatureSound TITAN_WEAK_POINT_BREAK = CreatureSound.register(SOUNDS, "titan.weak_point_break", 48, 0.90F, 1.05F);
+    // glimmer_hare (entity)
+    public static final CreatureSound GLIMMER_HARE_AMBIENT = CreatureSound.register(SOUNDS, "glimmer_hare.ambient", 16, 0.90F, 1.10F);
+    public static final CreatureSound GLIMMER_HARE_HURT = CreatureSound.register(SOUNDS, "glimmer_hare.hurt", 16, 0.90F, 1.15F);
+    public static final CreatureSound GLIMMER_HARE_DEATH = CreatureSound.register(SOUNDS, "glimmer_hare.death", 16, 0.92F, 1.05F);
+    // opal_strutter (entity)
+    public static final CreatureSound OPAL_STRUTTER_AMBIENT = CreatureSound.register(SOUNDS, "opal_strutter.ambient", 16, 0.90F, 1.10F);
+    public static final CreatureSound OPAL_STRUTTER_HURT = CreatureSound.register(SOUNDS, "opal_strutter.hurt", 16, 0.90F, 1.15F);
+    public static final CreatureSound OPAL_STRUTTER_DEATH = CreatureSound.register(SOUNDS, "opal_strutter.death", 16, 0.92F, 1.05F);
+    // nimbus_calf (entity)
+    public static final CreatureSound NIMBUS_CALF_AMBIENT = CreatureSound.register(SOUNDS, "nimbus_calf.ambient", 16, 0.90F, 1.10F);
+    public static final CreatureSound NIMBUS_CALF_HURT = CreatureSound.register(SOUNDS, "nimbus_calf.hurt", 16, 0.90F, 1.15F);
+    public static final CreatureSound NIMBUS_CALF_DEATH = CreatureSound.register(SOUNDS, "nimbus_calf.death", 16, 0.92F, 1.05F);
     // incubator (block)
     public static final CreatureSound INCUBATOR_HATCH = CreatureSound.register(SOUNDS, "incubator.hatch", 16, 0.95F, 1.05F);
     // lure_beacon (block)
@@ -253,6 +285,12 @@ public final class ModSounds {
     public static final CreatureSound STATIC_JAR_SHATTER = CreatureSound.register(SOUNDS, "static_jar.shatter", 16, 0.95F, 1.05F);
     // field_scanner (item)
     public static final CreatureSound FIELD_SCANNER_SCAN = CreatureSound.register(SOUNDS, "field_scanner.scan", 8, 1.00F, 1.00F);
+    // hunt_horn (item)
+    public static final CreatureSound HUNT_HORN_CALL = CreatureSound.register(SOUNDS, "hunt_horn.call", 64, 0.97F, 1.03F);
+    // wild_nest (block)
+    public static final CreatureSound WILD_NEST_ALARM = CreatureSound.register(SOUNDS, "wild_nest.alarm", 24, 0.95F, 1.05F);
+    // conservatory_heart (block)
+    public static final CreatureSound CONSERVATORY_HEART_AWAKE = CreatureSound.register(SOUNDS, "conservatory_heart.awake", 24, 1.00F, 1.00F);
 
     private ModSounds() {
     }

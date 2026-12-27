@@ -284,8 +284,8 @@ def state_cells(spec: dict, base_state: dict) -> list:
         for value in values:
             if value != int(base_state.get(key, 0)):
                 note("%s %d" % (key, value), {key: value})
-    flags = sorted({f for cond in conditions
-                    for f in ([cond["flag"]] if isinstance(cond.get("flag"), str) else cond.get("flag", []))})
+    flags = sorted({f for cond in conditions for key in ("flag", "not_flag")
+                    for f in ([cond[key]] if isinstance(cond.get(key), str) else cond.get(key, []))})
     for flag in flags:
         note(flag, {"flags": sorted(set(base_state.get("flags", [])) | {flag})})
     return cells

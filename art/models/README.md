@@ -29,7 +29,7 @@ Everything under `tools/art/` is Python standard library only.
 | `format` | `1` |
 | `id`, `name` | registry id (must match the file name) and display name |
 | `habitat` | a habitat in `art/palette.json`; sets the ramps and the accent |
-| `size_class` | `S`, `M`, `L`, `XL`, `XXL`; sets the box, animated-part and sheet-size budgets |
+| `size_class` | `S`, `M`, `L`, `XL`, `XXL`, `TITAN`; sets the box, animated-part and sheet-size budgets |
 | `silhouette` | the one-line shape this model must read as at 16 blocks |
 | `hitbox_guide` | `[width, height]` in blocks, for reference only |
 | `texture` | `{"width", "height"}` of the sheet |
@@ -80,7 +80,16 @@ hold; a missing key means "any".
 | `form` | list of 0-7 | `form` (host / sporeling / pod, folded plates, column) |
 | `phase` | list of 0-3 | boss phase, 0 outside a fight |
 | `pose` | list of `idle`, `ability`, `ability_2`, `rest` | the synced pose |
-| `flag` | a name or a list, all required: `saddled`, `panniers`, `radiant`, `alpha` | flags |
+| `flag` | a name or a list, all required: `saddled`, `panniers`, `radiant`, `alpha`, `broken_0` to `broken_5` | flags |
+| `not_flag` | a name or a list, none may be set (same names) | flags |
+
+**Titans** (`size_class` `TITAN`: 150 boxes, 30 animated parts, a sheet of 256x256, 512x256 or
+512x512, glow cap 10%) are built at 8 texels to the block and drawn with `renderer.scale` 2.0. Each
+weak point is two parts: the whole one with `{"not_flag": "broken_<n>"}` and the broken one with
+`{"flag": "broken_<n>"}`. The entity sets them with `visuals().setBroken(n, true)` or
+`setBrokenMask(mask)` (`CreatureVisuals`; six bits, saved and synced with the other visual state);
+`CreatureModel.fillVisuals` turns the mask into the `broken_<n>` flags. A model point `(x, y, z)` is
+`(x / 8, (24 - y) / 8, -z / 8)` blocks from the feet at yaw 0.
 
 Facet Colossus decoys (phase 2+): `variant` is the lit facet (0-5; 0 while the beam fires), and the
 two decoy facets are synced as `form` = first decoy facet + 1 (0 = no decoys) and `stage` = the

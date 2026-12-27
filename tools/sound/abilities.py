@@ -528,3 +528,75 @@ def scanner_scan(r, p):
     beep = lambda f, d=0.07: mul(osc("tri", f, d), fade(perc(d, 0.003, 1.2), 0.002, 0.02))
     chirr = mul(osc("sq", 2400, 0.12, duty=0.5), mul([0.5 + 0.5 * g for g in osc("sq", 60, 0.12)], 0.25))
     return lay((0, beep(900)), (0.1, beep(1200)), (0.2, beep(1600, 0.12)), (0.34, chirr, 0.4))
+
+
+# ------------------------------------------------------------------- Titans
+
+def mountainback_step(r, p):
+    return trim(reverb(lay((0, _thump(70 * p, 24 * p, 0.9, 3.0), 1.0), (0, _burst(r, 0.5, 260, 4.0), 0.8),
+                           (0.08, mul(crackle(0.9, r, 90, 700, 1.5, 12), perc(0.9, 0.01, 2.5)), 0.5)), 0.3, 1.8, 0.4), 1.6)
+
+
+def mountainback_stomp(r, p):
+    rise = mul(osc("sin", E([(0, 30 * p), (1, 62 * p)], 1.1, True), 1.1), swell(1.1, 0.9, 2.0))
+    groan = animal(r, p, "ambient", 34, [(160, 3, 1.0), (380, 3, 0.5)], 0.5, 0.1, dur=1.1, rough_hz=5)
+    hit = lay((0, _thump(95 * p, 20 * p, 1.4, 2.5), 1.0), (0, _burst(r, 0.8, 320, 3.0), 1.0), (0, _burst(r, 0.2, 2200, 6.0, "hp"), 0.4),
+              (0.1, mul(crackle(1.6, r, 140, 800, 1.5, 10), perc(1.6, 0.01, 2.0)), 0.7))
+    return trim(reverb(lay((0, rise, 0.7), (0, groan, 0.5), (1.1, hit)), 0.35, 2.0, 0.5), 3.4)
+
+
+def stiltstrider_step(r, p):
+    return trim(reverb(lay((0, click(420 * p, 0.05, 2.3, 5.0), 0.8), (0, _thump(110 * p, 40 * p, 0.5, 4.0), 1.0),
+                           (0.02, bell(196 * p, 0.9, METAL, 5.0, 2.0), 0.35), (0.05, _burst(r, 0.35, 900, 5.0), 0.4)), 0.3, 1.6, 0.4), 1.4)
+
+
+def stiltstrider_sweep(r, p):
+    creak = mul(svf(osc("saw", E([(0, 48 * p), (1, 90 * p)], 0.9, True), 0.9), 600, 5.0), mul(lfo(9, 0.6, 0.9), swell(0.9, 0.8, 1.5)))
+    whoosh = _sweep(r, 0.8, 180, 1600, 1.4, 0.6)
+    return trim(reverb(lay((0, creak, 0.8), (0.8, whoosh, 1.0), (1.25, _thump(120 * p, 36 * p, 0.6, 3.5), 0.9),
+                           (1.25, bell(147 * p, 1.2, METAL, 4.0, 1.5), 0.4)), 0.3, 1.8, 0.4), 2.8)
+
+
+def skyrafter_gust(r, p):
+    d = 2.4
+    call = mul(osc("sin", mul(E([(0, 82 * p), (0.4, 123 * p), (1, 98 * p)], d, True), lfo(3.0, 0.01, d)), d), swell(d, 0.35, 1.2))
+    gust = mul(wind(d, r, E([(0, 200), (0.55, 1500), (1, 300)], d, True), 1.2), swell(d, 0.55, 1.6))
+    flap = [(0.5 + i * 0.42, _burst(r, 0.3, 500, 4.0), 0.5) for i in range(4)]
+    return trim(reverb(lay((0, call, 0.7), (0, gust, 1.0), *flap), 0.35, 2.0, 0.4), 3.0)
+
+
+def skyrafter_fall(r, p):
+    d = 1.8
+    f = mul(E([(0, 196 * p), (0.3, 147 * p), (1, 49 * p)], d, True), lfo(5.0, 0.02, d))
+    moan = mul(mix(osc("sin", f, d), (osc("tri", [v * 2 for v in f], d), 0.4), (svf(osc("saw", f, d), [v * 5 for v in f], 3.0), 0.4)),
+               E([(0, 0), (0.08, 1), (0.8, 0.8), (1, 0)], d))
+    rush = _sweep(r, d, 1800, 250, 1.3, 0.8)
+    return trim(reverb(lay((0, moan), (0, rush, 0.6), (d - 0.05, _thump(80 * p, 22 * p, 1.2, 2.5), 1.0), (d - 0.05, _burst(r, 0.7, 300, 3.0), 0.9)),
+                       0.35, 2.0, 0.5), 3.4)
+
+
+def titan_weak_point_break(r, p):
+    shards = [(0.02 + r.random() * 0.5, bell((900 + r.random() * 2200) * p, 0.5, CRYSTAL, 7.0, 3.0), 0.25 + 0.35 * r.random()) for _ in range(9)]
+    return trim(reverb(lay((0, click(1500 * p, 0.04, 2.9, 7.0), 1.0), (0, _burst(r, 0.3, 3000, 5.0, "hp"), 0.7),
+                           (0, _thump(150 * p, 32 * p, 0.9, 3.0), 1.0), (0.05, bell(131 * p, 1.6, METAL, 3.0, 2.0), 0.5),
+                           (0.3, _glide(220 * p, 55 * p, 1.0, "tri", 2.0), 0.35), *shards), 0.35, 1.8, 0.45), 2.4)
+
+
+def hunt_horn_call(r, p):
+    def note(f, d):
+        fr = mul(E([(0, f * 0.94), (0.12, f), (1, f)], d, True), lfo(5.0, 0.006, d))
+        s = formants(mix(osc("saw", fr, d), (osc("sq", fr, d, duty=0.4), 0.4)), [(f * 2, 3, 1.0), (f * 4, 3, 0.6), (f * 7, 4, 0.25)])
+        return mul(mix(s, (mul(wind(d, r, 1800, 1.0), 0.08))), E([(0, 0), (0.08, 1), (0.8, 0.85), (1, 0)], d))
+    return trim(reverb(lay((0, note(110 * p, 0.9)), (0.8, note(165 * p, 1.5), 1.0), (0, _thump(55, 40, 0.5, 3.0), 0.3)), 0.4, 2.0, 0.5), 3.0)
+
+
+def wild_nest_alarm(r, p):
+    chirps = [(i * 0.11, _glide((1500 + 250 * (i % 3)) * p, (2300 + 250 * (i % 3)) * p, 0.07, "tri", 2.0), 0.8 if i % 2 == 0 else 0.55) for i in range(7)]
+    return reverb(lay(*chirps, (0, mul(crackle(0.8, r, 45, 2600, 3.0), perc(0.8, 0.01, 2.0)), 0.4), (0.78, bell(1760 * p, 0.4, GLASS, 8.0), 0.4)), 0.2)
+
+
+def conservatory_heart_awake(r, p):
+    d = 1.6
+    pad = mul(_chord((196, 246.9, 293.7, 392), d, "tri"), swell(d, 0.8, 1.4))
+    arp = [(0.3 + i * 0.16, bell((784, 987.8, 1174.7, 1568, 1975.5)[i], 0.9, CRYSTAL, 5.0, 3.0), 0.5) for i in range(5)]
+    return trim(reverb(lay((0, pad, 0.6), (0, _thump(98, 49, 0.6, 3.0), 0.5), (0, _sweep(r, d, 500, 4200, 1.0, 0.85), 0.25), *arp), 0.4, 1.8, 0.4), 2.6)

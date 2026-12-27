@@ -1,0 +1,396 @@
+{
+  "format": 1,
+  "id": "nimbus_calf",
+  "name": "Nimbus Calf",
+  "habitat": "conservatory",
+  "size_class": "M",
+  "silhouette": "a cloud on four short grey legs: a heap of curled fleece with a blunt calf face and tiny dark hooves; shorn, a slim grey calf",
+  "hitbox_guide": [0.9, 1.0],
+  "texture": {"width": 64, "height": 64},
+  "render_type": "cutout",
+  "renderer": {"scale": 1.0, "shadow": 0.6},
+  "materials": ["cloud", "storm", "hoof"],
+  "accent": "accent",
+  "glow_organs": ["horn buds", "eyes"],
+  "radiant": {"cloud": "pearl_light", "storm": "pearl", "hoof": "pearl_deep"},
+  "parts": [
+    {
+      "name": "body",
+      "parent": null,
+      "pivot": [0, 13, 0],
+      "rotation": [0, 0, 0],
+      "cubes": [
+        {"name": "barrel", "origin": [-3, -3, -6], "size": [6, 6, 12], "uv": [0, 23]},
+        {"name": "dewlap", "origin": [-1.5, 2, -6], "size": [3, 2, 4], "uv": [8, 48]}
+      ]
+    },
+    {
+      "name": "fleece",
+      "parent": "body",
+      "pivot": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"stage": [1, 2, 3]},
+      "cubes": [
+        {"name": "heap", "origin": [-5, -5, -7], "size": [10, 9, 14], "uv": [0, 0]},
+        {"name": "crown", "origin": [-3, -7, -4], "size": [6, 2, 8], "uv": [36, 34]},
+        {"name": "curl_l", "origin": [5, -3, -3], "size": [1, 4, 6], "uv": [48, 0]},
+        {"name": "curl_r", "origin": [-6, -3, -3], "size": [1, 4, 6], "uv": [48, 10]},
+        {"name": "bustle", "origin": [-3, -4, 7], "size": [6, 5, 1], "uv": [22, 50]},
+        {"name": "bib", "origin": [-3, -2, -8], "size": [6, 6, 1], "uv": [8, 41]}
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pivot": [0, -2, -6],
+      "rotation": [6, 0, 0],
+      "cubes": [
+        {"name": "skull", "origin": [-3, -4, -5], "size": [6, 6, 5], "uv": [36, 23]},
+        {"name": "muzzle", "origin": [-2, -1, -7], "size": [4, 3, 2], "uv": [36, 50]},
+        {"name": "ear_l", "origin": [3, -3, -2], "size": [3, 2, 1], "uv": [48, 20]},
+        {"name": "ear_r", "origin": [-6, -3, -2], "size": [3, 2, 1], "uv": [0, 50]},
+        {"name": "bud_l", "origin": [1, -5, -3], "size": [1, 1, 1], "uv": [58, 26]},
+        {"name": "bud_r", "origin": [-2, -5, -3], "size": [1, 1, 1], "uv": [58, 28]}
+      ]
+    },
+    {
+      "name": "topknot",
+      "parent": "head",
+      "pivot": [0, -4, -2],
+      "rotation": [0, 0, 0],
+      "visible_when": {"stage": [1, 2, 3]},
+      "cubes": [
+        {"name": "knot", "origin": [-2.5, -2, -2], "size": [5, 2, 4], "uv": [34, 44]},
+        {"name": "fringe", "origin": [-1.5, 0, -3.5], "size": [3, 1, 1], "uv": [22, 48]}
+      ]
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pivot": [0, -2, 6],
+      "rotation": [20, 0, 0],
+      "cubes": [
+        {"name": "tail", "origin": [-0.5, 0, 0], "size": [1, 5, 1], "uv": [58, 20]},
+        {"name": "puff", "origin": [-1.5, 4, -1], "size": [3, 3, 3], "uv": [52, 44]}
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "parent": null,
+      "pivot": [2, 16, -4],
+      "rotation": [0, 0, 0],
+      "cubes": [
+        {"name": "leg", "origin": [-1, 0, -1], "size": [2, 7, 2], "uv": [0, 41]},
+        {"name": "hoof", "origin": [-1, 7, -1.5], "size": [2, 1, 2], "uv": [48, 50]}
+      ]
+    },
+    {
+      "name": "cuff_fl",
+      "parent": "leg_fl",
+      "pivot": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"stage": [1, 2, 3]},
+      "cubes": [
+        {"name": "cuff", "origin": [-1.5, 0, -1.5], "size": [3, 4, 3], "uv": [22, 41]}
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "parent": null,
+      "pivot": [-2, 16, -4],
+      "rotation": [0, 0, 0],
+      "uv_like": "leg_fl",
+      "cubes": [
+        {"name": "leg", "origin": [-1, 0, -1], "size": [2, 7, 2], "uv": [0, 41], "mirror": true},
+        {"name": "hoof", "origin": [-1, 7, -1.5], "size": [2, 1, 2], "uv": [48, 50], "mirror": true}
+      ]
+    },
+    {
+      "name": "cuff_fr",
+      "parent": "leg_fr",
+      "pivot": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"stage": [1, 2, 3]},
+      "uv_like": "cuff_fl",
+      "cubes": [
+        {"name": "cuff", "origin": [-1.5, 0, -1.5], "size": [3, 4, 3], "uv": [22, 41], "mirror": true}
+      ]
+    },
+    {
+      "name": "leg_rl",
+      "parent": null,
+      "pivot": [2, 16, 4.5],
+      "rotation": [0, 0, 0],
+      "uv_like": "leg_fl",
+      "cubes": [
+        {"name": "leg", "origin": [-1, 0, -1], "size": [2, 7, 2], "uv": [0, 41], "mirror": true},
+        {"name": "hoof", "origin": [-1, 7, -1.5], "size": [2, 1, 2], "uv": [48, 50], "mirror": true}
+      ]
+    },
+    {
+      "name": "cuff_rl",
+      "parent": "leg_rl",
+      "pivot": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"stage": [1, 2, 3]},
+      "uv_like": "cuff_fl",
+      "cubes": [
+        {"name": "cuff", "origin": [-1.5, 0, -1.5], "size": [3, 4, 3], "uv": [22, 41], "mirror": true}
+      ]
+    },
+    {
+      "name": "leg_rr",
+      "parent": null,
+      "pivot": [-2, 16, 4.5],
+      "rotation": [0, 0, 0],
+      "uv_like": "leg_fl",
+      "cubes": [
+        {"name": "leg", "origin": [-1, 0, -1], "size": [2, 7, 2], "uv": [0, 41], "mirror": true},
+        {"name": "hoof", "origin": [-1, 7, -1.5], "size": [2, 1, 2], "uv": [48, 50], "mirror": true}
+      ]
+    },
+    {
+      "name": "cuff_rr",
+      "parent": "leg_rr",
+      "pivot": [0, 0, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"stage": [1, 2, 3]},
+      "uv_like": "cuff_fl",
+      "cubes": [
+        {"name": "cuff", "origin": [-1.5, 0, -1.5], "size": [3, 4, 3], "uv": [22, 41], "mirror": true}
+      ]
+    }
+  ],
+  "procedural": {
+    "swing": [
+      {"part": "leg_fl", "phase": 0, "amplitude": 30},
+      {"part": "leg_rr", "phase": 0, "amplitude": 30},
+      {"part": "leg_fr", "phase": 180, "amplitude": 30},
+      {"part": "leg_rl", "phase": 180, "amplitude": 30}
+    ],
+    "wave": [
+      {"part": "tail", "axis": "z", "frequency": 0.12, "phase": 0, "amplitude": 14, "fade_with_walk": false},
+      {"part": "fleece", "axis": "z", "frequency": 0.05, "phase": 0, "amplitude": 1.2, "fade_with_walk": true}
+    ],
+    "look": [
+      {"part": "head", "yaw": 0.7, "pitch": 0.6, "limit": 35}
+    ]
+  },
+  "clips": {
+    "idle": {
+      "length": 100,
+      "loop": true,
+      "key_pose": 30,
+      "note": "the fleece swells and settles like a cloud breathing; the calf lowers its head to graze, chews, and looks up",
+      "tracks": {
+        "fleece": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 50, "v": [0, -0.5, 0], "ease": "smooth"},
+            {"t": 100, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 24, "v": [28, 0, 0], "ease": "smooth"},
+            {"t": 34, "v": [28, 6, 0], "ease": "smooth"},
+            {"t": 44, "v": [28, -6, 0], "ease": "smooth"},
+            {"t": 56, "v": [28, 0, 0], "ease": "smooth"},
+            {"t": 74, "v": [-6, 0, 0], "ease": "smooth"},
+            {"t": 100, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 50, "v": [0, -0.25, 0], "ease": "smooth"},
+            {"t": 100, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "move": {
+      "length": 16,
+      "loop": true,
+      "key_pose": 4,
+      "note": "calf trot: the legs are the swing; the body bounces and the fleece lags half a beat behind it, head bobbing",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 4, "v": [0, -1, 0], "ease": "smooth"},
+            {"t": 8, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 12, "v": [0, -1, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "fleece": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 6, "v": [0, -0.75, 0], "ease": "smooth"},
+            {"t": 10, "v": [0, 0.5, 0], "ease": "smooth"},
+            {"t": 14, "v": [0, -0.75, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 4, "v": [6, 0, 0], "ease": "smooth"},
+            {"t": 8, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 12, "v": [6, 0, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "hurt": {
+      "length": 6,
+      "loop": false,
+      "key_pose": 2,
+      "note": "startle: jumps, the fleece puffs out and drops back, head thrown up",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, -1.5, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "fleece": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, -1, 0], "ease": "smooth"},
+            {"t": 4, "v": [0, 0.5, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-18, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "tail": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-60, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "ability": {
+      "length": 6,
+      "loop": false,
+      "key_pose": 2,
+      "damaging": false,
+      "note": "shear shiver, 6 ticks: the same startle played as the timed pose when it is shorn",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, -1.5, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-18, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "tail": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-60, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "rest": {
+      "length": 24,
+      "loop": false,
+      "key_pose": 24,
+      "damaging": false,
+      "note": "lies down: front knees fold, then the back; the fleece spreads a little as it settles, chin stays up",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [0, 3, 0], "ease": "smooth"},
+            {"t": 24, "v": [0, 5, 0], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [8, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 24, "v": [-8, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_fl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [-80, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [0, 4, 0], "ease": "smooth"},
+            {"t": 24, "v": [0, 5, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_fr": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [-80, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [0, 4, 0], "ease": "smooth"},
+            {"t": 24, "v": [0, 5, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_rl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [-80, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [0, 5, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_rr": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [-80, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [0, 5, 0], "ease": "smooth"}
+          ]
+        },
+        "tail": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 24, "v": [40, 0, 30], "ease": "smooth"}
+          ]
+        }
+      }
+    }
+  },
+  "uv_fill": 0.816
+}
