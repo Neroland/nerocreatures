@@ -437,8 +437,6 @@ public final class ModEntities {
                     CACHE_MIMIC, STATIC_SWARM, SCRAP_HULK, PIRATE_CAPTAIN,
                     VOID_MANTA,
                     GLIMMER_HARE, OPAL_STRUTTER, NIMBUS_CALF,
-                    RIME_MATRIARCH, BLOOM_SOVEREIGN, FACET_COLOSSUS);
-
                     RIME_MATRIARCH, BLOOM_SOVEREIGN, FACET_COLOSSUS,
                     MOUNTAINBACK, STILTSTRIDER, SKYRAFTER);
 
