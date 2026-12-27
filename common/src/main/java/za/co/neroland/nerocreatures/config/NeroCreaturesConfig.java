@@ -358,6 +358,64 @@ public final class NeroCreaturesConfig {
             "spacePirateTakesContraband", true, true,
             "Space Pirates pick up loose contraband (also needs mobGriefing). false = they ignore items. Carried loot (max 16) drops on death.");
 
+    // --- living ecosystem (balance, wild nests, territories, migrating herds) ---
+
+    public static final ConfigValue<Boolean> WILD_BALANCE = SCHEMA.bool(
+            "wildBalance", true, true,
+            "Grazers and predators of a region grow scarcer when they are killed and recover over the days; scarce ones spawn less.");
+
+    public static final ConfigValue<Integer> WILD_BALANCE_RECOVERY = SCHEMA.intRange(
+            "wildBalanceRecoveryPerDay", 8, 1, 50, true,
+            "How far a region recovers per Minecraft day, in points of 100.");
+
+    public static final ConfigValue<Boolean> WILD_NESTS = SCHEMA.bool(
+            "wildNests", true, true,
+            "Wild creatures build nests and raise young in them. false = no new nests, and standing ones rest.");
+
+    public static final ConfigValue<Double> WILD_NEST_CHANCE = SCHEMA.doubleRange(
+            "wildNestChance", 0.04D, 0.0D, 1.0D, true,
+            "Chance that a naturally spawned group of a nesting species builds a nest.");
+
+    public static final ConfigValue<Integer> MAX_WILD_NESTS = SCHEMA.intRange(
+            "maxWildNestsPerDimension", 24, 0, 128, true,
+            "Most wild nests in one dimension.");
+
+    public static final ConfigValue<Integer> WILD_NEST_RESIDENTS = SCHEMA.intRange(
+            "wildNestResidents", 3, 1, 8, true,
+            "Creatures one wild nest raises and keeps up; an old nest holds one more.");
+
+    public static final ConfigValue<Integer> WILD_NEST_RAISE_SECONDS = SCHEMA.intRange(
+            "wildNestRaiseSeconds", 300, 30, 3600, true,
+            "Seconds a wild nest needs to lay or hatch one egg while a player is within 64 blocks.");
+
+    public static final ConfigValue<Double> RARE_EGG_CHANCE = SCHEMA.doubleRange(
+            "rareEggChance", 0.03D, 0.0D, 1.0D, true,
+            "Chance that an egg taken from a wild nest is a rare one.");
+
+    public static final ConfigValue<Boolean> NEST_TERRITORIES = SCHEMA.bool(
+            "nestTerritories", true, true,
+            "Nest residents drive off rival predators and visitors who linger. false = only whoever takes an egg or breaks the nest.");
+
+    public static final ConfigValue<Integer> TERRITORY_LINGER_SECONDS = SCHEMA.intRange(
+            "territoryLingerSeconds", 12, 5, 300, true,
+            "Seconds a visitor may stay on nest ground before its residents attack.");
+
+    public static final ConfigValue<Boolean> MIGRATING_HERDS = SCHEMA.bool(
+            "migratingHerds", true, true,
+            "Herds wander between grazing grounds. false = none; standing herds wait in their record.");
+
+    public static final ConfigValue<Integer> MAX_HERDS = SCHEMA.intRange(
+            "maxHerdsPerDimension", 4, 0, 16, true,
+            "Most migrating herds in one dimension.");
+
+    public static final ConfigValue<Integer> HERD_SIZE_MAX = SCHEMA.intRange(
+            "herdSizeMax", 9, 4, 24, true,
+            "Most animals in one migrating herd.");
+
+    public static final ConfigValue<Boolean> FIELD_REPORTS = SCHEMA.bool(
+            "fieldReports", true, true,
+            "The Field Scanner reports on the country when it is held up with no creature in its sights.");
+
     private NeroCreaturesConfig() {
     }
 

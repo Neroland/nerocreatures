@@ -35,6 +35,12 @@ public final class CreatureMilestones {
     /** Every species in the Bestiary catalogue is Studied (NeroTrophies "Complete Bestiary"). */
     public static final Identifier BESTIARY_COMPLETE = gate("bestiary/complete");
 
+    // --- living ecosystem ---
+    /** The player set foot on a wild nest's ground, or touched one. */
+    public static final Identifier FIRST_WILD_NEST = gate("first_wild_nest");
+    /** The player came close to a migrating herd. */
+    public static final Identifier FIRST_HERD_SEEN = gate("first_herd_seen");
+
     private CreatureMilestones() {
     }
 

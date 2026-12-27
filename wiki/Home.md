@@ -26,6 +26,8 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 - [Spawning](Spawning.md) — where creatures appear and why Earth stays quiet: the space biome tags,
   the full weight table, the placement sweep, the population caps, every config key, and the
   `InvasionBudget` seam for event mods.
+- [Living Ecosystems](Living-Ecosystems.md) — the wild balance, wild nests and the ground they guard,
+  migrating herds and the Field Scanner's field report.
 - Habitats: [Luna](Luna.md), [Mars](Mars.md), [Cindara](Cindara.md), [Glacira](Glacira.md),
   [Greenxertz](Greenxertz.md), [Nyxara](Nyxara.md), [Asteroid](Asteroid.md),
   [Wrecks & Pirates](Wrecks-and-Pirates.md), [Deep Space](Deep-Space.md) — the 0.5.0 creatures of
@@ -52,7 +54,7 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
   and its sigils, the exact contribution reward split, and the `nerocreatures:boss_pressure` event
   channel other mods can listen to.
 - [Commands](Commands.md) — the `/nerocreatures` operator tree: `list`, `caps`, `summon-boss`,
-  `export`, `budget`, `telemetry-test` and `gallery` (`grid`, `tour`, `demo`, `clear`).
+  `export`, `budget`, `ecosystem`, `telemetry-test` and `gallery` (`grid`, `tour`, `demo`, `clear`).
 - [Menagerie](Menagerie.md) — the creative showcase: every creature with a sign and a demo plate,
   the boss hall, the paddock, the Trait Wall, the tour and `gallery clear`.
 - [Gallery & screenshot capture](Gallery.md) — the `/ncgallery` capture harness, the shot list, and

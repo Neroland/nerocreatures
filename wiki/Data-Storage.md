@@ -56,6 +56,17 @@ have been and where you fought a boss are not things NeroCreatures records. No p
 kill log: the bestiary an app shows you is read from *vanilla's own* statistics, not from a
 NeroCreatures store.
 
+### World data
+
+Two more files per dimension hold the state of the wild, and nothing about anybody:
+
+- `nerocreatures:ecosystem`: the grazer and predator levels of a region (at most 2,048 regions, and a region that is
+  back to normal is dropped), plus the place and species of each wild nest.
+- `nerocreatures:herds`: each migrating herd's species, size, place and round.
+
+Who killed a creature, took an egg or walked past a herd is not written down. An erase request has nothing to
+do here. See [Living Ecosystems](Living-Ecosystems.md).
+
 ## Owner data on the entity itself
 
 A tamed pet carries its owner's UUID in its own entity data, and a deployed Terraforming Drone

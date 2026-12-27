@@ -272,6 +272,14 @@ public final class ModItems {
                     //?}
                     .setId(key)));
 
+    // living ecosystem
+    public static final RegistryEntry<Item> WILD_NEST = ITEMS.register("wild_nest",
+            key -> new BlockItem(ModBlocks.WILD_NEST.get(), new Item.Properties()
+                    //? if >=1.21.2 {
+                    .useBlockDescriptionPrefix()
+                    //?}
+                    .setId(key)));
+
     public static final RegistryEntry<Item> FEEDING_TROUGH = ITEMS.register("feeding_trough",
             key -> new BlockItem(ModBlocks.FEEDING_TROUGH.get(), new Item.Properties()
                     //? if >=1.21.2 {
@@ -382,7 +390,7 @@ public final class ModItems {
     /** Crafted deployables — shown in the creative tab after the drops (sigils, then the altar). */
     private static final List<RegistryEntry<Item>> DEPLOYABLES = List.of(FIELD_SCANNER, DRONE_SHELL, CREATURE_SADDLE, STATIC_JAR,
             CINDER_TYRANT_SIGIL, RIME_MATRIARCH_SIGIL, BLOOM_SOVEREIGN_SIGIL, FACET_COLOSSUS_SIGIL, APEX_ALTAR,
-            NEST, FEEDING_TROUGH, INCUBATOR, LURE_BEACON, SONIC_WARD, TERRARIUM, TROPHY_PLAQUE,
+            NEST, WILD_NEST, FEEDING_TROUGH, INCUBATOR, LURE_BEACON, SONIC_WARD, TERRARIUM, TROPHY_PLAQUE,
             LUMEN_MOTH_EGG, LODE_TORTOISE_EGG, SLAG_BEETLE_EGG, MAGNET_CRAB_EGG, SPORE_DRIFTER_EGG, VOID_MANTA_EGG,
             CAPTURE_POD, MIRROR_SHIELD, LURKER_CLOAK, BLINK_CHARM, RIME_FLASK, HEAT_GLAND_GREAVES, GRAVITON_BOOTS,
             RESONANT_WHISTLE, CHITIN_BULWARK, BLOOM_AMULET);

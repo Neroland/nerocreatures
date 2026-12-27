@@ -59,6 +59,11 @@ public final class ModBlocks {
     public static final RegistryEntry<TrophyPlaqueBlock> TROPHY_PLAQUE = BLOCKS.register("trophy_plaque",
             key -> new TrophyPlaqueBlock(TrophyPlaqueBlock.plaqueProperties().setId(key)));
 
+    // --- living ecosystem ---
+    public static final RegistryEntry<za.co.neroland.nerocreatures.block.WildNestBlock> WILD_NEST = BLOCKS.register("wild_nest",
+            key -> new za.co.neroland.nerocreatures.block.WildNestBlock(
+                    za.co.neroland.nerocreatures.block.WildNestBlock.wildNestProperties().setId(key)));
+
     private ModBlocks() {
     }
 
