@@ -23,6 +23,7 @@ public final class Ecosystem {
     /** Common init: the Field Scanner's lines about the country. */
     public static void init() {
         FieldReport.register(EcosystemReport::append);
+        za.co.neroland.nerocreatures.conservatory.NestFinder.bind((level, from, radius) -> WildNests.nearest(level, from, radius).orElse(null));
     }
 
     /** Every server tick; works once every {@link MigrationRules#STEP_TICKS}. */
