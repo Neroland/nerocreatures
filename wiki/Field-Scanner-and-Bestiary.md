@@ -32,6 +32,13 @@ Other players' pets and mounts can be scanned; the scanner shows nothing about t
 scans as its species, a Bloom Host's sporelings and pods as the Bloom Host, and Radiant changes
 nothing.
 
+## The field report
+
+Hold the scanner up with **no creature in its sights** for two seconds and it reports on the country
+instead: how the region's grazers and predators are doing, the nearest wild nest within 128 blocks and
+the way a migrating herd is heading. One report per hold; let go and hold again for another. Everything
+comes in words, never as coordinates. [Living Ecosystems](Living-Ecosystems.md#the-field-report) explains them.
+
 ## Discovery tiers
 
 Each of the 38 creatures has two tiers.

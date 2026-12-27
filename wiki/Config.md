@@ -49,6 +49,27 @@ Every gameplay key is **server-authoritative**: the server's value wins. The one
 | `overworldSpawns` | true | | Lumen Moths, Lode Tortoises and Static Swarms also spawn in the overworld. |
 | `overworldSpawnCap` | 12 | 0-64 | Most of those three alive in the overworld at once. |
 
+## Living ecosystems
+
+[Living Ecosystems](Living-Ecosystems.md) explains what these change.
+
+| Key | Default | Range | What it does |
+| --- | --- | --- | --- |
+| `wildBalance` | true | | Grazers and predators of a region grow scarcer when they are killed and recover over the days. false = every region is ordinary country. |
+| `wildBalanceRecoveryPerDay` | 8 | 1-50 | Points (of 100) a region recovers per Minecraft day. |
+| `wildNests` | true | | Wild creatures build nests and raise young. false = no new nests, and standing ones rest. |
+| `wildNestChance` | 0.04 | 0-1 | Chance that a newly spawned group of a nesting species builds a nest. |
+| `maxWildNestsPerDimension` | 24 | 0-128 | Most wild nests in one dimension. |
+| `wildNestResidents` | 3 | 1-8 | Creatures one nest raises and keeps up. A nest four days old holds one more. |
+| `wildNestRaiseSeconds` | 300 | 30-3600 | Seconds a nest needs to lay or hatch one egg while a player is within 64 blocks. |
+| `rareEggChance` | 0.03 | 0-1 | Chance that an egg taken from a nest is a rare one. |
+| `nestTerritories` | true | | Residents drive off rival predators and visitors who linger. false = they only go after whoever takes an egg or breaks the nest. |
+| `territoryLingerSeconds` | 12 | 5-300 | Seconds a visitor may stay close to a guarded nest. |
+| `migratingHerds` | true | | Herds wander between grazing grounds. false = none are seen; existing herds wait until it is on again. |
+| `maxHerdsPerDimension` | 4 | 0-16 | Most migrating herds in one dimension. |
+| `herdSizeMax` | 9 | 4-24 | Most animals in one herd. |
+| `fieldReports` | true | | The Field Scanner reports on the country when no creature is in its sights. |
+
 ## Tick budget
 
 | Key | Default | Range | What it does |

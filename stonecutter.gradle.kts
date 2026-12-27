@@ -25,7 +25,7 @@ neroland {
     // 1.20.x Fabric nodes share the 1.21.1 access widener.
     fabricLegacyAccessWidener = { if (it == "1.20" || it.startsWith("1.20.")) "1.21.1.accesswidener" else "$it.accesswidener" }
     legacyItemModels = false
-    legacyLootMatchTool = false
+    legacyLootMatchTool = true
     // The art pipeline has its own syncModels / genAssets tasks (below).
     syncModels = false
     genAssetsScripts = emptyList()
@@ -36,7 +36,8 @@ neroland {
     rename("1.20.5", """key -> (EntityType\.Builder\.of\([^\n]+\n[ \t]+\.sized\([^)\n]+\))\.eyeHeight\(([^)\n]+)\)([^\n]+\.build\(key\))""", "key -> za.co.neroland.nerocreatures.registry.LegacyCreatureDimensions.withEyeHeight(\$1\$3, \$2)")
     rename("1.20.5", """\.build\(key\)(, [0-9.]+F\)\))""", ".build(key.location().toString())\$1")
     rename("1.20.5", """\.saturationModifier\(""", ".saturationMod(")
-    rename("1.20.5", """SpawnPlacements\.isSpawnPositionOk\(type, level, pos\)""", "net.minecraft.world.level.NaturalSpawner.isSpawnPositionOk(SpawnPlacements.getPlacementType(type), level, pos, type)")
+    rename("1.21.9", """\.spawnProtectionRadius\(\)""", ".getSpawnProtectionRadius()")
+    rename("1.20.5", """SpawnPlacements\.isSpawnPositionOk\(type, level, (pos|at)\)""", "net.minecraft.world.level.NaturalSpawner.isSpawnPositionOk(SpawnPlacements.getPlacementType(type), level, \$1, type)")
     rename("1.20.5", """\.validate\(TraitPool::validate\)""", ".flatXmap(TraitPool::validate, TraitPool::validate)")
     rename("1.20.5", """\bAttributes\.(SCALE|SAFE_FALL_DISTANCE)\b""", "za.co.neroland.nerocreatures.registry.LegacyCreatureAttributes.\$1")
     rename("1.20.5", """\bAttributes\.GRAVITY\b""", "za.co.neroland.nerocreatures.registry.LegacyCreatureAttributes.gravity()")

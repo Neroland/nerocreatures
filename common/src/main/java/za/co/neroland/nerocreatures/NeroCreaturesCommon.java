@@ -139,6 +139,8 @@ public final class NeroCreaturesCommon {
         SpacePirate.configureContraband(NeroCreaturesConfig.SPACE_PIRATE_TAKES_CONTRABAND);
         // 8h. Egg layer: egg-birth species drop <species>_egg instead of a baby (live birth if the item is missing).
         EggLaying.init();
+        // 8i. Living ecosystem: the Field Scanner's report lines (nests, herds and balance run on the spawn clock).
+        za.co.neroland.nerocreatures.ecosystem.Ecosystem.init();
         // 9. Spawn rules last of the content steps — they reference entity types, which on Fabric
         //    must already have been registered by the step above, and Core's entity seam applies
         //    Fabric registrations eagerly too.

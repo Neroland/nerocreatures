@@ -166,6 +166,28 @@ box stay, and so do containers that are not the gallery's own blocks. With no ga
 The client-side `/ncgallery capture` screenshot harness that photographs it is on the
 [Gallery](Gallery.md) page.
 
+## `/nerocreatures ecosystem`
+
+The state of the wild where you stand, and two ways to add to it
+([Living Ecosystems](Living-Ecosystems.md)).
+
+```text
+/nerocreatures ecosystem
+/nerocreatures ecosystem nest
+/nerocreatures ecosystem nest <creature>
+/nerocreatures ecosystem herd
+/nerocreatures ecosystem herd <creature>
+```
+
+- On its own: the grazer and predator levels of your region, and how many wild nests and migrating herds
+  this dimension has.
+- `nest [creature]` builds a wild nest with two eggs on your spot, whatever the distance to the next one.
+  Without a creature it is a Lunar Stalker's.
+- `herd [creature]` starts a migrating herd where you stand, in any country, and even past
+  `maxHerdsPerDimension`. Without a creature it is Mossbacks.
+
+Write the creature as `lunar_stalker` or `mossback`; tab completion lists those that nest or migrate.
+
 ## Commands NeroCreatures deliberately does not add
 
 - **No spawn command.** Spawn eggs already exist for every creature except the Terraforming Drone,

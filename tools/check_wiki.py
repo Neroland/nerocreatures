@@ -106,7 +106,7 @@ def check_config(pages: dict, fail) -> int:
 # -------------------------------------------------------------------------------------- commands
 
 TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|\.then\(|\.executes\(|literal\("(\w[\w-]*)"\)|'
-                   r'argument\("(\w+)"|\b(\w+)Argument\(\)|BudgetCommand\.node\(\)|\(|\)')
+                   r'argument\("(\w+)"|\b(\w+)Argument\(\)|(\w+)Command\.node\(\)|\(|\)')
 
 
 class Node:
@@ -148,10 +148,10 @@ def parse_tree(text: str, splices: dict) -> Node:
             if frame[2] is None and depth == frame[0]:
                 frame[2] = Node("<%s>" % match.group(3))
                 frame[1].children.append(frame[2])
-        elif tok == "BudgetCommand.node()":
+        elif match.group(4):
             frame = frames[-1]
             if frame[2] is None and depth == frame[0]:
-                frame[2] = splices["budget"]
+                frame[2] = splices[match.group(4).lower()]
                 frame[1].children.append(frame[2])
         elif tok == "(":
             depth += 1
@@ -180,10 +180,12 @@ def segment(text: str, start: str) -> str:
 
 
 def code_commands() -> tuple:
-    budget_src = read(os.path.join(JAVA, "command", "BudgetCommand.java"))
-    budget = parse_tree(segment(budget_src, "node() {\n        return ").replace("\r", ""), {}).children[0]
+    splices = {}
+    for name in ("Budget", "Ecosystem"):
+        src = read(os.path.join(JAVA, "command", name + "Command.java"))
+        splices[name.lower()] = parse_tree(segment(src, "node() {\n        return ").replace("\r", ""), {}).children[0]
     main_src = read(os.path.join(JAVA, "command", "CreatureCommands.java"))
-    main = parse_tree(segment(main_src, "dispatcher.register("), {"budget": budget})
+    main = parse_tree(segment(main_src, "dispatcher.register("), splices)
     client_src = read(os.path.join(JAVA, "client", "GalleryCaptureHarness.java"))
     client = parse_tree(segment(client_src, "dispatcher.register("), {})
     return ["/" + p for p in runnable_paths(main)], ["/" + p for p in runnable_paths(client)]

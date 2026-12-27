@@ -702,6 +702,8 @@ public final class MenagerieBuilder {
         w.set(44, 1, MenagerieLayout.Row.B.z(8), "nerocreatures:incubator");
         w.set(47, 1, MenagerieLayout.Row.B.z(8), "nerocreatures:nest");
         w.set(50, 1, MenagerieLayout.Row.B.z(8), "nerocreatures:feeding_trough");
+        // A decoration: it belongs to no creature, so it raises nothing and is in no index.
+        w.set(53, 1, MenagerieLayout.Row.B.z(8), "nerocreatures:wild_nest[look=burrow,eggs=3]");
         // Habitat Blocks
         w.fill(-53, 1, MenagerieLayout.BLOCKS_Z, -35, 1, MenagerieLayout.BLOCKS_Z, "minecraft:smooth_stone");
         for (int i = 0; i < MenagerieLayout.HABITAT_BLOCKS.size(); i++) {

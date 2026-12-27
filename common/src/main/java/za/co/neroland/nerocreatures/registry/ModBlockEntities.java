@@ -46,6 +46,11 @@ public final class ModBlockEntities {
     public static final RegistryEntry<BlockEntityType<TrophyPlaqueBlockEntity>> TROPHY_PLAQUE = BLOCK_ENTITIES.register(
             "trophy_plaque", key -> BlockEntityTypeCompat.create(TrophyPlaqueBlockEntity::new, ModBlocks.TROPHY_PLAQUE.get()));
 
+    // --- living ecosystem ---
+    public static final RegistryEntry<BlockEntityType<za.co.neroland.nerocreatures.block.WildNestBlockEntity>> WILD_NEST =
+            BLOCK_ENTITIES.register("wild_nest", key -> BlockEntityTypeCompat.create(
+                    za.co.neroland.nerocreatures.block.WildNestBlockEntity::new, ModBlocks.WILD_NEST.get()));
+
     private ModBlockEntities() {
     }
 

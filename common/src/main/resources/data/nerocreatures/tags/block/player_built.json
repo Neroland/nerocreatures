@@ -1,0 +1,163 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:planks",
+      "required": false
+    },
+    {
+      "id": "#minecraft:wool",
+      "required": false
+    },
+    {
+      "id": "#minecraft:wool_carpets",
+      "required": false
+    },
+    {
+      "id": "#minecraft:doors",
+      "required": false
+    },
+    {
+      "id": "#minecraft:trapdoors",
+      "required": false
+    },
+    {
+      "id": "#minecraft:fences",
+      "required": false
+    },
+    {
+      "id": "#minecraft:fence_gates",
+      "required": false
+    },
+    {
+      "id": "#minecraft:wooden_stairs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:wooden_slabs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:beds",
+      "required": false
+    },
+    {
+      "id": "#minecraft:banners",
+      "required": false
+    },
+    {
+      "id": "#minecraft:all_signs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:signs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:stone_bricks",
+      "required": false
+    },
+    {
+      "id": "#minecraft:buttons",
+      "required": false
+    },
+    {
+      "id": "#minecraft:pressure_plates",
+      "required": false
+    },
+    {
+      "id": "#minecraft:rails",
+      "required": false
+    },
+    {
+      "id": "#minecraft:candles",
+      "required": false
+    },
+    {
+      "id": "#minecraft:flower_pots",
+      "required": false
+    },
+    {
+      "id": "#minecraft:campfires",
+      "required": false
+    },
+    {
+      "id": "#minecraft:lanterns",
+      "required": false
+    },
+    {
+      "id": "#minecraft:concrete",
+      "required": false
+    },
+    {
+      "id": "#minecraft:glazed_terracotta",
+      "required": false
+    },
+    {
+      "id": "#minecraft:crops",
+      "required": false
+    },
+    {
+      "id": "#minecraft:anvil",
+      "required": false
+    },
+    {
+      "id": "#minecraft:cauldrons",
+      "required": false
+    },
+    "minecraft:torch",
+    "minecraft:wall_torch",
+    "minecraft:soul_torch",
+    "minecraft:soul_wall_torch",
+    "minecraft:redstone_torch",
+    "minecraft:redstone_wall_torch",
+    "minecraft:redstone_wire",
+    "minecraft:lantern",
+    "minecraft:crafting_table",
+    "minecraft:ladder",
+    "minecraft:scaffolding",
+    "minecraft:bookshelf",
+    "minecraft:glass",
+    "minecraft:glass_pane",
+    "minecraft:iron_bars",
+    "minecraft:bricks",
+    "minecraft:smooth_stone",
+    "minecraft:cobblestone",
+    "minecraft:farmland",
+    "minecraft:iron_block",
+    "minecraft:gold_block",
+    "minecraft:copper_block",
+    {
+      "id": "nerospace:station_floor",
+      "required": false
+    },
+    {
+      "id": "nerospace:station_wall",
+      "required": false
+    },
+    {
+      "id": "nerospace:hull_plating",
+      "required": false
+    },
+    {
+      "id": "nerospace:hull_window",
+      "required": false
+    },
+    {
+      "id": "nerospace:rocket_launch_pad",
+      "required": false
+    },
+    {
+      "id": "nerospace:truss",
+      "required": false
+    },
+    {
+      "id": "nerospace:crater_bricks",
+      "required": false
+    },
+    {
+      "id": "nerospace:scorched_bricks",
+      "required": false
+    }
+  ]
+}

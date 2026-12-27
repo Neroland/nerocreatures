@@ -58,6 +58,10 @@ import za.co.neroland.nerocreatures.compat.CompanionBridge;
 import za.co.neroland.nerocreatures.data.CreatureOwnershipState;
 import za.co.neroland.nerocreatures.data.OwnedCreature;
 import za.co.neroland.nerocreatures.data.OwnershipCaps;
+import za.co.neroland.nerocreatures.ecosystem.Ecosystem;
+import za.co.neroland.nerocreatures.ecosystem.EcosystemGoals;
+import za.co.neroland.nerocreatures.ecosystem.EcosystemMember;
+import za.co.neroland.nerocreatures.ecosystem.EcosystemTie;
 import za.co.neroland.nerocreatures.entity.ai.HoldAreaGoal;
 import za.co.neroland.nerocreatures.entity.base.CreatureTier;
 import za.co.neroland.nerocreatures.entity.base.NeroCreatureEntity;
@@ -134,7 +138,8 @@ import za.co.neroland.nerocreatures.block.NestHome;
  *       index gap, an older save or a store that recovered empty.</li>
  * </ul>
  */
-public abstract class TameableCreature extends TamableAnimal implements ProductSource, CreatureVisualsHolder {
+public abstract class TameableCreature extends TamableAnimal
+        implements ProductSource, CreatureVisualsHolder, EcosystemMember {
 
     /** The root's visuals ids are this class's first {@code defineId}. */
     // defineId must be called from the owning class itself (NeoForge 26.x rejects helper-allocated ids).
@@ -165,6 +170,9 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
 
     /** A hatchling's first feed tames at 100%. Saved. */
     private boolean hatchling;
+
+    /** Its wild nest or migrating herd, if any. Session only. */
+    private final EcosystemTie ecosystemTie = new EcosystemTie();
 
     /** One-shot first-server-tick work (trait roll, ownership check) has run. Not saved. */
     private boolean firstTickDone;
@@ -631,9 +639,12 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
         super.tick();
         if (!this.level().isClientSide()) {
             this.visuals.tick();
+            // Lets an animal that somebody has taken up leave its herd at once.
+            EcosystemTie.walksWithHerd(this);
         }
         if (!this.firstTickDone && this.level() instanceof ServerLevel level) {
             this.firstTickDone = true;
+            EcosystemGoals.attach(this, this.goalSelector, this.targetSelector);
             if (this.traits == null) {
                 this.setTraits(Inheritance.fresh(TraitPool.get(), this.random));
             }
@@ -743,6 +754,9 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
     /** A dead pet stops being anyone's, so its row leaves the index with it. */
     @Override
     public void die(DamageSource source) {
+        if (!this.dead) {
+            Ecosystem.onDeath(this, source);
+        }
         if (this.level() instanceof ServerLevel level && this.isTame()) {
             UUID owner = this.ownerId();
             if (owner != null) {
@@ -769,7 +783,20 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
 
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayerSqr) {
-        return !this.isPersistenceRequired() && !this.requiresCustomPersistence();
+        return !this.isPersistenceRequired() && !this.requiresCustomPersistence() && !EcosystemTie.walksWithHerd(this);
+    }
+
+    // --- living ecosystem ------------------------------------------------------------------
+
+    @Override
+    public EcosystemTie ecosystemTie() {
+        return this.ecosystemTie;
+    }
+
+    /** An animal walking with a migrating herd is in the herd's own record, never in the chunk as well. */
+    @Override
+    public boolean shouldBeSaved() {
+        return !EcosystemTie.walksWithHerd(this) && super.shouldBeSaved();
     }
 
     // --- breeding ---------------------------------------------

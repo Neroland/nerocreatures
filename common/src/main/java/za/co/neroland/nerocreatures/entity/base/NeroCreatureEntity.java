@@ -30,6 +30,10 @@ import org.jetbrains.annotations.Nullable;
 import za.co.neroland.nerocreatures.budget.CreatureBudget;
 import za.co.neroland.nerocreatures.budget.FarTickGate;
 import za.co.neroland.nerocreatures.config.NeroCreaturesConfig;
+import za.co.neroland.nerocreatures.ecosystem.Ecosystem;
+import za.co.neroland.nerocreatures.ecosystem.EcosystemGoals;
+import za.co.neroland.nerocreatures.ecosystem.EcosystemMember;
+import za.co.neroland.nerocreatures.ecosystem.EcosystemTie;
 import za.co.neroland.nerocreatures.entity.ai.shared.SoundHearing;
 import za.co.neroland.nerocreatures.entity.alpha.AlphaSystem;
 import za.co.neroland.nerocreatures.entity.visual.CreatureVisuals;
@@ -65,7 +69,8 @@ import za.co.neroland.nerocreatures.spawn.CreatureCensus;
  * stored on the entity (POPIA/GDPR). Ownership, when it arrives, lives in a saved-data store keyed
  * by game UUID rather than in entity NBT.
  */
-public abstract class NeroCreatureEntity extends PathfinderMob implements CreatureVisualsHolder {
+public abstract class NeroCreatureEntity extends PathfinderMob
+        implements CreatureVisualsHolder, EcosystemMember {
 
     /** The root's visuals ids are this class's first {@code defineId}. */
     // defineId must be called from the owning class itself: NeoForge 26.x rejects ids allocated
@@ -88,6 +93,9 @@ public abstract class NeroCreatureEntity extends PathfinderMob implements Creatu
 
     /** "Far creatures tick slowly" gate for species' own per-tick work. */
     private final FarTickGate farTick = new FarTickGate();
+
+    /** Its wild nest or migrating herd, if any. Session only. */
+    private final EcosystemTie ecosystemTie = new EcosystemTie();
 
     /** One-shot first-server-tick work ({@link #onFirstServerTick}) has run. Not saved. */
     private boolean firstTickDone;
@@ -143,12 +151,26 @@ public abstract class NeroCreatureEntity extends PathfinderMob implements Creatu
         super.tick();
         if (!this.level().isClientSide()) {
             this.visuals.tick();
+            // Lets an animal that somebody has taken up leave its herd at once.
+            EcosystemTie.walksWithHerd(this);
         }
         if (!this.firstTickDone && this.level() instanceof ServerLevel level) {
             this.firstTickDone = true;
+            EcosystemGoals.attach(this, this.goalSelector, this.targetSelector);
             this.onFirstServerTick(level);
         }
         CreatureBudget.end(this, budgetStart);
+    }
+
+    @Override
+    public EcosystemTie ecosystemTie() {
+        return this.ecosystemTie;
+    }
+
+    /** An animal walking with a migrating herd is in the herd's own record, never in the chunk as well. */
+    @Override
+    public boolean shouldBeSaved() {
+        return !EcosystemTie.walksWithHerd(this) && super.shouldBeSaved();
     }
 
     /**
@@ -285,7 +307,7 @@ public abstract class NeroCreatureEntity extends PathfinderMob implements Creatu
      */
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayerSqr) {
-        return !this.isPersistenceRequired() && !this.requiresCustomPersistence();
+        return !this.isPersistenceRequired() && !this.requiresCustomPersistence() && !EcosystemTie.walksWithHerd(this);
     }
 
     /** A gallery display drops nothing (no loot, no equipment) and gives no experience. */
@@ -338,6 +360,9 @@ public abstract class NeroCreatureEntity extends PathfinderMob implements Creatu
      */
     @Override
     public void die(DamageSource source) {
+        if (!this.dead) {
+            Ecosystem.onDeath(this, source);
+        }
         super.die(source);
         if (this.level() instanceof ServerLevel serverLevel) {
             // Bestiary: the kill statistic was just awarded by super.die; a met kill goal studies it.

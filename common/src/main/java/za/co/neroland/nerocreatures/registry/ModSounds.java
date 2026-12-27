@@ -253,6 +253,8 @@ public final class ModSounds {
     public static final CreatureSound STATIC_JAR_SHATTER = CreatureSound.register(SOUNDS, "static_jar.shatter", 16, 0.95F, 1.05F);
     // field_scanner (item)
     public static final CreatureSound FIELD_SCANNER_SCAN = CreatureSound.register(SOUNDS, "field_scanner.scan", 8, 1.00F, 1.00F);
+    // wild_nest (block)
+    public static final CreatureSound WILD_NEST_ALARM = CreatureSound.register(SOUNDS, "wild_nest.alarm", 16, 0.95F, 1.05F);
 
     private ModSounds() {
     }

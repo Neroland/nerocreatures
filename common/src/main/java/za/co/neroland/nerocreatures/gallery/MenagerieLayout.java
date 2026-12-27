@@ -929,6 +929,7 @@ public final class MenagerieLayout {
         out.add(KIOSK_SCANNER.item());
         out.add("apex_trophy");
         out.addAll(HABITAT_BLOCKS);
+        out.add("wild_nest");
         return Collections.unmodifiableSet(out);
     }
 
@@ -936,6 +937,7 @@ public final class MenagerieLayout {
     public static Set<String> blocksShown() {
         Set<String> out = new LinkedHashSet<>(HABITAT_BLOCKS);
         out.add("ephemeral_crust");
+        out.add("wild_nest");
         return Collections.unmodifiableSet(out);
     }
 
