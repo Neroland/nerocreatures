@@ -292,25 +292,6 @@ public final class ModSounds {
     // conservatory_heart (block)
     public static final CreatureSound CONSERVATORY_HEART_AWAKE = CreatureSound.register(SOUNDS, "conservatory_heart.awake", 24, 1.00F, 1.00F);
 
-    // titans
-    public static final CreatureSound MOUNTAINBACK_AMBIENT = CreatureSound.register(SOUNDS, "mountainback.ambient", 48, 0.95F, 1.05F);
-    public static final CreatureSound MOUNTAINBACK_HURT = CreatureSound.register(SOUNDS, "mountainback.hurt", 48, 0.95F, 1.05F);
-    public static final CreatureSound MOUNTAINBACK_DEATH = CreatureSound.register(SOUNDS, "mountainback.death", 48, 0.95F, 1.05F);
-    public static final CreatureSound STILTSTRIDER_AMBIENT = CreatureSound.register(SOUNDS, "stiltstrider.ambient", 48, 0.95F, 1.05F);
-    public static final CreatureSound STILTSTRIDER_HURT = CreatureSound.register(SOUNDS, "stiltstrider.hurt", 48, 0.95F, 1.05F);
-    public static final CreatureSound STILTSTRIDER_DEATH = CreatureSound.register(SOUNDS, "stiltstrider.death", 48, 0.95F, 1.05F);
-    public static final CreatureSound SKYRAFTER_AMBIENT = CreatureSound.register(SOUNDS, "skyrafter.ambient", 48, 0.95F, 1.05F);
-    public static final CreatureSound SKYRAFTER_HURT = CreatureSound.register(SOUNDS, "skyrafter.hurt", 48, 0.95F, 1.05F);
-    public static final CreatureSound SKYRAFTER_DEATH = CreatureSound.register(SOUNDS, "skyrafter.death", 48, 0.95F, 1.05F);
-    public static final CreatureSound MOUNTAINBACK_STEP = CreatureSound.register(SOUNDS, "mountainback.step", 48, 0.95F, 1.05F);
-    public static final CreatureSound MOUNTAINBACK_STOMP = CreatureSound.register(SOUNDS, "mountainback.stomp", 48, 0.95F, 1.05F);
-    public static final CreatureSound STILTSTRIDER_STEP = CreatureSound.register(SOUNDS, "stiltstrider.step", 48, 0.95F, 1.05F);
-    public static final CreatureSound STILTSTRIDER_SWEEP = CreatureSound.register(SOUNDS, "stiltstrider.sweep", 48, 0.95F, 1.05F);
-    public static final CreatureSound SKYRAFTER_GUST = CreatureSound.register(SOUNDS, "skyrafter.gust", 48, 0.95F, 1.05F);
-    public static final CreatureSound SKYRAFTER_FALL = CreatureSound.register(SOUNDS, "skyrafter.fall", 48, 0.95F, 1.05F);
-    public static final CreatureSound TITAN_WEAK_POINT_BREAK = CreatureSound.register(SOUNDS, "titan.weak_point_break", 48, 0.95F, 1.05F);
-    public static final CreatureSound HUNT_HORN_CALL = CreatureSound.register(SOUNDS, "hunt_horn.call", 64, 0.97F, 1.03F);
-
     private ModSounds() {
     }
 
