@@ -35,6 +35,14 @@ public final class CreatureMilestones {
     /** Every species in the Bestiary catalogue is Studied (NeroTrophies "Complete Bestiary"). */
     public static final Identifier BESTIARY_COMPLETE = gate("bestiary/complete");
 
+    /** The player had a share in a called titan hunt that ended with the titan down. */
+    public static final Identifier FIRST_TITAN_HUNT = gate("first_titan_hunt");
+
+    /** The same for one kind of titan: {@code titan/<species>}. */
+    public static Identifier titan(za.co.neroland.nerocreatures.titan.TitanSpecies species) {
+        return gate(species.gatePath());
+    }
+
     private CreatureMilestones() {
     }
 

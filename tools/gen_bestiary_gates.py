@@ -4,7 +4,7 @@
     python tools/gen_bestiary_gates.py           # write the gate files
     python tools/gen_bestiary_gates.py --check   # change nothing; exit 1 if a file is missing, stale or stray
 
-For every species with an art spec (``art/models/<id>.json``, the 38 roster entities) this writes
+For every species with an art spec (``art/models/<id>.json``) and every titan this writes
 
 - ``data/nerocreatures/neroland_gates/bestiary/scanned/<id>.json``: ``{"scope": "player", "title": "<Name> scanned"}``
 - ``data/nerocreatures/neroland_gates/bestiary/studied/<id>.json``: the same, requiring the scanned gate.
@@ -25,8 +25,12 @@ LANG = os.path.join(RES, "assets", "nerocreatures", "lang", "en_us.json")
 SPECS = os.path.join(ROOT, "art", "models")
 
 
+# The titans, whose specs may arrive apart from the rest.
+TITANS = ("mountainback", "skyrafter", "stiltstrider")
+
+
 def species() -> list:
-    return sorted(n[:-5] for n in os.listdir(SPECS) if n.endswith(".json"))
+    return sorted({n[:-5] for n in os.listdir(SPECS) if n.endswith(".json")} | set(TITANS))
 
 
 def render(obj: dict) -> bytes:

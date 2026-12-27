@@ -22,6 +22,8 @@ public final class GearSettings {
     public static volatile IntSupplier chitinBulwarkCooldownTicks = () -> GearRules.BULWARK_COOLDOWN;
     public static volatile IntSupplier bloomAmuletCooldownTicks = () -> GearRules.AMULET_COOLDOWN;
 
+    public static volatile IntSupplier titanGliderSinkPercent = () -> GearRules.GLIDER_SINK_PERCENT;
+
     private GearSettings() {
     }
 }

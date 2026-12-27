@@ -1101,7 +1101,9 @@ public final class MenagerieBuilder {
     private static List<EntityTypeKey> modEntityTypes() {
         List<EntityTypeKey> out = new ArrayList<>();
         for (BestiaryCatalog.Entry entry : BestiaryCatalog.entries()) {
-            out.add(new EntityTypeKey(entry.id()));
+            if (!entry.titan()) {
+                out.add(new EntityTypeKey(entry.id()));
+            }
         }
         return out;
     }

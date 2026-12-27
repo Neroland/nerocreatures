@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * The static Bestiary table: for each of the 38 roster
+ * The static Bestiary table: for each of the 41 roster
  * species its habitat, kind chip, Radiant-carrier and alpha flags, the boss sigil and the drops the
  * detail page lists. Pure data with no Minecraft types, so the server ({@link BestiaryProgress}),
  * the client screen and the tests share one copy. It is not player data.
@@ -50,7 +50,7 @@ public final class BestiaryCatalog {
 
     /** The kind chip. Decides the study rule and the reward size. */
     public enum Kind {
-        TAMEABLE, DRONE, MOUNT, LIVESTOCK, AMBIENT, NEUTRAL, HOSTILE, ELITE, BOSS;
+        TAMEABLE, DRONE, MOUNT, LIVESTOCK, AMBIENT, NEUTRAL, HOSTILE, ELITE, BOSS, TITAN;
 
         public String key() {
             return this.name().toLowerCase(java.util.Locale.ROOT);
@@ -75,6 +75,10 @@ public final class BestiaryCatalog {
             return this.kind == Kind.BOSS;
         }
 
+        public boolean titan() {
+            return this.kind == Kind.TITAN;
+        }
+
         public boolean elite() {
             return this.kind == Kind.ELITE;
         }
@@ -90,8 +94,9 @@ public final class BestiaryCatalog {
         }
     }
 
-    /** The three species with a rare overworld rule. */
-    public static final List<String> OVERWORLD = List.of("lumen_moth", "lode_tortoise", "static_swarm");
+    /** The species that also turn up in the Overworld: three with a rare spawn rule, and the titans. */
+    public static final List<String> OVERWORLD = List.of("lumen_moth", "lode_tortoise", "static_swarm",
+            "mountainback", "stiltstrider", "skyrafter");
 
     private static final Map<String, Entry> BY_ID = new LinkedHashMap<>();
     private static final List<Entry> ENTRIES;
@@ -107,6 +112,7 @@ public final class BestiaryCatalog {
         all.add(e("dune_loper", h, Kind.MOUNT, true));
         all.add(e("strata_hound", h, Kind.TAMEABLE, true));
         all.add(e("dust_devil", h, Kind.HOSTILE, false, "charged_sand"));
+        all.add(e("stiltstrider", h, Kind.TITAN, false, "titan_plate", "titan_sinew"));
         h = Habitat.CINDARA;
         all.add(e("slag_beetle", h, Kind.TAMEABLE, true, "slag_carapace"));
         all.add(e("magma_wader", h, Kind.HOSTILE, false, "heat_gland"));
@@ -115,6 +121,7 @@ public final class BestiaryCatalog {
         all.add(e("glacite_wisp", h, Kind.TAMEABLE, true));
         all.add(e("rime_yak", h, Kind.LIVESTOCK, true, "rime_wool", "coolant_milk"));
         all.add(e("frost_lurker", h, Kind.HOSTILE, false, "cryo_fang"));
+        all.add(e("skyrafter", h, Kind.TITAN, false, "titan_plate", "titan_sinew", "sky_sail"));
         all.add(boss("rime_matriarch", h, "rime_matriarch_sigil", "apex_trophy", "matriarch_frostcore"));
         h = Habitat.GREENXERTZ;
         all.add(e("xertz_forager", h, Kind.TAMEABLE, true));
@@ -122,6 +129,7 @@ public final class BestiaryCatalog {
         all.add(e("bloom_host", h, Kind.HOSTILE, false, "bloom_heart"));
         all.add(e("mossback", h, Kind.LIVESTOCK, true, "mossback_hide", "raw_mossback"));
         all.add(e("drift_leviathan", h, Kind.AMBIENT, false, "leviathan_barnacle"));
+        all.add(e("mountainback", h, Kind.TITAN, false, "titan_plate", "titan_sinew"));
         all.add(boss("bloom_sovereign", h, "bloom_sovereign_sigil", "apex_trophy", "sovereign_seed"));
         h = Habitat.NYXARA;
         all.add(e("crystal_golem", h, Kind.NEUTRAL, false, "refined_crystal"));
@@ -167,7 +175,7 @@ public final class BestiaryCatalog {
         return new Entry(id, habitat, Kind.BOSS, false, false, Optional.of(sigil), plain.drops());
     }
 
-    /** All 38 entries in list order. */
+    /** All 41 entries in list order. */
     public static List<Entry> entries() {
         return ENTRIES;
     }

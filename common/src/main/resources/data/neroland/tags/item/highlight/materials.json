@@ -124,6 +124,18 @@
     {
       "id": "nerocreatures:tyrant_ember",
       "required": false
+    },
+    {
+      "id": "nerocreatures:titan_plate",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:titan_sinew",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:sky_sail",
+      "required": false
     }
   ]
 }

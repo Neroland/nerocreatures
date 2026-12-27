@@ -33,6 +33,7 @@ import za.co.neroland.nerocreatures.entity.wrecks.ScrapHulkAssembly;
 import za.co.neroland.nerocreatures.entity.wrecks.WrecksSpawnGates;
 import za.co.neroland.nerocreatures.item.gear.CreatureGear;
 import za.co.neroland.nerocreatures.registry.ModEntities;
+import za.co.neroland.nerocreatures.titan.Titans;
 
 /**
  * NeroCreatures' natural-spawn engine.
@@ -309,6 +310,7 @@ public final class CreatureSpawns {
         GravityTether.sweepIfDue(server);
         // Creature gear's passive effects (cloak, greaves, boots, bulwark, amulet); own cadence.
         CreatureGear.serverTick(server);
+        Titans.serverTick(server);
         // Gallery demo plates and running demo scripts (creative players on a plate only).
         za.co.neroland.nerocreatures.gallery.GalleryDemos.serverTick(server);
         if (RULES.isEmpty() || !NeroCreaturesConfig.SPAWNS_ENABLED.get()) {
@@ -338,6 +340,7 @@ public final class CreatureSpawns {
     public static void reset() {
         tickCounter = 0;
         CreatureCensus.reset();
+        Titans.reset();
         BossSpawns.reset();
         BossFights.reset();
         ScrapHulkAssembly.reset();

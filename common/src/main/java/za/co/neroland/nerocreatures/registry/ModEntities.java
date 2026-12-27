@@ -59,6 +59,11 @@ import za.co.neroland.nerocreatures.entity.nyxara.Shardback;
 import za.co.neroland.nerocreatures.entity.tame.GlaciteWisp;
 import za.co.neroland.nerocreatures.entity.tame.SlagBeetle;
 import za.co.neroland.nerocreatures.entity.tame.XertzForager;
+import za.co.neroland.nerocreatures.entity.titan.Mountainback;
+import za.co.neroland.nerocreatures.entity.titan.Skyrafter;
+import za.co.neroland.nerocreatures.entity.titan.Stiltstrider;
+import za.co.neroland.nerocreatures.entity.titan.TitanDebris;
+import za.co.neroland.nerocreatures.entity.titan.TitanWeakPoint;
 import za.co.neroland.nerocreatures.entity.wrecks.CacheMimic;
 import za.co.neroland.nerocreatures.entity.wrecks.ScrapHulk;
 import za.co.neroland.nerocreatures.entity.wrecks.StaticSwarm;
@@ -365,6 +370,38 @@ public final class ModEntities {
             key -> EntityType.Builder.of(FacetColossus::new, MobCategory.MONSTER)
                     .sized(2.8F, 4.4F).eyeHeight(3.6F).clientTrackingRange(10).build(key));
 
+    // --- Titans: at most one a world, kept in titan/TitanState (no placement, no spawn rule, no egg) ---
+
+    /** Mountainback: a walking hill with a crystal back. */
+    public static final RegistryEntry<EntityType<Mountainback>> MOUNTAINBACK = ENTITY_TYPES.register(
+            "mountainback",
+            key -> EntityType.Builder.of(Mountainback::new, MobCategory.CREATURE)
+                    .sized(7.6F, 6.8F).eyeHeight(4.5F).fireImmune().clientTrackingRange(12).updateInterval(2).build(key));
+
+    /** Stiltstrider: a small hull on four legs as tall as a tower. */
+    public static final RegistryEntry<EntityType<Stiltstrider>> STILTSTRIDER = ENTITY_TYPES.register(
+            "stiltstrider",
+            key -> EntityType.Builder.of(Stiltstrider::new, MobCategory.CREATURE)
+                    .sized(5.0F, 14.0F).eyeHeight(12.5F).fireImmune().clientTrackingRange(12).updateInterval(2).build(key));
+
+    /** Skyrafter: a living airship that drifts on four sails. */
+    public static final RegistryEntry<EntityType<Skyrafter>> SKYRAFTER = ENTITY_TYPES.register(
+            "skyrafter",
+            key -> EntityType.Builder.of(Skyrafter::new, MobCategory.CREATURE)
+                    .sized(5.0F, 6.6F).eyeHeight(4.0F).fireImmune().clientTrackingRange(12).updateInterval(2).build(key));
+
+    /** The invisible places on a titan that can be hit. Not a creature: never in the roster, never saved. */
+    public static final RegistryEntry<EntityType<TitanWeakPoint>> TITAN_WEAK_POINT = ENTITY_TYPES.register(
+            "titan_weak_point",
+            key -> EntityType.Builder.<TitanWeakPoint>of(TitanWeakPoint::new, MobCategory.MISC)
+                    .sized(2.0F, 2.0F).noSave().noSummon().fireImmune().clientTrackingRange(8).updateInterval(20).build(key));
+
+    /** A boulder or an ice shard on its way. Not a creature either. */
+    public static final RegistryEntry<EntityType<TitanDebris>> TITAN_DEBRIS = ENTITY_TYPES.register(
+            "titan_debris",
+            key -> EntityType.Builder.<TitanDebris>of(TitanDebris::new, MobCategory.MISC)
+                    .sized(1.0F, 1.0F).noSave().noSummon().fireImmune().clientTrackingRange(8).updateInterval(20).build(key));
+
     /**
      * Every creature type this mod registers, in roster order. Declared once here so anything that
      * has to walk the whole roster — the {@code /nerocreatures list} command, the link module's
@@ -385,7 +422,8 @@ public final class ModEntities {
                     MAGNET_CRAB, GRAVITY_LEECH,
                     CACHE_MIMIC, STATIC_SWARM, SCRAP_HULK, PIRATE_CAPTAIN,
                     VOID_MANTA,
-                    RIME_MATRIARCH, BLOOM_SOVEREIGN, FACET_COLOSSUS);
+                    RIME_MATRIARCH, BLOOM_SOVEREIGN, FACET_COLOSSUS,
+                    MOUNTAINBACK, STILTSTRIDER, SKYRAFTER);
 
     private ModEntities() {
     }
@@ -436,6 +474,10 @@ public final class ModEntities {
         entities.registerAttributes(XERTZ_FORAGER, () -> withTemptRange(XertzForager.createAttributes()));
         entities.registerAttributes(TERRAFORMING_DRONE, () -> withTemptRange(TerraformingDrone.createAttributes()));
         entities.registerAttributes(CINDER_TYRANT, () -> withTemptRange(CinderTyrant.createAttributes()));
+        // Titans.
+        entities.registerAttributes(MOUNTAINBACK, () -> withTemptRange(Mountainback.createAttributes()));
+        entities.registerAttributes(STILTSTRIDER, () -> withTemptRange(Stiltstrider.createAttributes()));
+        entities.registerAttributes(SKYRAFTER, () -> withTemptRange(Skyrafter.createAttributes()));
         entities.registerAttributes(LUMEN_MOTH, () -> withTemptRange(LumenMoth.createAttributes()));
         entities.registerAttributes(ECHO_SHRIKE, () -> withTemptRange(EchoShrike.createAttributes()));
         entities.registerAttributes(LODE_TORTOISE, () -> withTemptRange(LodeTortoise.createAttributes()));

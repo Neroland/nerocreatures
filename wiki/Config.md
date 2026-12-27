@@ -89,6 +89,15 @@ its owner's own permission to build there.
 Colossus's prism crystals; `bloomHostSporelings` gates the Bloom Sovereign's sporeling adds. The boss
 health and difficulty multipliers are on [Bosses](Bosses.md#configuration).
 
+## Titans
+
+| Key | Default | Range | What it does |
+| --- | --- | --- | --- |
+| `titansEnabled` | true | | One [titan](Titans.md) may roam each world. false = none comes, and one that is there stays out of sight until this is on again. |
+| `titanReturnDays` | 5 | 1-100 | Minecraft days after a titan fell before the next one may come to that world. |
+| `huntHornCooldownSeconds` | 30 | 1-3600 | Seconds between two calls of the Hunt Horn. |
+| `titanGliderSinkPercent` | 12 | 5-60 | How fast a worn Sky Sail Glider sinks, in hundredths of a block a tick (12 = 2.4 blocks a second). |
+
 ## Companion app (link module)
 
 | Key | Default | Range | What it does |

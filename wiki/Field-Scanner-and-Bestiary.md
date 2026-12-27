@@ -13,7 +13,7 @@ found, how each creature works, what it drops and what those drops make.
 | **Sneak + Use** | Opens the Bestiary. |
 | **Key** | *Open Bestiary* (NeroCreatures category, unbound by default) opens it when a scanner is anywhere in your inventory. |
 
-A scan takes **2 seconds** (40 ticks) of looking at the same creature within **8 blocks**, with a
+A scan takes **2 seconds** (40 ticks) of looking at the same creature within **8 blocks** (48 for a titan), with a
 clear line of sight. Up to 5 ticks off target are forgiven; a sixth, or a different creature, starts
 over, and so does letting go. After a scan the scanner rests for one second.
 
@@ -34,7 +34,7 @@ nothing.
 
 ## Discovery tiers
 
-Each of the 38 creatures has two tiers.
+Each of the 41 creatures has two tiers.
 
 | Tier | How | What it unlocks |
 | --- | --- | --- |
@@ -48,8 +48,9 @@ Each of the 38 creatures has two tiers.
 | Tameable, mount, drone | You tame, hatch or breed one, or deploy the drone. Owning one when you scan it counts. |
 | Livestock, ambient | You harvest from one (shear, milk, mine a nodule, shear barnacles) or breed one. |
 | Boss | You took part in a **summoned** fight (Apex Altar) when it was won. |
+| [Titan](Titans.md) | You took part in a **called** hunt (Hunt Horn) when it was won. |
 
-The **reward** is experience only: 25 points, 60 for an elite, 150 for a boss. It is granted exactly
+The **reward** is experience only: 25 points, 60 for an elite, 150 for a boss or a titan. It is granted exactly
 once per creature, when the Studied tier opens, and only while you are online (a tier that opens while
 you are offline, after a hatch or a boss fight, opens without it).
 

@@ -61,6 +61,7 @@ import za.co.neroland.nerolandcore.command.CommandArguments;
  * /nerocreatures summon-boss &lt;boss&gt;       start a contribution-tracked fight where you stand
  * /nerocreatures export &lt;player&gt;          one player's stored NeroCreatures data, as a JSON file
  * /nerocreatures budget [start|stop]      creature tick cost per species (see BudgetCommand)
+ * /nerocreatures titan [summon|remove]    this world's titan (see TitanCommand)
  * /nerocreatures telemetry-test           fire one synthetic crash-reporting event
  * /nerocreatures gallery [grid|tour [n]|demo <slot>|clear]  the creative Menagerie and its tools
  * </pre>
@@ -140,6 +141,7 @@ public final class CreatureCommands {
                                 .executes(ctx -> runSafely(ctx.getSource(), "export",
                                         () -> export(ctx)))))
                 .then(BudgetCommand.node())
+                .then(TitanCommand.node())
                 .then(Commands.literal("telemetry-test")
                         .executes(ctx -> runSafely(ctx.getSource(), "telemetry-test",
                                 () -> telemetryTest(ctx.getSource()))))

@@ -29,7 +29,11 @@ public enum GearKind {
     /** Knockback resistance while held; braces (absorption) once per cooldown at low health. */
     CHITIN_BULWARK("chitin_bulwark", null, false),
     /** A regeneration pulse once per cooldown when hurt. */
-    BLOOM_AMULET("bloom_amulet", null, false);
+    BLOOM_AMULET("bloom_amulet", null, false),
+    /** Armour, toughness and a firm stand while worn. */
+    TITAN_HARNESS("titan_harness", EquipmentSlot.CHEST, false),
+    /** Glides where the wearer looks when they fall; sneak to drop. */
+    TITAN_GLIDER("titan_glider", EquipmentSlot.CHEST, false);
 
     private final String id;
     @Nullable
