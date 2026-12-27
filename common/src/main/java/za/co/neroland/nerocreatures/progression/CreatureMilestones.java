@@ -35,6 +35,10 @@ public final class CreatureMilestones {
     /** Every species in the Bestiary catalogue is Studied (NeroTrophies "Complete Bestiary"). */
     public static final Identifier BESTIARY_COMPLETE = gate("bestiary/complete");
 
+    // Conservatory: a player looked at a working one / hatched a rare species. Records, never locks.
+    public static final Identifier FIRST_CONSERVATORY = gate("first_conservatory");
+    public static final Identifier FIRST_RARE_SPECIES = gate("first_rare_species");
+
     private CreatureMilestones() {
     }
 

@@ -197,6 +197,9 @@ public final class BestiaryProgress {
         } else {
             ProgressionGates.open(server, owner, CreatureMilestones.FIRST_BREED);
         }
+        if (za.co.neroland.nerocreatures.conservatory.RarePairs.get().isRare(EntityType.getKey(type).getPath())) {
+            ProgressionGates.open(server, owner, CreatureMilestones.FIRST_RARE_SPECIES);
+        }
         entryOf(type).ifPresent(entry -> {
             StudyKind study = BestiaryRules.studyKind(entry.kind());
             if (study == StudyKind.TAME_OR_BREED || study == StudyKind.HARVEST_OR_BREED) {

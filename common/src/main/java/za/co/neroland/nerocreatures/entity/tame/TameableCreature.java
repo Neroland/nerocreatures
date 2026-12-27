@@ -158,6 +158,7 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
     private static final double GUARD_RADIUS = 8.0D;
 
     private static final String HATCHLING_KEY = "nerocreatures:hatchling";
+    private static final String GROOMED_KEY = "nerocreatures:groomed";
 
     /** This individual's traits; {@code null} until rolled (first server tick) or inherited. */
     @Nullable
@@ -165,6 +166,9 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
 
     /** A hatchling's first feed tames at 100%. Saved. */
     private boolean hatchling;
+
+    /** Groomed with a Plume Brush: its next young gets a better chance at good traits. Saved. */
+    private boolean groomed;
 
     /** One-shot first-server-tick work (trait roll, ownership check) has run. Not saved. */
     private boolean firstTickDone;
@@ -321,6 +325,14 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
     /** Marks a freshly hatched baby: its first feed by any player tames it at 100%. */
     public void setHatchling(boolean hatchling) {
         this.hatchling = hatchling;
+    }
+
+    public boolean isGroomed() {
+        return this.groomed;
+    }
+
+    public void setGroomed(boolean groomed) {
+        this.groomed = groomed;
     }
 
     public boolean isHatchling() {
@@ -769,7 +781,8 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
 
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayerSqr) {
-        return !this.isPersistenceRequired() && !this.requiresCustomPersistence();
+        return !this.isPersistenceRequired() && !this.requiresCustomPersistence()
+                && !za.co.neroland.nerocreatures.conservatory.ConservatoryRooms.shelters(this);
     }
 
     // --- breeding ---------------------------------------------
@@ -807,7 +820,8 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
             return null;
         }
         TraitSet other = partner instanceof TameableCreature mate ? mate.traits() : null;
-        child.setTraits(Inheritance.inherit(TraitPool.get(), this.traits, other, this.random));
+        child.setTraits(za.co.neroland.nerocreatures.conservatory.ConservatoryResidents.inherit(this, this.traits, other,
+                this.groomed || partner instanceof TameableCreature groomedMate && groomedMate.groomed));
         return child;
     }
 
@@ -822,7 +836,8 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
         BreedingHooks.EggLayer layer = BreedingHooks.eggLayer();
         if (this.breedable() && this.birthMode() == BirthMode.EGG && layer != null
                 && partner instanceof TameableCreature mate) {
-            TraitSet eggTraits = Inheritance.inherit(TraitPool.get(), this.traits, mate.traits(), this.random);
+            TraitSet eggTraits = za.co.neroland.nerocreatures.conservatory.ConservatoryResidents.inherit(this, this.traits,
+                    mate.traits(), this.groomed || mate.groomed);
             if (layer.layEgg(level, this, mate, eggTraits)) {
                 this.finalizeSpawnChildFromBreeding(level, partner, null);
                 return;
@@ -838,6 +853,10 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
      */
     @Override
     public void finalizeSpawnChildFromBreeding(ServerLevel level, Animal partner, @Nullable AgeableMob offspring) {
+        this.groomed = false; // spent on this young, for both parents
+        if (partner instanceof TameableCreature mate) {
+            mate.groomed = false;
+        }
         if (offspring instanceof TameableCreature child && child.isTameable() && this.isTame()) {
             UUID owner = this.ownerId();
             if (owner != null) {
@@ -882,6 +901,9 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
         if (this.hatchling) {
             output.putBoolean(HATCHLING_KEY, true);
         }
+        if (this.groomed) {
+            output.putBoolean(GROOMED_KEY, true);
+        }
     }
 
     //? if >=1.21.6 {
@@ -902,6 +924,7 @@ public abstract class TameableCreature extends TamableAnimal implements ProductS
         // visuals bits so the trait set re-writes the radiant flag it owns.
         input.read(TraitSet.NBT_KEY, TraitSet.CODEC).ifPresent(this::setTraits);
         this.hatchling = input.getBooleanOr(HATCHLING_KEY, false);
+        this.groomed = input.getBooleanOr(GROOMED_KEY, false);
     }
 
     /**

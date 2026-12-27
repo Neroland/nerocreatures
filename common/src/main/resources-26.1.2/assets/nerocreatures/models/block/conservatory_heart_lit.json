@@ -1,0 +1,132 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nerocreatures:block/conservatory_heart_side_lit",
+    "side": "nerocreatures:block/conservatory_heart_side_lit",
+    "top": "nerocreatures:block/conservatory_heart_top_lit",
+    "bottom": "nerocreatures:block/conservatory_heart_bottom",
+    "glass": "nerocreatures:block/conservatory_heart_glass"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        5,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "west": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "east": {
+          "uv": [
+            0,
+            11,
+            16,
+            16
+          ],
+          "texture": "#side",
+          "cullface": "east"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        5,
+        3
+      ],
+      "to": [
+        13,
+        15,
+        13
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#glass"
+        },
+        "north": {
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ],
+          "texture": "#glass"
+        },
+        "south": {
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ],
+          "texture": "#glass"
+        },
+        "west": {
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ],
+          "texture": "#glass"
+        },
+        "east": {
+          "uv": [
+            3,
+            1,
+            13,
+            11
+          ],
+          "texture": "#glass"
+        }
+      }
+    }
+  ]
+}

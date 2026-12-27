@@ -25,13 +25,13 @@ class BestiaryCatalogTest {
     }
 
     @Test
-    void holdsThe38RosterSpeciesOnce() {
+    void holdsThe41RosterSpeciesOnce() {
         Set<String> ids = new HashSet<>();
         for (BestiaryCatalog.Entry entry : BestiaryCatalog.entries()) {
             assertTrue(ids.add(entry.id()), entry.id());
         }
-        assertEquals(38, ids.size());
-        assertEquals(13, BestiaryCatalog.entries().stream().filter(BestiaryCatalog.Entry::radiant).count());
+        assertEquals(41, ids.size());
+        assertEquals(16, BestiaryCatalog.entries().stream().filter(BestiaryCatalog.Entry::radiant).count());
         assertEquals(4, BestiaryCatalog.entries().stream().filter(BestiaryCatalog.Entry::boss).count());
         assertTrue(BestiaryCatalog.entries().stream().filter(BestiaryCatalog.Entry::boss).allMatch(e -> e.sigil().isPresent()));
     }

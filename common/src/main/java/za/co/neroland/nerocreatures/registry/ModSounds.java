@@ -253,6 +253,17 @@ public final class ModSounds {
     public static final CreatureSound STATIC_JAR_SHATTER = CreatureSound.register(SOUNDS, "static_jar.shatter", 16, 0.95F, 1.05F);
     // field_scanner (item)
     public static final CreatureSound FIELD_SCANNER_SCAN = CreatureSound.register(SOUNDS, "field_scanner.scan", 8, 1.00F, 1.00F);
+    // conservatory and rare species
+    public static final CreatureSound GLIMMER_HARE_AMBIENT = CreatureSound.register(SOUNDS, "glimmer_hare.ambient", 16, 0.90F, 1.10F);
+    public static final CreatureSound GLIMMER_HARE_HURT = CreatureSound.register(SOUNDS, "glimmer_hare.hurt", 16, 0.90F, 1.15F);
+    public static final CreatureSound GLIMMER_HARE_DEATH = CreatureSound.register(SOUNDS, "glimmer_hare.death", 16, 0.92F, 1.05F);
+    public static final CreatureSound OPAL_STRUTTER_AMBIENT = CreatureSound.register(SOUNDS, "opal_strutter.ambient", 16, 0.90F, 1.10F);
+    public static final CreatureSound OPAL_STRUTTER_HURT = CreatureSound.register(SOUNDS, "opal_strutter.hurt", 16, 0.90F, 1.15F);
+    public static final CreatureSound OPAL_STRUTTER_DEATH = CreatureSound.register(SOUNDS, "opal_strutter.death", 16, 0.92F, 1.05F);
+    public static final CreatureSound NIMBUS_CALF_AMBIENT = CreatureSound.register(SOUNDS, "nimbus_calf.ambient", 16, 0.90F, 1.10F);
+    public static final CreatureSound NIMBUS_CALF_HURT = CreatureSound.register(SOUNDS, "nimbus_calf.hurt", 16, 0.90F, 1.15F);
+    public static final CreatureSound NIMBUS_CALF_DEATH = CreatureSound.register(SOUNDS, "nimbus_calf.death", 16, 0.92F, 1.05F);
+    public static final CreatureSound CONSERVATORY_HEART_AWAKE = CreatureSound.register(SOUNDS, "conservatory_heart.awake", 16, 0.95F, 1.05F);
 
     private ModSounds() {
     }

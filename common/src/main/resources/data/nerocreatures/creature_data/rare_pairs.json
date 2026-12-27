@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "pairs": [
+    { "first": "glacite_wisp", "second": "xertz_forager", "rare": "glimmer_hare" },
+    { "first": "prism_stag", "second": "lode_tortoise", "rare": "opal_strutter" },
+    { "first": "rime_yak", "second": "mossback", "rare": "nimbus_calf" }
+  ]
+}

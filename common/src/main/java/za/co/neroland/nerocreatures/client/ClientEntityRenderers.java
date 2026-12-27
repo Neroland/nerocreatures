@@ -126,5 +126,13 @@ public final class ClientEntityRenderers {
                 new BloomSovereignModel(BloomSovereignModel.createBodyLayer().bakeRoot()), BloomSovereignModel.ART));
         sink.register(ModEntities.FACET_COLOSSUS.get(), context -> new CreatureRenderer(context,
                 new FacetColossusModel(FacetColossusModel.createBodyLayer().bakeRoot()), FacetColossusModel.ART));
+
+        // Rare species.
+        sink.register(ModEntities.GLIMMER_HARE.get(), context -> new CreatureRenderer(context,
+                new GlimmerHareModel(GlimmerHareModel.createBodyLayer().bakeRoot()), GlimmerHareModel.ART));
+        sink.register(ModEntities.OPAL_STRUTTER.get(), context -> new CreatureRenderer(context,
+                new OpalStrutterModel(OpalStrutterModel.createBodyLayer().bakeRoot()), OpalStrutterModel.ART));
+        sink.register(ModEntities.NIMBUS_CALF.get(), context -> new CreatureRenderer(context,
+                new NimbusCalfModel(NimbusCalfModel.createBodyLayer().bakeRoot()), NimbusCalfModel.ART));
     }
 }

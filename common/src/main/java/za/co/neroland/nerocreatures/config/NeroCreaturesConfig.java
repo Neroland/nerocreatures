@@ -358,6 +358,28 @@ public final class NeroCreaturesConfig {
             "spacePirateTakesContraband", true, true,
             "Space Pirates pick up loose contraband (also needs mobGriefing). false = they ignore items. Carried loot (max 16) drops on death.");
 
+    // --- Conservatory (server-authoritative) ---
+
+    public static final ConfigValue<Boolean> CONSERVATORY_ENABLED = SCHEMA.bool(
+            "conservatoryEnabled", true, true,
+            "Conservatory Hearts tend the room they stand in. false = a heart does nothing; rare species then cannot breed.");
+
+    public static final ConfigValue<Integer> CONSERVATORY_MAX_CELLS = SCHEMA.intRange(
+            "conservatoryMaxCells", 4096, 256, 4096, true,
+            "Largest conservatory, in blocks of space inside. A bigger room does not count.");
+
+    public static final ConfigValue<Double> CONSERVATORY_GROWTH_FACTOR = SCHEMA.doubleRange(
+            "conservatoryGrowthFactor", 2.0D, 1.0D, 4.0D, true,
+            "How many times faster the young grow, parents rest and eggs hatch at comfort 100 (less with less comfort). 1 = no faster.");
+
+    public static final ConfigValue<Double> CONSERVATORY_RARE_CHANCE = SCHEMA.doubleRange(
+            "conservatoryRareChance", 0.15D, 0.0D, 1.0D, true,
+            "Chance that a fed pair of two matching species lays a rare egg in a conservatory of comfort 70 or more. 0 = never.");
+
+    public static final ConfigValue<Integer> CONSERVATORY_ENERGY_PER_TICK = SCHEMA.intRange(
+            "conservatoryEnergyPerTick", 20, 0, 10000, true,
+            "Energy a working Conservatory Heart takes per tick from adjacent storages for half as much extra growth again. 0 = power ignored.");
+
     private NeroCreaturesConfig() {
     }
 

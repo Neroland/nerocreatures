@@ -365,6 +365,20 @@ public final class ModEntities {
             key -> EntityType.Builder.of(FacetColossus::new, MobCategory.MONSTER)
                     .sized(2.8F, 4.4F).eyeHeight(3.6F).clientTrackingRange(10).build(key));
 
+    // --- Rare species (hatched, never spawned naturally) ------------------------------------------
+    public static final RegistryEntry<EntityType<za.co.neroland.nerocreatures.entity.rare.GlimmerHare>> GLIMMER_HARE = ENTITY_TYPES.register(
+            "glimmer_hare",
+            key -> EntityType.Builder.of(za.co.neroland.nerocreatures.entity.rare.GlimmerHare::new, MobCategory.CREATURE)
+                    .sized(0.5F, 0.5F).eyeHeight(0.4F).clientTrackingRange(8).build(key));
+    public static final RegistryEntry<EntityType<za.co.neroland.nerocreatures.entity.rare.OpalStrutter>> OPAL_STRUTTER = ENTITY_TYPES.register(
+            "opal_strutter",
+            key -> EntityType.Builder.of(za.co.neroland.nerocreatures.entity.rare.OpalStrutter::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.1F).eyeHeight(1.0F).clientTrackingRange(8).build(key));
+    public static final RegistryEntry<EntityType<za.co.neroland.nerocreatures.entity.rare.NimbusCalf>> NIMBUS_CALF = ENTITY_TYPES.register(
+            "nimbus_calf",
+            key -> EntityType.Builder.of(za.co.neroland.nerocreatures.entity.rare.NimbusCalf::new, MobCategory.CREATURE)
+                    .sized(0.9F, 1.0F).eyeHeight(0.8F).clientTrackingRange(8).build(key));
+
     /**
      * Every creature type this mod registers, in roster order. Declared once here so anything that
      * has to walk the whole roster — the {@code /nerocreatures list} command, the link module's
@@ -385,6 +399,7 @@ public final class ModEntities {
                     MAGNET_CRAB, GRAVITY_LEECH,
                     CACHE_MIMIC, STATIC_SWARM, SCRAP_HULK, PIRATE_CAPTAIN,
                     VOID_MANTA,
+                    GLIMMER_HARE, OPAL_STRUTTER, NIMBUS_CALF,
                     RIME_MATRIARCH, BLOOM_SOVEREIGN, FACET_COLOSSUS);
 
     private ModEntities() {
@@ -423,6 +438,11 @@ public final class ModEntities {
     public static void registerEntitySupport() {
         EntityRegistrationSupport entities =
                 EntityRegistrationSupport.get(NeroCreaturesCommon.MOD_ID);
+
+        // Rare species: attributes only, no spawn placement.
+        entities.registerAttributes(GLIMMER_HARE, () -> withTemptRange(za.co.neroland.nerocreatures.entity.rare.GlimmerHare.createAttributes()));
+        entities.registerAttributes(OPAL_STRUTTER, () -> withTemptRange(za.co.neroland.nerocreatures.entity.rare.OpalStrutter.createAttributes()));
+        entities.registerAttributes(NIMBUS_CALF, () -> withTemptRange(za.co.neroland.nerocreatures.entity.rare.NimbusCalf.createAttributes()));
 
         entities.registerAttributes(VOID_CRAWLER, () -> withTemptRange(VoidCrawler.createAttributes()));
         entities.registerAttributes(LUNAR_STALKER, () -> withTemptRange(LunarStalker.createAttributes()));
