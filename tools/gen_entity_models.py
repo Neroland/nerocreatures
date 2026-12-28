@@ -45,6 +45,7 @@ RENDERERS = os.path.join(CLIENT_DIR, "ClientEntityRenderers.java")
 BEGIN = "// gen:begin"
 END = "// gen:end"
 FLAGS = {"saddled": 1, "panniers": 2, "radiant": 4, "alpha": 8}
+FLAGS.update({"broken_%d" % i: 16 << i for i in range(specs.BROKEN_PARTS)})  # AnimInput.FLAG_BROKEN_0 << i
 GLOW_DIM = 0.35  # must equal CreatureRig.GLOW_DIM
 INDENT = "    "
 
@@ -98,10 +99,13 @@ def condition(cond) -> str:
         return "null"
     flags = cond.get("flag", [])
     flags = [flags] if isinstance(flags, str) else flags
-    return "CreatureRig.when(%d, %d, %d, %d, %d, %d)" % (
+    absent = cond.get("not_flag", [])
+    absent = [absent] if isinstance(absent, str) else absent
+    return "CreatureRig.when(%d, %d, %d, %d, %d, %d%s)" % (
         mask(cond.get("stage", [])), mask(cond.get("variant", [])), mask(cond.get("form", [])),
         sum(FLAGS[f] for f in flags), mask(cond.get("phase", [])),
-        mask(specs.POSE_NAMES.index(p) for p in cond.get("pose", [])))
+        mask(specs.POSE_NAMES.index(p) for p in cond.get("pose", [])),
+        (", %d" % sum(FLAGS[f] for f in absent)) if absent else "")
 
 
 def argb(colour: str, alpha: bool) -> str:
@@ -270,7 +274,7 @@ def emit_rig(spec: dict) -> list:
         when = part.get("visible_when")
         if not when:
             continue
-        if "phase" in when or "pose" in when:
+        if "phase" in when or "pose" in when or "not_flag" in when:
             body.append(".visibleWhen(%s, %s)" % (jstr(part["name"]), condition(when)))
             continue
         flags = when.get("flag", [])

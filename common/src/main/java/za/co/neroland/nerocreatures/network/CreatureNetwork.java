@@ -124,6 +124,9 @@ public final class CreatureNetwork {
                 payload -> za.co.neroland.nerocreatures.bestiary.BestiaryClientHooks.counts.accept(payload));
         clientbound(BestiaryEventPayload.TYPE, BestiaryEventPayload.STREAM_CODEC,
                 payload -> za.co.neroland.nerocreatures.bestiary.BestiaryClientHooks.event.accept(payload));
+        // Conservatory
+        clientbound(ConservatoryPayload.TYPE, ConservatoryPayload.STREAM_CODEC,
+                payload -> za.co.neroland.nerocreatures.conservatory.ConservatoryClientHook.open.accept(payload));
     }
 
     /** Client side: sends a payload to the server (no-op on a server without the channel). */

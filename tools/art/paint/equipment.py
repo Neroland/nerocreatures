@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Worn-gear armour layers: the 64x32 humanoid textures for the three gear items that are worn.
+"""Worn-gear armour layers: the 64x32 humanoid textures for the gear items that are worn.
 
     python tools/art/paint/equipment.py           # write textures/entity/equipment/<layer>/<id>.png
     python tools/art/paint/equipment.py --check   # prove the committed files match
@@ -116,7 +116,72 @@ def boots() -> Image:
     return t.image
 
 
+def harness() -> Image:
+    """Titan Harness (chest): crossed bronze straps over the body, stone plates on chest, back and shoulders."""
+    t = Layer("titan_dry")
+    stone = "titan_green.stone"
+    for name in SIDES:
+        t.fill(BODY[name], "cloth", 1, 0, 11)                # padded under-vest
+        t.fill(BODY[name], "bronze", 2, 9, 11)               # belt
+    for face in ("front", "back"):
+        for i in range(8):                                   # crossed straps
+            for fy in (i, i + 1):
+                t.px(BODY[face], i, fy, "bronze", 3 if fy == i else 2)
+                t.px(BODY[face], 7 - i, fy, "bronze", 3 if fy == i else 2)
+        for fy in range(3, 8):                               # centre plate
+            for fx in range(2, 6):
+                t.px(BODY[face], fx, fy, stone, 3 if fy == 3 or fx == 2 else 1 if fy == 7 or fx == 5 else 2)
+        t.px(BODY[face], 3, 5, "accent", 3)
+        t.px(BODY[face], 4, 5, "accent", 4)
+        t.px(BODY[face], 3, 9, "bronze", 4)                  # buckle
+        t.px(BODY[face], 4, 9, "bronze", 4)
+    for name in SIDES:                                       # stone pauldrons, bronze rim
+        t.fill(ARM[name], stone, 2, 0, 4)
+        t.fill(ARM[name], "bronze", 2, 4, 5)
+    t.fill(ARM["top"], stone, 3)
+    t.fill(BODY["top"], "bronze", 2)
+    for fx in (0, 3):
+        t.px(ARM["top"], fx, 0, "bronze", 3)
+        t.px(ARM["top"], fx, 3, "bronze", 3)
+    return t.image
+
+
+def glider() -> Image:
+    """Titan Glider (chest): a hide yoke with frost-bone spars, the sky sail folded in pleats down the back."""
+    t = Layer("titan_sky")
+    for name in SIDES:
+        t.fill(BODY[name], "hide", 2, 0, 3)                  # yoke
+        t.fill(BODY[name], "hide", 1, 8, 10)                 # waist strap
+    for fy in range(3, 8):                                   # chest straps
+        t.px(BODY["front"], 1, fy, "hide", 2)
+        t.px(BODY["front"], 6, fy, "hide", 2)
+    t.px(BODY["front"], 3, 1, "accent", 3)
+    t.px(BODY["front"], 4, 1, "accent", 4)
+    t.px(BODY["front"], 3, 8, "titan_dry.bronze", 3)
+    t.px(BODY["front"], 4, 8, "titan_dry.bronze", 3)
+    t.fill(BODY["back"], "membrane", 2, 1, 12)               # the folded sail
+    for fy in range(1, 12):
+        for fx in range(8):
+            fold = fx % 2
+            t.px(BODY["back"], fx, fy, "membrane", (3 if fold == 0 else 1) - (1 if fy == 11 else 0) + (1 if fy == 1 else 0))
+        for fx in (0, 3, 4, 7):                              # spars: two outer, a twin spine
+            t.px(BODY["back"], fx, fy, "frost", 3 if fy % 4 else 4)
+    t.px(BODY["back"], 3, 6, "accent", 3)
+    t.px(BODY["back"], 4, 6, "accent", 3)
+    for side in ("left", "right"):                           # sail edge wraps the flanks
+        for fy in range(2, 11):
+            t.px(BODY[side], 3 if side == "right" else 0, fy, "membrane", 2 if fy % 2 else 1)
+    t.fill(BODY["top"], "hide", 2)
+    for name in SIDES:                                       # spar cuffs on the upper arms
+        t.fill(ARM[name], "hide", 2, 0, 2)
+        t.fill(ARM[name], "frost", 3, 2, 3)
+    t.fill(ARM["top"], "hide", 3)
+    return t.image
+
+
 LAYERS[("humanoid", "lurker_cloak")] = cloak()
+LAYERS[("humanoid", "titan_harness")] = harness()
+LAYERS[("humanoid", "titan_glider")] = glider()
 LAYERS[("humanoid_leggings", "heat_gland_greaves")] = greaves()
 LAYERS[("humanoid", "graviton_boots")] = boots()
 

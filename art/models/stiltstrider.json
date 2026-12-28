@@ -1,0 +1,733 @@
+{
+  "format": 1,
+  "id": "stiltstrider",
+  "name": "Stiltstrider",
+  "habitat": "titan_dry",
+  "size_class": "TITAN",
+  "silhouette": "a small banded hull carried ten blocks up on four thin stilts with lit knees, a lantern head hung from a hooked neck, cloth fringes trailing below",
+  "hitbox_guide": [5.0, 14.0],
+  "texture": {"width": 256, "height": 256},
+  "render_type": "cutout",
+  "renderer": {"scale": 2.0, "shadow": 2.5},
+  "materials": ["sandstone", "bronze", "cloth"],
+  "accent": "accent",
+  "glow_organs": ["four knee lanterns (the weak points)", "the lantern head's windows"],
+  "radiant": null,
+  "parts": [
+    {
+      "name": "body",
+      "parent": null,
+      "pivot": [0, -60, 0],
+      "rotation": [0, 0, 0],
+      "cubes": [
+        {"name": "hull", "origin": [-12, -8, -20], "size": [24, 14, 40], "uv": [0, 0]},
+        {"name": "prow", "origin": [-8, -6, -27], "size": [16, 10, 7], "uv": [164, 178]},
+        {"name": "stern", "origin": [-9, -7, 20], "size": [18, 11, 6], "uv": [36, 168]},
+        {"name": "belly", "origin": [-9, 6, -16], "size": [18, 4, 32], "uv": [146, 83]},
+        {"name": "shell", "origin": [-14, -12, -22], "size": [28, 5, 45], "uv": [0, 54]},
+        {"name": "ridge", "origin": [-9, -16, -17], "size": [18, 4, 34], "uv": [152, 45]},
+        {"name": "spine", "origin": [-4, -19, -12], "size": [8, 3, 24], "uv": [32, 104]},
+        {"name": "fin_a", "origin": [-1, -26, -10], "size": [2, 7, 6], "uv": [234, 16]},
+        {"name": "fin_b", "origin": [-1, -28, -1], "size": [2, 9, 7], "uv": [234, 0]},
+        {"name": "fin_c", "origin": [-1, -25, 9], "size": [2, 6, 5], "uv": [234, 29]},
+        {"name": "pod_fl", "origin": [10, -6, -19], "size": [8, 10, 10], "uv": [192, 139]},
+        {"name": "pod_fr", "origin": [-18, -6, -19], "size": [8, 10, 10], "uv": [136, 142]},
+        {"name": "pod_rl", "origin": [10, -6, 9], "size": [8, 10, 10], "uv": [72, 148]},
+        {"name": "pod_rr", "origin": [-18, -6, 9], "size": [8, 10, 10], "uv": [0, 151]},
+        {"name": "rail_l", "origin": [14, -9, -9], "size": [2, 2, 18], "uv": [192, 119]},
+        {"name": "rail_r", "origin": [-16, -9, -9], "size": [2, 2, 18], "uv": [96, 128]}
+      ]
+    },
+    {
+      "name": "fringe_l",
+      "parent": "body",
+      "pivot": [13, 5, 0],
+      "rotation": [0, 0, -6],
+      "cubes": [
+        {"name": "cloth", "origin": [0, 0, -9], "size": [1, 22, 18], "uv": [186, 0]}
+      ]
+    },
+    {
+      "name": "fringe_r",
+      "parent": "body",
+      "pivot": [-13, 5, 0],
+      "rotation": [0, 0, 6],
+      "uv_like": "fringe_l",
+      "cubes": [
+        {"name": "cloth", "origin": [-1, 0, -9], "size": [1, 22, 18], "uv": [186, 0], "mirror": true}
+      ]
+    },
+    {
+      "name": "fringe_f",
+      "parent": "body",
+      "pivot": [0, 5, -20],
+      "rotation": [8, 0, 0],
+      "cubes": [
+        {"name": "cloth", "origin": [-8, 0, -1], "size": [16, 16, 1], "uv": [36, 151]}
+      ]
+    },
+    {
+      "name": "streamer_l",
+      "parent": "body",
+      "pivot": [5, 2, 26],
+      "rotation": [-18, 0, 0],
+      "cubes": [
+        {"name": "cloth", "origin": [-2, 0, 0], "size": [4, 34, 1], "uv": [224, 0]},
+        {"name": "weight", "origin": [-1, 34, -1], "size": [2, 3, 3], "uv": [246, 83]}
+      ]
+    },
+    {
+      "name": "streamer_r",
+      "parent": "body",
+      "pivot": [-5, 2, 26],
+      "rotation": [-18, 0, 0],
+      "uv_like": "streamer_l",
+      "cubes": [
+        {"name": "cloth", "origin": [-2, 0, 0], "size": [4, 34, 1], "uv": [224, 0], "mirror": true},
+        {"name": "weight", "origin": [-1, 34, -1], "size": [2, 3, 3], "uv": [246, 83], "mirror": true}
+      ]
+    },
+    {
+      "name": "streamer_m",
+      "parent": "body",
+      "pivot": [0, 4, 26],
+      "rotation": [-10, 0, 0],
+      "cubes": [
+        {"name": "cloth", "origin": [-3, 0, 0], "size": [6, 44, 1], "uv": [172, 0]},
+        {"name": "weight", "origin": [-2, 44, -1], "size": [4, 3, 3], "uv": [72, 140]}
+      ]
+    },
+    {
+      "name": "neck",
+      "parent": "body",
+      "pivot": [0, -8, -24],
+      "rotation": [38, 0, 0],
+      "cubes": [
+        {"name": "neck", "origin": [-4, -24, -4], "size": [8, 26, 8], "uv": [0, 104]},
+        {"name": "ring_a", "origin": [-5, -8, -5], "size": [10, 3, 10], "uv": [88, 193]},
+        {"name": "ring_b", "origin": [-5, -17, -5], "size": [10, 3, 10], "uv": [210, 193]},
+        {"name": "scarf", "origin": [-5, -2, -5], "size": [10, 4, 10], "uv": [48, 193]}
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "pivot": [0, -23, 0],
+      "rotation": [-30, 0, 0],
+      "cubes": [
+        {"name": "crook", "origin": [-3, -8, -3], "size": [6, 9, 6], "uv": [232, 119]},
+        {"name": "hook", "origin": [-3, -11, -15], "size": [6, 5, 18], "uv": [144, 119]},
+        {"name": "chain", "origin": [-1, -6, -13], "size": [2, 5, 2], "uv": [224, 35]},
+        {"name": "cap", "origin": [-7, -2, -19], "size": [14, 3, 14], "uv": [108, 162]},
+        {"name": "lantern", "origin": [-6, 1, -18], "size": [12, 12, 12], "uv": [96, 104]},
+        {"name": "base", "origin": [-5, 13, -17], "size": [10, 2, 10], "uv": [128, 195]},
+        {"name": "finial", "origin": [-1, -5, -19], "size": [2, 3, 2], "uv": [248, 38]},
+        {"name": "tassel", "origin": [-1, 15, -13], "size": [2, 7, 2], "uv": [248, 29]}
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "parent": null,
+      "pivot": [13, -58, -14],
+      "rotation": [0, 0, -8],
+      "cubes": [
+        {"name": "thigh", "origin": [-3, 0, -3], "size": [6, 40, 6], "uv": [128, 0]},
+        {"name": "pauldron", "origin": [-5, -3, -5], "size": [10, 9, 10], "uv": [172, 159]},
+        {"name": "band", "origin": [-4, 20, -4], "size": [8, 3, 8], "uv": [0, 138]}
+      ]
+    },
+    {
+      "name": "shin_fl",
+      "parent": "leg_fl",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 8],
+      "cubes": [
+        {"name": "shin", "origin": [-2, 0, -2], "size": [5, 40, 5], "uv": [152, 0]},
+        {"name": "greave", "origin": [-3, 22, -4], "size": [7, 13, 7], "uv": [228, 139]},
+        {"name": "foot", "origin": [-5, 39, -7], "size": [11, 3, 12], "uv": [210, 178]},
+        {"name": "toe", "origin": [-2, 38, -10], "size": [5, 4, 4], "uv": [128, 46]},
+        {"name": "spur", "origin": [-1, 30, 3], "size": [3, 6, 3], "uv": [72, 131]}
+      ]
+    },
+    {
+      "name": "knee_0",
+      "parent": "leg_fl",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"not_flag": "broken_0"},
+      "cubes": [
+        {"name": "orb", "origin": [-5, -5, -5], "size": [10, 10, 10], "uv": [32, 131]},
+        {"name": "cage", "origin": [-6, -1, -6], "size": [12, 2, 12], "uv": [84, 179]},
+        {"name": "stud", "origin": [5, -2, -2], "size": [2, 4, 4], "uv": [84, 131]}
+      ]
+    },
+    {
+      "name": "knee_0_broken",
+      "parent": "leg_fl",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"flag": "broken_0"},
+      "cubes": [
+        {"name": "husk", "origin": [-4, -4, -4], "size": [8, 8, 8], "uv": [212, 159]},
+        {"name": "cage", "origin": [-6, -1, -6], "size": [12, 2, 12], "uv": [0, 185]},
+        {"name": "shard", "origin": [3, -6, -5], "size": [3, 3, 3], "uv": [172, 142]}
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "parent": null,
+      "pivot": [-13, -58, -14],
+      "rotation": [0, 0, 8],
+      "uv_like": "leg_fl",
+      "cubes": [
+        {"name": "thigh", "origin": [-3, 0, -3], "size": [6, 40, 6], "uv": [128, 0], "mirror": true},
+        {"name": "pauldron", "origin": [-5, -3, -5], "size": [10, 9, 10], "uv": [172, 159], "mirror": true},
+        {"name": "band", "origin": [-4, 20, -4], "size": [8, 3, 8], "uv": [0, 138], "mirror": true}
+      ]
+    },
+    {
+      "name": "shin_fr",
+      "parent": "leg_fr",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, -8],
+      "uv_like": "shin_fl",
+      "cubes": [
+        {"name": "shin", "origin": [-3, 0, -2], "size": [5, 40, 5], "uv": [152, 0], "mirror": true},
+        {"name": "greave", "origin": [-4, 22, -4], "size": [7, 13, 7], "uv": [228, 139], "mirror": true},
+        {"name": "foot", "origin": [-6, 39, -7], "size": [11, 3, 12], "uv": [210, 178], "mirror": true},
+        {"name": "toe", "origin": [-3, 38, -10], "size": [5, 4, 4], "uv": [128, 46], "mirror": true},
+        {"name": "spur", "origin": [-2, 30, 3], "size": [3, 6, 3], "uv": [72, 131], "mirror": true}
+      ]
+    },
+    {
+      "name": "knee_1",
+      "parent": "leg_fr",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"not_flag": "broken_1"},
+      "uv_like": "knee_0",
+      "cubes": [
+        {"name": "orb", "origin": [-5, -5, -5], "size": [10, 10, 10], "uv": [32, 131], "mirror": true},
+        {"name": "cage", "origin": [-6, -1, -6], "size": [12, 2, 12], "uv": [84, 179], "mirror": true},
+        {"name": "stud", "origin": [-7, -2, -2], "size": [2, 4, 4], "uv": [84, 131], "mirror": true}
+      ]
+    },
+    {
+      "name": "knee_1_broken",
+      "parent": "leg_fr",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"flag": "broken_1"},
+      "uv_like": "knee_0_broken",
+      "cubes": [
+        {"name": "husk", "origin": [-4, -4, -4], "size": [8, 8, 8], "uv": [212, 159], "mirror": true},
+        {"name": "cage", "origin": [-6, -1, -6], "size": [12, 2, 12], "uv": [0, 185], "mirror": true},
+        {"name": "shard", "origin": [-6, -6, -5], "size": [3, 3, 3], "uv": [172, 142], "mirror": true}
+      ]
+    },
+    {
+      "name": "leg_rl",
+      "parent": null,
+      "pivot": [13, -58, 14],
+      "rotation": [0, 0, -8],
+      "uv_like": "leg_fl",
+      "cubes": [
+        {"name": "thigh", "origin": [-3, 0, -3], "size": [6, 40, 6], "uv": [128, 0], "mirror": true},
+        {"name": "pauldron", "origin": [-5, -3, -5], "size": [10, 9, 10], "uv": [172, 159], "mirror": true},
+        {"name": "band", "origin": [-4, 20, -4], "size": [8, 3, 8], "uv": [0, 138], "mirror": true}
+      ]
+    },
+    {
+      "name": "shin_rl",
+      "parent": "leg_rl",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 8],
+      "uv_like": "shin_fl",
+      "cubes": [
+        {"name": "shin", "origin": [-2, 0, -2], "size": [5, 40, 5], "uv": [152, 0], "mirror": true},
+        {"name": "greave", "origin": [-3, 22, -4], "size": [7, 13, 7], "uv": [228, 139], "mirror": true},
+        {"name": "foot", "origin": [-5, 39, -7], "size": [11, 3, 12], "uv": [210, 178], "mirror": true},
+        {"name": "toe", "origin": [-2, 38, -10], "size": [5, 4, 4], "uv": [128, 46], "mirror": true},
+        {"name": "spur", "origin": [-1, 30, 3], "size": [3, 6, 3], "uv": [72, 131], "mirror": true}
+      ]
+    },
+    {
+      "name": "knee_2",
+      "parent": "leg_rl",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"not_flag": "broken_2"},
+      "uv_like": "knee_0",
+      "cubes": [
+        {"name": "orb", "origin": [-5, -5, -5], "size": [10, 10, 10], "uv": [32, 131], "mirror": true},
+        {"name": "cage", "origin": [-6, -1, -6], "size": [12, 2, 12], "uv": [84, 179], "mirror": true},
+        {"name": "stud", "origin": [5, -2, -2], "size": [2, 4, 4], "uv": [84, 131], "mirror": true}
+      ]
+    },
+    {
+      "name": "knee_2_broken",
+      "parent": "leg_rl",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"flag": "broken_2"},
+      "uv_like": "knee_0_broken",
+      "cubes": [
+        {"name": "husk", "origin": [-4, -4, -4], "size": [8, 8, 8], "uv": [212, 159], "mirror": true},
+        {"name": "cage", "origin": [-6, -1, -6], "size": [12, 2, 12], "uv": [0, 185], "mirror": true},
+        {"name": "shard", "origin": [3, -6, -5], "size": [3, 3, 3], "uv": [172, 142], "mirror": true}
+      ]
+    },
+    {
+      "name": "leg_rr",
+      "parent": null,
+      "pivot": [-13, -58, 14],
+      "rotation": [0, 0, 8],
+      "uv_like": "leg_fl",
+      "cubes": [
+        {"name": "thigh", "origin": [-3, 0, -3], "size": [6, 40, 6], "uv": [128, 0], "mirror": true},
+        {"name": "pauldron", "origin": [-5, -3, -5], "size": [10, 9, 10], "uv": [172, 159], "mirror": true},
+        {"name": "band", "origin": [-4, 20, -4], "size": [8, 3, 8], "uv": [0, 138], "mirror": true}
+      ]
+    },
+    {
+      "name": "shin_rr",
+      "parent": "leg_rr",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, -8],
+      "uv_like": "shin_fl",
+      "cubes": [
+        {"name": "shin", "origin": [-3, 0, -2], "size": [5, 40, 5], "uv": [152, 0], "mirror": true},
+        {"name": "greave", "origin": [-4, 22, -4], "size": [7, 13, 7], "uv": [228, 139], "mirror": true},
+        {"name": "foot", "origin": [-6, 39, -7], "size": [11, 3, 12], "uv": [210, 178], "mirror": true},
+        {"name": "toe", "origin": [-3, 38, -10], "size": [5, 4, 4], "uv": [128, 46], "mirror": true},
+        {"name": "spur", "origin": [-2, 30, 3], "size": [3, 6, 3], "uv": [72, 131], "mirror": true}
+      ]
+    },
+    {
+      "name": "knee_3",
+      "parent": "leg_rr",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"not_flag": "broken_3"},
+      "uv_like": "knee_0",
+      "cubes": [
+        {"name": "orb", "origin": [-5, -5, -5], "size": [10, 10, 10], "uv": [32, 131], "mirror": true},
+        {"name": "cage", "origin": [-6, -1, -6], "size": [12, 2, 12], "uv": [84, 179], "mirror": true},
+        {"name": "stud", "origin": [-7, -2, -2], "size": [2, 4, 4], "uv": [84, 131], "mirror": true}
+      ]
+    },
+    {
+      "name": "knee_3_broken",
+      "parent": "leg_rr",
+      "pivot": [0, 40, 0],
+      "rotation": [0, 0, 0],
+      "visible_when": {"flag": "broken_3"},
+      "uv_like": "knee_0_broken",
+      "cubes": [
+        {"name": "husk", "origin": [-4, -4, -4], "size": [8, 8, 8], "uv": [212, 159], "mirror": true},
+        {"name": "cage", "origin": [-6, -1, -6], "size": [12, 2, 12], "uv": [0, 185], "mirror": true},
+        {"name": "shard", "origin": [-6, -6, -5], "size": [3, 3, 3], "uv": [172, 142], "mirror": true}
+      ]
+    }
+  ],
+  "procedural": {
+    "swing": [
+      {"part": "leg_fl", "phase": 0, "amplitude": 15},
+      {"part": "leg_rr", "phase": 0, "amplitude": 15},
+      {"part": "leg_fr", "phase": 180, "amplitude": 15},
+      {"part": "leg_rl", "phase": 180, "amplitude": 15}
+    ],
+    "wave": [
+      {"part": "fringe_l", "axis": "z", "frequency": 0.06, "phase": 0, "amplitude": 5, "fade_with_walk": false},
+      {"part": "fringe_r", "axis": "z", "frequency": 0.06, "phase": 140, "amplitude": 5, "fade_with_walk": false},
+      {"part": "fringe_f", "axis": "x", "frequency": 0.06, "phase": 70, "amplitude": 5, "fade_with_walk": false},
+      {"part": "streamer_l", "axis": "x", "frequency": 0.05, "phase": 0, "amplitude": 7, "fade_with_walk": false},
+      {"part": "streamer_r", "axis": "x", "frequency": 0.05, "phase": 100, "amplitude": 7, "fade_with_walk": false},
+      {"part": "streamer_m", "axis": "x", "frequency": 0.04, "phase": 200, "amplitude": 6, "fade_with_walk": false}
+    ],
+    "look": [
+      {"part": "head", "yaw": 0.5, "pitch": 0.4, "limit": 30}
+    ]
+  },
+  "clips": {
+    "idle": {
+      "length": 140,
+      "loop": true,
+      "key_pose": 50,
+      "note": "it stands like a watchtower: the hull drifts in a slow figure of eight over the planted feet, the neck dips and the lantern swings a beat behind it",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 35, "v": [1.5, -1, 0], "ease": "smooth"},
+            {"t": 70, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 105, "v": [-1.5, -1, 0], "ease": "smooth"},
+            {"t": 140, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 35, "v": [0, 0, 1.5], "ease": "smooth"},
+            {"t": 70, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 105, "v": [0, 0, -1.5], "ease": "smooth"},
+            {"t": 140, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 50, "v": [6, 4, 0], "ease": "smooth"},
+            {"t": 100, "v": [-3, -4, 0], "ease": "smooth"},
+            {"t": 140, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 30, "v": [0, 0, 5], "ease": "smooth"},
+            {"t": 60, "v": [4, 0, -4], "ease": "smooth"},
+            {"t": 100, "v": [-3, 0, 4], "ease": "smooth"},
+            {"t": 140, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "move": {
+      "length": 32,
+      "loop": true,
+      "key_pose": 8,
+      "note": "stilt walk: the legs are the swing and each shin trails then snaps forward; the hull rises over every planted pair and the neck pumps like a heron's",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [0, -2.5, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [0, -2.5, 0], "ease": "smooth"},
+            {"t": 32, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [1.5, 0, 1.5], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [1.5, 0, -1.5], "ease": "smooth"},
+            {"t": 32, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [8, 0, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [8, 0, 0], "ease": "smooth"},
+            {"t": 32, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [-7, 0, 3], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [-7, 0, -3], "ease": "smooth"},
+            {"t": 32, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "shin_fl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [10, 0, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [-6, 0, 0], "ease": "smooth"},
+            {"t": 32, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "shin_rr": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [10, 0, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [-6, 0, 0], "ease": "smooth"},
+            {"t": 32, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "shin_fr": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [-6, 0, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [10, 0, 0], "ease": "smooth"},
+            {"t": 32, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "shin_rl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [-6, 0, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [10, 0, 0], "ease": "smooth"},
+            {"t": 32, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "hurt": {
+      "length": 6,
+      "loop": false,
+      "key_pose": 2,
+      "note": "the hull kicks sideways on its stilts and the lantern is thrown back",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [2, 1.5, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, 0, 4], "ease": "smooth"},
+            {"t": 4, "v": [0, 0, -2], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-12, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [14, 0, 8], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "fringe_l": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, 0, -14], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "fringe_r": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, 0, -14], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "ability": {
+      "length": 56,
+      "loop": false,
+      "key_pose": 20,
+      "telegraph": 24,
+      "damaging": true,
+      "glow": [
+        {"t": 0, "v": 0.35},
+        {"t": 20, "v": 1.0, "ease": "smooth"},
+        {"t": 30, "v": 1.0, "ease": "smooth"},
+        {"t": 56, "v": 0.35, "ease": "smooth"}
+      ],
+      "note": "sweep: the left foreleg lifts high and cocks out to the side over 22 ticks with the knees flaring, then scythes across the ground in front from tick 24 to 30 (start the pose 24 ticks before the hit) and plants again",
+      "tracks": {
+        "body": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-3, 0, -5], "ease": "smooth"},
+            {"t": 24, "v": [-3, 0, -5], "ease": "smooth"},
+            {"t": 30, "v": [4, 0, 4], "ease": "smooth"},
+            {"t": 56, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-3, -2, 2], "ease": "smooth"},
+            {"t": 24, "v": [-3, -2, 2], "ease": "smooth"},
+            {"t": 30, "v": [2, 2, -2], "ease": "smooth"},
+            {"t": 56, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_fl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-34, 0, -30], "ease": "smooth"},
+            {"t": 24, "v": [-34, 0, -30], "ease": "smooth"},
+            {"t": 30, "v": [-30, 0, 34], "ease": "smooth"},
+            {"t": 40, "v": [-10, 0, 6], "ease": "smooth"},
+            {"t": 56, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "shin_fl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [40, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [40, 0, 0], "ease": "smooth"},
+            {"t": 30, "v": [4, 0, 0], "ease": "smooth"},
+            {"t": 56, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-10, 8, 0], "ease": "smooth"},
+            {"t": 30, "v": [14, -8, 0], "ease": "smooth"},
+            {"t": 56, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [8, 0, -8], "ease": "smooth"},
+            {"t": 30, "v": [-8, 0, 10], "ease": "smooth"},
+            {"t": 56, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "streamer_m": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 30, "v": [0, 0, 20], "ease": "smooth"},
+            {"t": 56, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "ability_2": {
+      "length": 60,
+      "loop": false,
+      "key_pose": 16,
+      "damaging": false,
+      "glow": [
+        {"t": 0, "v": 1.0},
+        {"t": 8, "v": 0.1, "ease": "smooth"},
+        {"t": 40, "v": 0.2, "ease": "smooth"},
+        {"t": 60, "v": 0.35, "ease": "smooth"}
+      ],
+      "note": "stagger when a knee goes out: the stilts buckle outward and the hull drops two blocks, neck flung down and lantern swinging wild, then it jacks itself back up",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [0, 12, 2], "ease": "smooth"},
+            {"t": 16, "v": [0, 16, 2], "ease": "smooth"},
+            {"t": 40, "v": [0, 8, 0], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [6, 0, -5], "ease": "smooth"},
+            {"t": 16, "v": [8, 0, -6], "ease": "smooth"},
+            {"t": 40, "v": [3, 0, -2], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_fl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 0, -16], "ease": "smooth"},
+            {"t": 40, "v": [0, 0, -8], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 14, 0], "ease": "smooth"},
+            {"t": 40, "v": [0, 7, 0], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_fr": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 0, 16], "ease": "smooth"},
+            {"t": 40, "v": [0, 0, 8], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 14, 0], "ease": "smooth"},
+            {"t": 40, "v": [0, 7, 0], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_rl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 0, -16], "ease": "smooth"},
+            {"t": 40, "v": [0, 0, -8], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 14, 0], "ease": "smooth"},
+            {"t": 40, "v": [0, 7, 0], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_rr": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 0, 16], "ease": "smooth"},
+            {"t": 40, "v": [0, 0, 8], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 14, 0], "ease": "smooth"},
+            {"t": 40, "v": [0, 7, 0], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "shin_fl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 0, 34], "ease": "smooth"},
+            {"t": 40, "v": [0, 0, 17], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "shin_fr": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 0, -34], "ease": "smooth"},
+            {"t": 40, "v": [0, 0, -17], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "shin_rl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 0, 34], "ease": "smooth"},
+            {"t": 40, "v": [0, 0, 17], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "shin_rr": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 12, "v": [0, 0, -34], "ease": "smooth"},
+            {"t": 40, "v": [0, 0, -17], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [30, 0, 0], "ease": "smooth"},
+            {"t": 40, "v": [12, 0, 0], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [-20, 0, 14], "ease": "smooth"},
+            {"t": 24, "v": [10, 0, -10], "ease": "smooth"},
+            {"t": 40, "v": [-4, 0, 5], "ease": "smooth"},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    }
+  },
+  "uv_fill": 0.729
+}

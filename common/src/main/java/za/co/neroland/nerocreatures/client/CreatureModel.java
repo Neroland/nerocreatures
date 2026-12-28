@@ -16,6 +16,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 
 import za.co.neroland.nerocreatures.entity.base.NeroCreatureEntity;
+import za.co.neroland.nerocreatures.entity.titan.TitanEntity;
 import za.co.neroland.nerocreatures.entity.visual.CreatureVisualsHolder;
 import za.co.neroland.nerocreatures.entity.visual.VisualsSnapshot;
 
@@ -220,6 +221,11 @@ public abstract class CreatureModel extends net.minecraft.client.model.Hierarchi
         VisualsSnapshot visuals = entity instanceof CreatureVisualsHolder holder
                 ? holder.visuals().snapshot(partialTick) : VisualsSnapshot.EMPTY;
         in.gameTime = AnimInput.gameClock(entity.level().getGameTime(), partialTick);
+        if (entity instanceof TitanEntity titan) {
+            // A titan's legs go by the ground it covered, or feet this big would slide.
+            in.walkPos = (float) titan.gait(partialTick);
+            in.walkSpeed = (float) titan.gaitAmount(partialTick);
+        }
         in.pose = visuals.pose().ordinal();
         in.poseTicks = visuals.abilityTicks();
         in.phase = visuals.phase();
@@ -230,7 +236,8 @@ public abstract class CreatureModel extends net.minecraft.client.model.Hierarchi
         in.flags = (visuals.saddled() ? AnimInput.FLAG_SADDLED : 0)
                 | (visuals.panniers() ? AnimInput.FLAG_PANNIERS : 0)
                 | (visuals.radiant() ? AnimInput.FLAG_RADIANT : 0)
-                | (alpha ? AnimInput.FLAG_ALPHA : 0);
+                | (alpha ? AnimInput.FLAG_ALPHA : 0)
+                | (visuals.broken() << AnimInput.BROKEN_SHIFT);
         in.hurtTicks = -1.0;
         if (entity instanceof LivingEntity living && living.hurtTime > 0) {
             in.hurtTicks = Math.max(0.0F, living.hurtDuration - living.hurtTime + partialTick);

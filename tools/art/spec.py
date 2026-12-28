@@ -27,7 +27,8 @@ CLIP_NAMES = ("idle", "move", "ability", "ability_2", "hurt", "rest", "phase_1",
 REQUIRED_CLIPS = ("idle", "move", "hurt")
 ACTION_CLIPS = ("ability", "ability_2", "rest")
 POSE_NAMES = ("idle",) + ACTION_CLIPS  # the synced pose, in VisualPose ordinal order
-FLAG_NAMES = ("saddled", "panniers", "radiant", "alpha")
+BROKEN_PARTS = 6  # weak points a titan can show whole or broken: flags broken_0 .. broken_5
+FLAG_NAMES = ("saddled", "panniers", "radiant", "alpha") + tuple("broken_%d" % i for i in range(BROKEN_PARTS))
 # condition key -> allowed values (shared by visible_when, procedural spin "when" and glow_rules "when")
 CONDITION_RANGES = {"stage": range(4), "variant": range(8), "form": range(8), "phase": range(4)}
 HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -51,6 +52,9 @@ BUDGETS = {
     "L": (46, 16, ((128, 128),)),
     "XL": (72, 22, ((128, 128), (256, 128))),
     "XXL": (96, 20, ((256, 256),)),
+    # Titans: walking landscapes many blocks across. Their texel count stays sane because the renderer
+    # scales the model up (``renderer.scale`` 2: one texel is 1/8 block), not because the sheet is huge.
+    "TITAN": (150, 30, ((256, 256), (512, 256), (512, 512))),
 }
 TRANSLUCENT_ALLOWED = ("dust_devil", "static_swarm", "plasma_slime", "spore_drifter", "glacite_wisp")
 SNAKE = re.compile(r"^[a-z][a-z0-9_]*$")
@@ -155,7 +159,8 @@ def animated_parts(spec: dict) -> set:
 
 def check_condition(cond, where: str, err) -> None:
     """A visual-state condition: ``stage``, ``variant``, ``form``, ``phase`` (lists of ints), ``pose``
-    (list of pose names) and ``flag`` (a flag name or a list of them, all required)."""
+    (list of pose names), ``flag`` (a flag name or a list of them, all required) and ``not_flag`` (a
+    flag name or a list of them, none may be set)."""
     if not isinstance(cond, dict):
         err("%s: a condition is an object" % where)
         return
@@ -168,7 +173,7 @@ def check_condition(cond, where: str, err) -> None:
         elif key == "pose":
             if not isinstance(value, list) or not value or any(v not in POSE_NAMES for v in value):
                 err("%s: 'pose' must list pose names (%s)" % (where, ", ".join(POSE_NAMES)))
-        elif key == "flag":
+        elif key in ("flag", "not_flag"):
             flags = [value] if isinstance(value, str) else value
             if not isinstance(flags, list) or any(f not in FLAG_NAMES for f in flags):
                 err("%s: unknown flag '%s'" % (where, value))
@@ -437,7 +442,9 @@ def condition_holds(cond, state: dict, pose: str = None) -> bool:
     flags = cond.get("flag", [])
     flags = [flags] if isinstance(flags, str) else flags
     have = state.get("flags", ())
-    return all(flag in have for flag in flags)
+    absent = cond.get("not_flag", [])
+    absent = [absent] if isinstance(absent, str) else absent
+    return all(flag in have for flag in flags) and not any(flag in have for flag in absent)
 
 
 def visible(part: dict, state: dict) -> bool:

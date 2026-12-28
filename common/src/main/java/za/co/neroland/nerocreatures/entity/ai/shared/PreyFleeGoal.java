@@ -37,6 +37,8 @@ public class PreyFleeGoal extends Goal {
 
     private Vec3 fleeTo;
     private long fleeUntil;
+    /** Until then the animal feels safe in a conservatory. */
+    private long calmUntil;
 
     /**
      * @param mob          the prey
@@ -65,6 +67,9 @@ public class PreyFleeGoal extends Goal {
             return false;
         }
         long now = level.getGameTime();
+        if (now < this.calmUntil) {
+            return false;
+        }
         Vec3 threat = null;
         if (this.mob instanceof HerdMember member && PredatorPreyRules.alarmActive(now, member.alarmUntil())) {
             threat = member.alarmThreat();
@@ -76,6 +81,10 @@ public class PreyFleeGoal extends Goal {
             }
         }
         if (threat == null) {
+            return false;
+        }
+        if (za.co.neroland.nerocreatures.conservatory.ConservatoryRooms.shelters(this.mob)) {
+            this.calmUntil = now + this.alarmTicks; // behind the glass of a conservatory nothing frightens it
             return false;
         }
         Vec3 away = DefaultRandomPos.getPosAway(this.mob, 16, 7, threat);

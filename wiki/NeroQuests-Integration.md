@@ -44,6 +44,8 @@ first time something notable happens:
 | `nerocreatures:first_tame` | you tame a Glacite Wisp or Xertz Forager |
 | `nerocreatures:first_deploy` | you deploy a Terraforming Drone from a drone shell |
 | `nerocreatures:first_breed` | you breed a pair or hatch an egg in an Incubator |
+| `nerocreatures:first_conservatory` | you look at a working Conservatory Heart ([Conservatory](Conservatory.md)) |
+| `nerocreatures:first_rare_species` | you hatch a [rare species](Rare-Species.md) |
 | `nerocreatures:bestiary/scanned/<id>` | you scan that creature with the Field Scanner ([Bestiary](Field-Scanner-and-Bestiary.md)) |
 | `nerocreatures:bestiary/studied/<id>` | you study that creature |
 

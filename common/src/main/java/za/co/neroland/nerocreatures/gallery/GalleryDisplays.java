@@ -167,7 +167,7 @@ public final class GalleryDisplays {
         if (path.endsWith("_greaves")) {
             return EquipmentSlot.LEGS;
         }
-        if (path.endsWith("_cloak")) {
+        if (path.endsWith("_cloak") || path.equals("titan_harness") || path.equals("titan_glider")) {
             return EquipmentSlot.CHEST;
         }
         if (path.endsWith("_shield") || path.endsWith("_bulwark")) {
@@ -259,7 +259,8 @@ public final class GalleryDisplays {
     public static void anchor(ServerLevel level, BlockPos origin, boolean grid) {
         summonStand(level, origin.getX() + 0.5D, origin.getY() + 1.0D, origin.getZ() + 0.5D, 0.0F, false,
                 MenagerieLayout.ANCHOR_TAG,
-                grid ? MenagerieLayout.LAYOUT_GRID_TAG : MenagerieLayout.LAYOUT_MENAGERIE_TAG);
+                grid ? MenagerieLayout.LAYOUT_GRID_TAG : MenagerieLayout.LAYOUT_MENAGERIE_TAG,
+                grid ? MenagerieLayout.LAYOUT_GRID_TAG : MenagerieLayout.WING_TAG);
         ANCHORS.remove(level.dimension());
     }
 
@@ -274,6 +275,16 @@ public final class GalleryDisplays {
 
     /** A gallery's origin (the anchor's block position minus one up) and layout. */
     public record Anchor(BlockPos origin, boolean grid, Entity entity) {
+
+        /** The boxes to clear, the one with the anchor last. */
+        public List<MenagerieLayout.Box> clearBoxes() {
+            if (this.grid) {
+                return List.of(MenagerieLayout.GRID_CLEAR_BOX);
+            }
+            return tags(this.entity).contains(MenagerieLayout.WING_TAG)
+                    ? List.of(MenagerieLayout.WING_CLEAR_BOX, MenagerieLayout.CLEAR_BOX)
+                    : List.of(MenagerieLayout.CLEAR_BOX);
+        }
     }
 
     private record AnchorCache(long gameTime, List<Anchor> anchors) {

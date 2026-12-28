@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "#nerocreatures:habitat/glacira",
+    "#nerocreatures:habitat/luna",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:ice_spikes",
+    "minecraft:grove",
+    "minecraft:snowy_slopes",
+    "minecraft:frozen_peaks",
+    "minecraft:jagged_peaks",
+    "minecraft:stony_peaks",
+    "minecraft:windswept_gravelly_hills",
+    "minecraft:cherry_grove",
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle"
+  ]
+}

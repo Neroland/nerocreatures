@@ -1,0 +1,440 @@
+{
+  "format": 1,
+  "id": "opal_strutter",
+  "name": "Opal Strutter",
+  "habitat": "conservatory",
+  "size_class": "M",
+  "silhouette": "an upright pearly bird with a crest and a long train; in display the train is gone and a tall fan of eyed plumes stands behind it",
+  "hitbox_guide": [0.7, 1.1],
+  "texture": {"width": 64, "height": 64},
+  "render_type": "cutout",
+  "renderer": {"scale": 1.0, "shadow": 0.45},
+  "materials": ["pearl", "teal", "rosegold"],
+  "accent": "accent_b",
+  "glow_organs": ["the eye spots of the fan and train", "crest bobbles", "eyes"],
+  "radiant": {"pearl": "pearl_light", "teal": "pearl_deep", "rosegold": "pearl"},
+  "parts": [
+    {
+      "name": "body",
+      "parent": null,
+      "pivot": [0, 13, 0],
+      "rotation": [-10, 0, 0],
+      "cubes": [
+        {"name": "torso", "origin": [-3, -4, -5], "size": [6, 7, 9], "uv": [0, 0]},
+        {"name": "breast", "origin": [-2.5, -3, -7], "size": [5, 6, 2], "uv": [28, 27]},
+        {"name": "rump", "origin": [-2.5, -4, 4], "size": [5, 5, 3], "uv": [12, 16]}
+      ]
+    },
+    {
+      "name": "neck",
+      "parent": "body",
+      "pivot": [0, -3, -5],
+      "rotation": [16, 0, 0],
+      "cubes": [
+        {"name": "neck", "origin": [-1.5, -8, -1.5], "size": [3, 9, 3], "uv": [50, 0]},
+        {"name": "ruff", "origin": [-2, -2, -2], "size": [4, 2, 4], "uv": [12, 32]}
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "neck",
+      "pivot": [0, -8, 0],
+      "rotation": [-6, 0, 0],
+      "cubes": [
+        {"name": "skull", "origin": [-2, -4, -2.5], "size": [4, 4, 4], "uv": [12, 24]},
+        {"name": "beak", "origin": [-1, -2, -5.5], "size": [2, 1, 3], "uv": [0, 38]},
+        {"name": "crest", "origin": [-0.5, -8, -1], "size": [1, 4, 1], "uv": [58, 27]},
+        {"name": "bobble", "origin": [-1.5, -9, -1.5], "size": [3, 2, 2], "uv": [10, 38]}
+      ]
+    },
+    {
+      "name": "wing_l",
+      "parent": "body",
+      "pivot": [3, -3, -4],
+      "rotation": [0, 0, 0],
+      "cubes": [
+        {"name": "wing", "origin": [0, 0, 0], "size": [1, 5, 9], "uv": [30, 0]}
+      ]
+    },
+    {
+      "name": "wing_r",
+      "parent": "body",
+      "pivot": [-3, -3, -4],
+      "rotation": [0, 0, 0],
+      "uv_like": "wing_l",
+      "cubes": [
+        {"name": "wing", "origin": [-1, 0, 0], "size": [1, 5, 9], "uv": [30, 0], "mirror": true}
+      ]
+    },
+    {
+      "name": "train",
+      "parent": "body",
+      "pivot": [0, -3, 6],
+      "rotation": [-16, 0, 0],
+      "visible_when": {"pose": ["idle", "ability_2", "rest"]},
+      "cubes": [
+        {"name": "train", "origin": [-2.5, -1, 0], "size": [5, 2, 11], "uv": [30, 14]},
+        {"name": "end", "origin": [-1.5, -1, 11], "size": [3, 1, 5], "uv": [42, 34]}
+      ]
+    },
+    {
+      "name": "fan",
+      "parent": "body",
+      "pivot": [0, -3, 6],
+      "rotation": [-14, 0, 0],
+      "visible_when": {"pose": ["ability"]},
+      "cubes": [
+        {"name": "shaft", "origin": [-1, -9, 0], "size": [2, 9, 1], "uv": [0, 16]},
+        {"name": "eye", "origin": [-2.5, -15, 0], "size": [5, 6, 1], "uv": [0, 26]}
+      ]
+    },
+    {
+      "name": "fan_l1",
+      "parent": "fan",
+      "pivot": [0, 0, 0.5],
+      "rotation": [0, 0, 36],
+      "cubes": [
+        {"name": "shaft", "origin": [-1, -9, 0], "size": [2, 9, 1], "uv": [6, 16]},
+        {"name": "eye", "origin": [-2.5, -15, 0], "size": [5, 6, 1], "uv": [42, 27]}
+      ]
+    },
+    {
+      "name": "fan_r1",
+      "parent": "fan",
+      "pivot": [0, 0, 0.5],
+      "rotation": [0, 0, -36],
+      "uv_like": "fan_l1",
+      "cubes": [
+        {"name": "shaft", "origin": [-1, -9, 0], "size": [2, 9, 1], "uv": [6, 16], "mirror": true},
+        {"name": "eye", "origin": [-2.5, -15, 0], "size": [5, 6, 1], "uv": [42, 27], "mirror": true}
+      ]
+    },
+    {
+      "name": "fan_l2",
+      "parent": "fan",
+      "pivot": [0, 0, 1],
+      "rotation": [0, 0, 72],
+      "uv_like": "fan_l1",
+      "cubes": [
+        {"name": "shaft", "origin": [-1, -9, 0], "size": [2, 9, 1], "uv": [6, 16], "mirror": true},
+        {"name": "eye", "origin": [-2.5, -15, 0], "size": [5, 6, 1], "uv": [42, 27], "mirror": true}
+      ]
+    },
+    {
+      "name": "fan_r2",
+      "parent": "fan",
+      "pivot": [0, 0, 1],
+      "rotation": [0, 0, -72],
+      "uv_like": "fan_l1",
+      "cubes": [
+        {"name": "shaft", "origin": [-1, -9, 0], "size": [2, 9, 1], "uv": [6, 16], "mirror": true},
+        {"name": "eye", "origin": [-2.5, -15, 0], "size": [5, 6, 1], "uv": [42, 27], "mirror": true}
+      ]
+    },
+    {
+      "name": "leg_l",
+      "parent": null,
+      "pivot": [1.5, 16, 0.5],
+      "rotation": [0, 0, 0],
+      "cubes": [
+        {"name": "thigh", "origin": [-1, -1, -1], "size": [2, 3, 2], "uv": [0, 33]},
+        {"name": "shank", "origin": [-0.5, 2, -0.5], "size": [1, 6, 1], "uv": [54, 27]},
+        {"name": "foot", "origin": [-1.5, 7, -2.5], "size": [3, 1, 3], "uv": [28, 35]}
+      ]
+    },
+    {
+      "name": "leg_r",
+      "parent": null,
+      "pivot": [-1.5, 16, 0.5],
+      "rotation": [0, 0, 0],
+      "uv_like": "leg_l",
+      "cubes": [
+        {"name": "thigh", "origin": [-1, -1, -1], "size": [2, 3, 2], "uv": [0, 33], "mirror": true},
+        {"name": "shank", "origin": [-0.5, 2, -0.5], "size": [1, 6, 1], "uv": [54, 27], "mirror": true},
+        {"name": "foot", "origin": [-1.5, 7, -2.5], "size": [3, 1, 3], "uv": [28, 35], "mirror": true}
+      ]
+    }
+  ],
+  "procedural": {
+    "swing": [
+      {"part": "leg_l", "phase": 0, "amplitude": 32},
+      {"part": "leg_r", "phase": 180, "amplitude": 32}
+    ],
+    "wave": [
+      {"part": "train", "axis": "y", "frequency": 0.06, "phase": 0, "amplitude": 5, "fade_with_walk": false}
+    ],
+    "look": [
+      {"part": "head", "yaw": 0.7, "pitch": 0.6, "limit": 45}
+    ]
+  },
+  "clips": {
+    "idle": {
+      "length": 90,
+      "loop": true,
+      "key_pose": 24,
+      "note": "struts on the spot: the neck telescopes down and up, the head snaps a look left, then right, the wings shrug once",
+      "tracks": {
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [14, 0, 0], "ease": "smooth"},
+            {"t": 36, "v": [-4, 0, 0], "ease": "smooth"},
+            {"t": 90, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-12, 0, 0], "ease": "smooth"},
+            {"t": 24, "v": [-12, 30, 0], "ease": "smooth"},
+            {"t": 40, "v": [-4, 30, 0], "ease": "smooth"},
+            {"t": 44, "v": [-4, -30, 0], "ease": "smooth"},
+            {"t": 64, "v": [0, -30, 0], "ease": "smooth"},
+            {"t": 68, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 90, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "wing_l": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 70, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 76, "v": [0, 0, -18], "ease": "smooth"},
+            {"t": 82, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 90, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "wing_r": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 70, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 76, "v": [0, 0, 18], "ease": "smooth"},
+            {"t": 82, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 90, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 45, "v": [0, -0.25, 0], "ease": "smooth"},
+            {"t": 90, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "move": {
+      "length": 16,
+      "loop": true,
+      "key_pose": 4,
+      "note": "strut: the legs are the swing; the head pumps forward and holds like a pigeon's, the body bobs on each step",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 4, "v": [0, -0.75, 0], "ease": "smooth"},
+            {"t": 8, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 12, "v": [0, -0.75, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 4, "v": [14, 0, 0], "ease": "smooth"},
+            {"t": 8, "v": [-6, 0, 0], "ease": "smooth"},
+            {"t": 12, "v": [14, 0, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 4, "v": [-14, 0, 0], "ease": "smooth"},
+            {"t": 8, "v": [6, 0, 0], "ease": "smooth"},
+            {"t": 12, "v": [-14, 0, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "train": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 4, "v": [0, 6, 0], "ease": "smooth"},
+            {"t": 12, "v": [0, -6, 0], "ease": "smooth"},
+            {"t": 16, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "hurt": {
+      "length": 6,
+      "loop": false,
+      "key_pose": 2,
+      "note": "squawk: neck shoots up, wings flare, the train flicks",
+      "tracks": {
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-16, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [16, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "wing_l": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, 0, -40], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "wing_r": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, 0, 40], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "train": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-14, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, -1, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "ability": {
+      "length": 80,
+      "loop": false,
+      "key_pose": 30,
+      "damaging": false,
+      "glow": [
+        {"t": 0, "v": 0.35},
+        {"t": 14, "v": 1.0, "ease": "smooth"},
+        {"t": 80, "v": 1.0, "ease": "smooth"}
+      ],
+      "note": "display (the fan is drawn only in this pose): the fan rises from flat behind to upright in 12 ticks, the eye spots come up to full light and the whole fan shivers while the bird bows and turns its head from side to side; hold the pose for as long as the display lasts",
+      "tracks": {
+        "fan": {
+          "rot": [
+            {"t": 0, "v": [-70, 0, 0]},
+            {"t": 12, "v": [4, 0, 0], "ease": "smooth"},
+            {"t": 18, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 3], "ease": "smooth"},
+            {"t": 36, "v": [0, 0, -3], "ease": "smooth"},
+            {"t": 42, "v": [0, 0, 3], "ease": "smooth"},
+            {"t": 48, "v": [0, 0, -3], "ease": "smooth"},
+            {"t": 80, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "body": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 14, "v": [8, 0, 0], "ease": "smooth"},
+            {"t": 80, "v": [8, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 14, "v": [-18, 0, 0], "ease": "smooth"},
+            {"t": 80, "v": [-18, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 14, "v": [12, 0, 0], "ease": "smooth"},
+            {"t": 30, "v": [12, 24, 0], "ease": "smooth"},
+            {"t": 50, "v": [12, -24, 0], "ease": "smooth"},
+            {"t": 70, "v": [12, 12, 0], "ease": "smooth"},
+            {"t": 80, "v": [12, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "wing_l": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 14, "v": [0, 0, -26], "ease": "smooth"},
+            {"t": 80, "v": [0, 0, -26], "ease": "smooth"}
+          ]
+        },
+        "wing_r": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 14, "v": [0, 0, 26], "ease": "smooth"},
+            {"t": 80, "v": [0, 0, 26], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "rest": {
+      "length": 20,
+      "loop": false,
+      "key_pose": 20,
+      "damaging": false,
+      "note": "roosts: sinks onto its feet, neck folded back so the head rests on the breast",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [0, 5, 0], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [10, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "neck": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-30, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [44, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_l": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [0, 0, -1], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-80, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_r": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [0, 0, -1], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-80, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "train": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [10, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    }
+  },
+  "uv_fill": 0.582
+}

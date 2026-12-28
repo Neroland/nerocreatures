@@ -191,6 +191,29 @@ class CreatureRigTest {
         assertTrue(rig.visible(2, in));
     }
 
+    /** A weak point: the whole part shows until its {@code broken_n} bit is set, then the broken one. */
+    @Test
+    void brokenFlagsSwapWholeAndBrokenParts() {
+        int second = AnimInput.FLAG_BROKEN_0 << 1;
+        CreatureRig rig = CreatureRig.builder()
+                .part("body", null)
+                .part("crystal_1", "body")
+                .part("crystal_1_broken", "body")
+                .visibleWhen("crystal_1", CreatureRig.when(0, 0, 0, 0, 0, 0, second))
+                .visibleWhen("crystal_1_broken", 0, 0, 0, second)
+                .build();
+        AnimInput in = new AnimInput();
+        assertTrue(rig.visible(1, in));
+        assertFalse(rig.visible(2, in));
+        in.flags = AnimInput.FLAG_BROKEN_0 | AnimInput.FLAG_ALPHA;
+        assertTrue(rig.visible(1, in), "another weak point's bit must not break this one");
+        in.flags = second;
+        assertFalse(rig.visible(1, in));
+        assertTrue(rig.visible(2, in));
+        assertEquals(1 << (AnimInput.BROKEN_SHIFT + AnimInput.BROKEN_PARTS - 1),
+                AnimInput.FLAG_BROKEN_0 << (AnimInput.BROKEN_PARTS - 1));
+    }
+
     @Test
     void phaseAndPoseConditions() {
         CreatureRig rig = CreatureRig.builder()

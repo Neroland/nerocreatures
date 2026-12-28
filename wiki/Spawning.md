@@ -132,6 +132,14 @@ The sweep is shaped to feel like vanilla's:
   everything, including the harmless pets.
 - **Capped at placement time**, not cleaned up afterwards.
 
+### The wild balance
+
+A creature's weight is also multiplied by how its side is doing where it would appear: between **0.25**
+where grazers or predators have been hunted down and **2** where they are plentiful. In ordinary country the
+factor is 1. A group of a nesting species that has just been placed may also build a wild nest. Young
+raised in nests and herds that walk into view respect the same population caps. See
+[Living Ecosystems](Living-Ecosystems.md).
+
 ## Population caps
 
 Two caps, both counted from what is **loaded**, both checked before anything is placed.
@@ -216,4 +224,5 @@ derivable from it.
 - [Bestiary](Bestiary.md) — per-creature behaviour, drops and spawn eggs
 - [Bosses](Bosses.md) — why the boss line is gated far harder than a weight
 - [Pets & Drones](Pets-and-Drones.md) — the two creatures that are owned rather than spawned
+- [Living Ecosystems](Living-Ecosystems.md) — the wild balance, wild nests and herds
 - [Commands](Commands.md) — `list` and `caps`

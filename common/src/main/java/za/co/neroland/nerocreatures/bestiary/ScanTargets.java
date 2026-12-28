@@ -18,6 +18,7 @@ import za.co.neroland.nerocreatures.bestiary.BestiaryCatalog.Entry;
 import za.co.neroland.nerocreatures.entity.glacira.FrostLurker;
 import za.co.neroland.nerocreatures.entity.hostile.AsteroidWorm;
 import za.co.neroland.nerocreatures.entity.mars.DustDevil;
+import za.co.neroland.nerocreatures.entity.titan.TitanEntity;
 import za.co.neroland.nerocreatures.entity.wrecks.CacheMimic;
 
 /**
@@ -80,7 +81,28 @@ public final class ScanTargets {
                 best = candidate;
             }
         }
-        return classify(best);
+        return classify(best != null ? best : titan(level, player, eye, look));
+    }
+
+    /** The titan in the line of sight, much further off than anything else can be read. */
+    @Nullable
+    private static Entity titan(Level level, Player player, Vec3 eye, Vec3 look) {
+        Vec3 end = eye.add(look.scale(BestiaryRules.TITAN_SCAN_RANGE));
+        TitanEntity seen = null;
+        Vec3 at = null;
+        // The feet of a tall titan can be well below the ray.
+        for (TitanEntity titan : level.getEntitiesOfClass(TitanEntity.class, new AABB(eye, end).inflate(16.0D), Entity::isAlive)) {
+            Optional<Vec3> hit = titan.getBoundingBox().inflate(BestiaryRules.SCAN_INFLATE).clip(eye, end);
+            if (hit.isPresent() && (at == null || eye.distanceToSqr(hit.get()) < eye.distanceToSqr(at))) {
+                seen = titan;
+                at = hit.get();
+            }
+        }
+        if (seen == null || level.clip(new ClipContext(eye, at, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player))
+                .getType() != HitResult.Type.MISS) {
+            return null;
+        }
+        return seen;
     }
 
     /** True when {@code hit} lies on the scan ray's reach from {@code eye} (with a little slack). */

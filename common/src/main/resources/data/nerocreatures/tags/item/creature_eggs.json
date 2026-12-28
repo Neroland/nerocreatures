@@ -24,6 +24,18 @@
     {
       "id": "nerocreatures:void_manta_egg",
       "required": false
+    },
+    {
+      "id": "nerocreatures:glimmer_hare_egg",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:opal_strutter_egg",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:nimbus_calf_egg",
+      "required": false
     }
   ]
 }

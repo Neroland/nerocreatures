@@ -64,6 +64,20 @@ public final class GearRules {
     public static final float AMULET_THRESHOLD = 0.6F;
     public static final int AMULET_REGEN_TICKS = 100;
 
+    // Titan Harness: a diamond chestplate's armour with a little more grip.
+    public static final double HARNESS_ARMOR = 8.0D;
+    public static final double HARNESS_TOUGHNESS = 3.0D;
+    public static final double HARNESS_KNOCKBACK_RESISTANCE = 0.25D;
+
+    // Sky Sail Glider.
+    public static final int GLIDER_SINK_PERCENT = 12;
+    /** Blocks a tick it carries the wearer where they look. */
+    public static final double GLIDER_SPEED = 0.42D;
+    /** A jump or a step down never opens it. */
+    public static final double GLIDER_OPEN_FALL = 2.0D;
+    /** The glide is renewed this often. */
+    public static final int GLIDER_CADENCE = 2;
+
     /** Every cooldown is at least one second, so no key can turn gear into a per-tick effect. */
     public static final int MIN_COOLDOWN = 20;
 
@@ -141,6 +155,18 @@ public final class GearRules {
     /** A candidate spot is allowed only when loaded, inside the border and free of blocks. */
     public static boolean blinkSpotAllowed(boolean loaded, boolean insideBorder, boolean noCollision) {
         return loaded && insideBorder && noCollision;
+    }
+
+    // --- Sky Sail Glider ----------------------------------------------------------------------
+
+    /** Whether the glider is open: it opens after a short fall and stays open until the feet touch something. */
+    public static boolean glides(boolean worn, boolean open, double fallen, boolean grounded, boolean sneaking, boolean otherwiseCarried) {
+        return worn && !grounded && !sneaking && !otherwiseCarried && (open || fallen >= GLIDER_OPEN_FALL);
+    }
+
+    /** Downward speed while gliding, as a (negative) y velocity. */
+    public static double gliderSink(int percent) {
+        return -clamp(percent, 5, 60) / 100.0D;
     }
 
     // --- Heat-gland Greaves -------------------------------------------------------------------

@@ -1,0 +1,67 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nerocreatures:block/wild_nest_egg_crystal",
+    "egg": "nerocreatures:block/wild_nest_egg_crystal"
+  },
+  "elements": [
+    {
+      "from": [
+        4.5,
+        2,
+        4.75
+      ],
+      "to": [
+        7.5,
+        6,
+        7.75
+      ],
+      "faces": {
+        "up": {
+          "texture": "#egg"
+        },
+        "north": {
+          "texture": "#egg"
+        },
+        "south": {
+          "texture": "#egg"
+        },
+        "west": {
+          "texture": "#egg"
+        },
+        "east": {
+          "texture": "#egg"
+        }
+      }
+    },
+    {
+      "from": [
+        5.0,
+        6,
+        5.25
+      ],
+      "to": [
+        7.0,
+        7,
+        7.25
+      ],
+      "faces": {
+        "up": {
+          "texture": "#egg"
+        },
+        "north": {
+          "texture": "#egg"
+        },
+        "south": {
+          "texture": "#egg"
+        },
+        "west": {
+          "texture": "#egg"
+        },
+        "east": {
+          "texture": "#egg"
+        }
+      }
+    }
+  ]
+}

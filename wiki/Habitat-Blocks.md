@@ -1,6 +1,6 @@
 # Habitat Blocks
 
-Seven blocks for keeping, breeding and showing creatures, plus the [Apex Altar](Bosses.md#the-apex-altar).
+Nine blocks for keeping, breeding and showing creatures, plus the [Apex Altar](Bosses.md#the-apex-altar).
 None of them needs another mod. None of them stores anything about a player: the Incubator keeps only a
 random incubation id, a nest is remembered by the creature, and a Terrarium or Capture Pod never holds
 an owner. Craft them from the recipe book (each recipe unlocks when you pick up an ingredient).
@@ -14,6 +14,8 @@ an owner. Craft them from the recipe book (each recipe unlocks when you pick up 
 | Sonic Ward | Pickaxe | Keeps hostile NeroCreatures from spawning or walking in. |
 | Terrarium | Any | Shows one small captured creature. |
 | Creature Plaque | Axe | Shows one trophy or signature drop. |
+| Conservatory Heart | Pickaxe | Turns a glass room into a [Conservatory](Conservatory.md). |
+| Fleece Mat | Any | A soft floor: no fall damage, from any height. |
 
 ## Nest
 
@@ -71,6 +73,15 @@ Use a trophy (`#nerocreatures:trophies`: the Apex Trophy, boss signature drops a
 on an empty plaque to hang it; use it with an empty hand to take it down. One item, never a stack,
 never a swap.
 
+## Conservatory Heart
+
+Put it in a closed room with a good share of glass in the roof and use it to see how comfortable your animals are.
+It has its own page: [Conservatory](Conservatory.md).
+
+## Fleece Mat
+
+Two [Cloud Fleece](Rare-Species.md#nimbus-calf) make two mats. Whoever lands on one takes no fall damage at all.
+
 ## Config
 
 | Key | Default | Range | What it does |
@@ -87,6 +98,7 @@ never a swap.
 
 ## See also
 
+- [Conservatory](Conservatory.md)
 - [Livestock and Breeding](Livestock-and-Breeding.md)
 - [Gear](Gear.md)
 - [Pets & Drones](Pets-and-Drones.md)

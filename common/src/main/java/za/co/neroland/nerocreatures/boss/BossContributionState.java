@@ -235,6 +235,18 @@ public final class BossContributionState extends SavedData {
         return List.copyOf(row.damage.keySet());
     }
 
+    /**
+     * Drops every fight against a boss {@code gone} names. For fights whose other half lives in memory only
+     * (a called titan hunt): after a restart nobody can win them, so nothing may keep the damage totals.
+     */
+    public boolean discardAll(java.util.function.Predicate<String> gone) {
+        boolean changed = this.fights.values().removeIf(row -> gone.test(row.boss));
+        if (changed) {
+            this.setDirty();
+        }
+        return changed;
+    }
+
     /** A player's live contribution to a fight, or {@code 0} if they are not in it. */
     public float damageOf(UUID fight, UUID player) {
         Fight row = this.fights.get(fight);

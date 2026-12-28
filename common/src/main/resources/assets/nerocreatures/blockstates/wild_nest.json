@@ -1,0 +1,179 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "look": "burrow"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_burrow"
+      }
+    },
+    {
+      "when": {
+        "look": "burrow",
+        "eggs": "1"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_burrow_1"
+      }
+    },
+    {
+      "when": {
+        "look": "burrow",
+        "eggs": "2"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_burrow_2"
+      }
+    },
+    {
+      "when": {
+        "look": "burrow",
+        "eggs": "3"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_burrow_3"
+      }
+    },
+    {
+      "when": {
+        "look": "moss"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_moss"
+      }
+    },
+    {
+      "when": {
+        "look": "moss",
+        "eggs": "1"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_moss_1"
+      }
+    },
+    {
+      "when": {
+        "look": "moss",
+        "eggs": "2"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_moss_2"
+      }
+    },
+    {
+      "when": {
+        "look": "moss",
+        "eggs": "3"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_moss_3"
+      }
+    },
+    {
+      "when": {
+        "look": "crystal"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_crystal"
+      }
+    },
+    {
+      "when": {
+        "look": "crystal",
+        "eggs": "1"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_crystal_1"
+      }
+    },
+    {
+      "when": {
+        "look": "crystal",
+        "eggs": "2"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_crystal_2"
+      }
+    },
+    {
+      "when": {
+        "look": "crystal",
+        "eggs": "3"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_crystal_3"
+      }
+    },
+    {
+      "when": {
+        "look": "ice"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_ice"
+      }
+    },
+    {
+      "when": {
+        "look": "ice",
+        "eggs": "1"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_ice_1"
+      }
+    },
+    {
+      "when": {
+        "look": "ice",
+        "eggs": "2"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_ice_2"
+      }
+    },
+    {
+      "when": {
+        "look": "ice",
+        "eggs": "3"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_ice_3"
+      }
+    },
+    {
+      "when": {
+        "look": "ember"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_ember"
+      }
+    },
+    {
+      "when": {
+        "look": "ember",
+        "eggs": "1"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_ember_1"
+      }
+    },
+    {
+      "when": {
+        "look": "ember",
+        "eggs": "2"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_ember_2"
+      }
+    },
+    {
+      "when": {
+        "look": "ember",
+        "eggs": "3"
+      },
+      "apply": {
+        "model": "nerocreatures:block/wild_nest_eggs_ember_3"
+      }
+    }
+  ]
+}

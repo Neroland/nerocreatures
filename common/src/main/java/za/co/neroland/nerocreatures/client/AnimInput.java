@@ -15,6 +15,14 @@ public final class AnimInput {
     public static final int FLAG_PANNIERS = 1 << 1;
     public static final int FLAG_RADIANT = 1 << 2;
     public static final int FLAG_ALPHA = 1 << 3;
+    /**
+     * Weak point 0 is broken; weak point {@code n} is {@code FLAG_BROKEN_0 << n}, for n below
+     * {@link #BROKEN_PARTS}. Spec flags {@code broken_0} .. {@code broken_5}; the bits are the synced
+     * {@code CreatureVisuals.brokenMask()} shifted up by {@link #BROKEN_SHIFT}.
+     */
+    public static final int FLAG_BROKEN_0 = 1 << 4;
+    public static final int BROKEN_SHIFT = 4;
+    public static final int BROKEN_PARTS = 6;
 
     /**
      * Period of the {@link #gameTime} clock: 4800 ticks is a whole number of turns for every spin speed

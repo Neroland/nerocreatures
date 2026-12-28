@@ -144,12 +144,17 @@ public abstract class NeroBossEntity extends NeroCreatureEntity implements Enemy
             return false;
         }
         float before = this.getHealth();
+        this.healthBeforeHit = before;
         boolean hurt = super.hurtServer(level, source, amount);
+        this.healthBeforeHit = 0.0F;
         if (hurt) {
             this.controller.recordDamage(level, source, Math.min(before, before - this.getHealth()));
         }
         return hurt;
     }
+
+    /** Health when the hit being worked out arrived; 0 outside a hit. */
+    private float healthBeforeHit;
 
     /** A player, or something a player owns, caused this damage. */
     private static boolean playerBehind(DamageSource source) {
@@ -161,6 +166,8 @@ public abstract class NeroBossEntity extends NeroCreatureEntity implements Enemy
     public void die(DamageSource cause) {
         super.die(cause);
         if (this.level() instanceof ServerLevel level) {
+            // The killing blow is still inside hurt(..): write it down before the shares are worked out.
+            this.controller.recordDamage(level, cause, this.healthBeforeHit);
             this.controller.onDeath(level);
             BossSpawns.noteBossGone(level);
         }

@@ -11,6 +11,8 @@ import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.nerocreatures.config.NeroCreaturesConfig;
 import za.co.neroland.nerocreatures.registry.ModItems;
+import za.co.neroland.nerocreatures.titan.HuntRules;
+import za.co.neroland.nerocreatures.titan.TitanSpecies;
 
 /**
  * The enhanced reward a <b>summoned</b> boss pays out on top of its loot table, split by damage
@@ -110,6 +112,35 @@ public final class BossRewards {
             drop(level, target, ModItems.APEX_TROPHY.get(), scale(trophies, multiplier));
             drop(level, target, ModItems.REFINED_CRYSTAL.get(), scale(crystal, multiplier));
             drop(level, target, ModItems.PLASMA_CELL.get(), scale(plasma, multiplier));
+        }
+    }
+
+    /**
+     * What a called titan hunt pays: the same floor and split as a summoned boss, in titan materials. Every
+     * recorded hunter gets the base, the pool goes by share, and a major share earns one more plate.
+     * Without a hunt only the titan's small loot table drops.
+     */
+    public static void payOutTitan(ServerLevel level, Vec3 where, TitanSpecies species,
+            List<BossContributionState.Share> shares) {
+        double multiplier = NeroCreaturesConfig.DROP_RATE_MULTIPLIER.get();
+        if (shares.isEmpty() || multiplier <= 0.0D) {
+            return;
+        }
+        for (BossContributionState.Share share : shares) {
+            ServerPlayer player = level.getServer().getPlayerList().getPlayer(share.player());
+            Vec3 target = player != null && player.level() == level ? player.position() : where;
+            float part = share.fraction();
+            int plates = HuntRules.part(HuntRules.BASE_PLATE, HuntRules.POOL_PLATE, part, PARTICIPATION_FLOOR)
+                    + (part >= MAJOR_SHARE ? 1 : 0);
+            drop(level, target, ModItems.TITAN_PLATE.get(), scale(plates, multiplier));
+            drop(level, target, ModItems.TITAN_SINEW.get(),
+                    scale(HuntRules.part(HuntRules.BASE_SINEW, HuntRules.POOL_SINEW, part, PARTICIPATION_FLOOR), multiplier));
+            if (species == TitanSpecies.SKYRAFTER) {
+                drop(level, target, ModItems.SKY_SAIL.get(),
+                        scale(HuntRules.part(HuntRules.BASE_SAIL, HuntRules.POOL_SAIL, part, PARTICIPATION_FLOOR), multiplier));
+            }
+            drop(level, target, ModItems.REFINED_CRYSTAL.get(),
+                    scale(HuntRules.part(BASE_CRYSTAL, POOL_CRYSTAL, part, PARTICIPATION_FLOOR), multiplier));
         }
     }
 

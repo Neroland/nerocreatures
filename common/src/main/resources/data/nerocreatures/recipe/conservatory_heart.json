@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:glass",
+    "L": "nerocreatures:lumen_dust",
+    "A": "minecraft:amethyst_shard",
+    "M": "minecraft:moss_block",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    " G ",
+    "ALA",
+    "CMC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerocreatures:conservatory_heart"
+  }
+}

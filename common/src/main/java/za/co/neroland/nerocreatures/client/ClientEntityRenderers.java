@@ -103,6 +103,17 @@ public final class ClientEntityRenderers {
         sink.register(ModEntities.SHARDBACK.get(), context -> new CreatureRenderer(context,
                 new ShardbackModel(ShardbackModel.createBodyLayer().bakeRoot()), ShardbackModel.ART));
 
+        // Titans. Their weak points are drawn by the titan itself; what they throw is a big block or shard.
+        sink.register(ModEntities.MOUNTAINBACK.get(), context -> new CreatureRenderer(context,
+                new MountainbackModel(MountainbackModel.createBodyLayer().bakeRoot()), MountainbackModel.ART));
+        sink.register(ModEntities.STILTSTRIDER.get(), context -> new CreatureRenderer(context,
+                new StiltstriderModel(StiltstriderModel.createBodyLayer().bakeRoot()), StiltstriderModel.ART));
+        sink.register(ModEntities.SKYRAFTER.get(), context -> new CreatureRenderer(context,
+                new SkyrafterModel(SkyrafterModel.createBodyLayer().bakeRoot()), SkyrafterModel.ART));
+        sink.register(ModEntities.TITAN_WEAK_POINT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        sink.register(ModEntities.TITAN_DEBRIS.get(),
+                context -> new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(context, 3.0F, false));
+
         // 0.5.0 Asteroid, Wrecks and Pirates, Deep space.
         sink.register(ModEntities.MAGNET_CRAB.get(), context -> new CreatureRenderer(context,
                 new MagnetCrabModel(MagnetCrabModel.createBodyLayer().bakeRoot()), MagnetCrabModel.ART));
@@ -126,5 +137,13 @@ public final class ClientEntityRenderers {
                 new BloomSovereignModel(BloomSovereignModel.createBodyLayer().bakeRoot()), BloomSovereignModel.ART));
         sink.register(ModEntities.FACET_COLOSSUS.get(), context -> new CreatureRenderer(context,
                 new FacetColossusModel(FacetColossusModel.createBodyLayer().bakeRoot()), FacetColossusModel.ART));
+
+        // Rare species.
+        sink.register(ModEntities.GLIMMER_HARE.get(), context -> new CreatureRenderer(context,
+                new GlimmerHareModel(GlimmerHareModel.createBodyLayer().bakeRoot()), GlimmerHareModel.ART));
+        sink.register(ModEntities.OPAL_STRUTTER.get(), context -> new CreatureRenderer(context,
+                new OpalStrutterModel(OpalStrutterModel.createBodyLayer().bakeRoot()), OpalStrutterModel.ART));
+        sink.register(ModEntities.NIMBUS_CALF.get(), context -> new CreatureRenderer(context,
+                new NimbusCalfModel(NimbusCalfModel.createBodyLayer().bakeRoot()), NimbusCalfModel.ART));
     }
 }

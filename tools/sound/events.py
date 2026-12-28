@@ -27,11 +27,12 @@ def _voiced(hab, gen, kind, tint_gain=0.3):
     return fn
 
 
-def creature(cid, name, hab, cat, gen, verb, size, abil, boss=False, amb_use="idle"):
+def creature(cid, name, hab, cat, gen, verb, size, abil, boss=False, amb_use="idle", reach=None):
     """size: S | M | L | XL sets loudness and hearing range. abil rows are
     (event, recipe, subtitle, use[, volume[, range]])."""
     vol = {"S": 0.7, "M": 0.9, "L": 1.0, "XL": 1.2}[size]
     rng = {"S": 16, "M": 16, "L": 24, "XL": 32}[size]
+    rng = reach or rng
     folder = "boss" if boss else "entity"
     _event(cid, "ambient", folder, _voiced(hab, gen, "ambient"), "%s %s" % (name, verb), cat, amb_use,
            round(vol * 0.8, 2), (0.9, 1.1), rng, variants=2, habitat=hab)
@@ -174,6 +175,28 @@ creature("plasma_slime", "Plasma Slime", "deep", H, lambda r, p, k: V.plasma(r, 
 creature("void_manta", "Void Manta", "deep", NEU, lambda r, p, k: V.deep(r, p, k, 110, 0.8), "croons", "L",
          [("blink", A.manta_blink, "Void Manta blinks", "mount blink (ability)", 1.1, 32)])
 
+# ---- Titans: very low, very long, heard from far (range 48 and up)
+creature("mountainback", "Mountainback", "titan", NEU, lambda r, p, k: V.deep(r, p * 0.9, k, 41, 1.7), "rumbles", "XL",
+         [("step", A.mountainback_step, "Mountainback treads", "each footfall", 1.3, 48),
+          ("stomp", A.mountainback_stomp, "Mountainback stomps", "stomp windup and impact (ability); the hit lands 1.1 s in", 1.6, 64)], reach=56)
+creature("stiltstrider", "Stiltstrider", "titan", NEU,
+         lambda r, p, k: an(r, p, k, 52, [(210, 3, 1), (470, 4, .6), (1300, 6, .15)], .45, .08, "saw", 2.0, 6), "creaks", "XL",
+         [("step", A.stiltstrider_step, "Stiltstrider steps", "each footfall", 1.2, 48),
+          ("sweep", A.stiltstrider_sweep, "Stiltstrider sweeps a leg", "leg sweep windup and swing (ability)", 1.5, 56)], reach=48)
+creature("skyrafter", "Skyrafter", "titan", NEU, lambda r, p, k: V.deep(r, p, k, 66, 1.9), "sings overhead", "XL",
+         [("gust", A.skyrafter_gust, "Skyrafter beats its sails", "downdraught gust (ability)", 1.5, 64),
+          ("fall", A.skyrafter_fall, "Skyrafter falls", "grounded after its sails break (rest); the impact is 1.75 s in", 1.6, 64)], reach=64)
+_event("titan", "weak_point_break", "entity", A.titan_weak_point_break, "Weak point shatters", NEU, "a titan's weak point breaks",
+       1.5, (0.9, 1.05), 48, habitat="titan")
+
+# ---- Conservatory: the three rare species, small and bright
+creature("glimmer_hare", "Glimmer Hare", "conservatory", NEU, lambda r, p, k: an(r, p, k, 880, [(1900, 5, 1), (3400, 6, .5)], .15, .2, "tri", 0.6),
+         "chitters", "S", [])
+creature("opal_strutter", "Opal Strutter", "conservatory", NEU, lambda r, p, k: an(r, p, k, 480, [(1200, 4, 1), (2600, 6, .5)], .3, .1, "saw", 0.8, 22),
+         "coos", "M", [])
+creature("nimbus_calf", "Nimbus Calf", "conservatory", NEU, lambda r, p, k: an(r, p, k, 250, [(700, 4, 1), (1500, 5, .5)], .12, .3, "saw", 0.9),
+         "bleats", "M", [])
+
 # ---- Blocks and gear
 B, P = "block", "player"
 _event("incubator", "hatch", "block", A.incubator_hatch, "Egg hatches", B, "Incubator hatches an egg", 1.0, (0.95, 1.05), 16, kind="block")
@@ -187,3 +210,6 @@ _event("blink_charm", "use", "item", A.blink_charm, "Blink Charm snaps", P, "Bli
 _event("resonant_whistle", "use", "item", A.whistle, "Whistle calls", P, "Resonant Whistle recalls pets and mount", 1.0, (0.97, 1.03), 32, kind="item")
 _event("static_jar", "shatter", "item", A.jar_shatter, "Static Jar shatters", P, "thrown Static Jar impact", 1.0, (0.95, 1.05), 16, kind="item")
 _event("field_scanner", "scan", "item", A.scanner_scan, "Scanner completes", P, "Field Scanner finishes a scan", 0.7, (1.0, 1.0), 8, kind="item")
+_event("hunt_horn", "call", "item", A.hunt_horn_call, "Hunt Horn sounds", P, "Hunt Horn starts a hunt", 1.4, (0.97, 1.03), 64, kind="item")
+_event("wild_nest", "alarm", "block", A.wild_nest_alarm, "Wild Nest is disturbed", B, "Wild Nest alarm when it is robbed or broken", 1.0, (0.95, 1.05), 24, kind="block")
+_event("conservatory_heart", "awake", "block", A.conservatory_heart_awake, "Conservatory Heart awakens", B, "Conservatory Heart lights", 1.0, (1.0, 1.0), 24, kind="block")

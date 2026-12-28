@@ -3,16 +3,17 @@
 Player- and contributor-facing documentation for **NeroCreatures**, the creature layer of the
 Neroland sci-fi ecosystem. Built on **Neroland Core**.
 
-NeroCreatures requires **Neroland Core 1.38.1 or newer** (below 2.0). Minecraft 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge. The Forge 1.20.1 jar also supports legacy NeoForge 1.20.1. Minecraft 26.4 is supported on NeoForge, Fabric and Forge.
+NeroCreatures requires **Neroland Core 1.39.1 or newer** (below 2.0). Minecraft 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge. The Forge 1.20.1 jar also supports legacy NeoForge 1.20.1. Minecraft 26.4 is supported on NeoForge, Fabric and Forge.
 
 NeroCreatures populates the worlds other mods build: hostile fauna on the planets, neutral
 resource creatures, humanoid raiders, tameable companions, mounts, livestock and planet bosses. Its
 drops are deliberately raw materials that other mods spend, and every drop also has a use inside the
 mod.
 
-> **Version 0.15.1.** 38 creatures across nine habitats, including four bosses
+> **Version 0.16.0.** 44 creatures across nine habitats, including four bosses
 > (the Cinder Tyrant and the altar-summoned Rime Matriarch, Bloom Sovereign and Facet Colossus);
-> mounts, husbanded livestock, traits and breeding; habitat blocks and creature gear; the Field
+> three roaming titans and server-wide hunts; wild nests, territories and migrating herds;
+> conservatories and rare species; mounts, husbanded livestock, traits and breeding; habitat blocks and creature gear; the Field
 > Scanner and Bestiary; alphas; a companion-app link (schema 2); and the walkable Menagerie gallery.
 > See the [Changelog](https://github.com/Neroland/nerocreatures/blob/main/CHANGELOG.md).
 
@@ -26,6 +27,8 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 - [Spawning](Spawning.md) — where creatures appear and why Earth stays quiet: the space biome tags,
   the full weight table, the placement sweep, the population caps, every config key, and the
   `InvasionBudget` seam for event mods.
+- [Living Ecosystems](Living-Ecosystems.md) — the wild balance, wild nests and the ground they guard,
+  migrating herds and the Field Scanner's field report.
 - Habitats: [Luna](Luna.md), [Mars](Mars.md), [Cindara](Cindara.md), [Glacira](Glacira.md),
   [Greenxertz](Greenxertz.md), [Nyxara](Nyxara.md), [Asteroid](Asteroid.md),
   [Wrecks & Pirates](Wrecks-and-Pirates.md), [Deep Space](Deep-Space.md) — the 0.5.0 creatures of
@@ -40,8 +43,10 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 - [Traits](Traits.md) — the two traits every tameable carries, inheritance, and the Radiant morph.
 - [Mounts](Mounts.md) — taming, the Creature Saddle, riding, stamina and panniers.
 - [Habitat Blocks](Habitat-Blocks.md) — Nest, Feeding Trough, Incubator, Lure Beacon, Sonic Ward,
-  Terrarium and Creature Plaque.
+  Terrarium, Creature Plaque and Fleece Mat.
 - [Livestock and Breeding](Livestock-and-Breeding.md) — breeding foods, eggs and hatchlings.
+- [Conservatory](Conservatory.md) — the glass animal house: what counts as a room, comfort and what it does.
+- [Rare Species](Rare-Species.md) — the Glimmer Hare, the Opal Strutter and the Nimbus Calf, and how to hatch them.
 - [Colony Menagerie](Colony-Menagerie.md) — the keeper's lodge NeroColonies (1.0.0 or later) can build: three
   levels of stalls, the Beastkeeper and Rancher trades, its pen and its morale bonus.
 - [Gear](Gear.md) — the creature gear and the Capture Pod.
@@ -51,8 +56,10 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
 - [Bosses and the Apex Altar](Bosses.md) — the four bosses, their phases and arenas, the Apex Altar
   and its sigils, the exact contribution reward split, and the `nerocreatures:boss_pressure` event
   channel other mods can listen to.
+- [Titans](Titans.md) — the three giants that roam the open land, the Hunt Horn, the fight, and what a
+  hunt pays.
 - [Commands](Commands.md) — the `/nerocreatures` operator tree: `list`, `caps`, `summon-boss`,
-  `export`, `budget`, `telemetry-test` and `gallery` (`grid`, `tour`, `demo`, `clear`).
+  `export`, `budget`, `ecosystem`, `titan`, `telemetry-test` and `gallery` (`grid`, `tour`, `demo`, `clear`).
 - [Menagerie](Menagerie.md) — the creative showcase: every creature with a sign and a demo plate,
   the boss hall, the paddock, the Trait Wall, the tour and `gallery clear`.
 - [Gallery & screenshot capture](Gallery.md) — the `/ncgallery` capture harness, the shot list, and

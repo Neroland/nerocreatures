@@ -24,6 +24,10 @@
     {
       "id": "nerocreatures:xertz_forager",
       "required": false
+    },
+    {
+      "id": "nerocreatures:glimmer_hare",
+      "required": false
     }
   ]
 }

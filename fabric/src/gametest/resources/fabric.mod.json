@@ -9,7 +9,8 @@
   "entrypoints": {
     "fabric-client-gametest": [
       "za.co.neroland.nerocreatures.gallery.GalleryCaptureClientGameTest",
-      "za.co.neroland.nerocreatures.gallery.DemoWorldClientGameTest"
+      "za.co.neroland.nerocreatures.gallery.DemoWorldClientGameTest",
+      "za.co.neroland.nerocreatures.gallery.EcosystemClientGameTest"
     ]
   },
   "depends": {

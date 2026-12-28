@@ -24,6 +24,18 @@
     {
       "id": "nerocreatures:facet_colossus",
       "required": false
+    },
+    {
+      "id": "nerocreatures:mountainback",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:stiltstrider",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:skyrafter",
+      "required": false
     }
   ]
 }

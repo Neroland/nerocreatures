@@ -16,6 +16,8 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.phys.AABB;
 
+import za.co.neroland.nerocreatures.ecosystem.BalanceRules;
+import za.co.neroland.nerocreatures.ecosystem.WildBalance;
 import za.co.neroland.nerocreatures.entity.tame.HusbandryRules;
 import za.co.neroland.nerocreatures.entity.tame.LivestockCreature;
 
@@ -39,6 +41,8 @@ public class PredatorHuntGoal extends Goal {
     private final int maxChaseTicks;
     private final CadenceTimer cadence;
 
+    /** The search radius of the last look: the radius, or more where grazers are scarce. */
+    private double reach;
     private LivingEntity prey;
     private long chaseStart;
     private long lastMeal = Long.MIN_VALUE;
@@ -84,7 +88,9 @@ public class PredatorHuntGoal extends Goal {
                 || !this.cadence.ready(now, this.mob.getId())) {
             return false;
         }
-        AABB box = this.mob.getBoundingBox().inflate(this.radius, 4.0D, this.radius);
+        // Hungry country (few grazers left) makes hunters look further.
+        this.reach = this.radius * BalanceRules.noticeFactor(WildBalance.levelsAt(level, this.mob.blockPosition()));
+        AABB box = this.mob.getBoundingBox().inflate(this.reach, 4.0D, this.reach);
         List<LivingEntity> found = new ArrayList<>(MAX_CANDIDATES);
         level.getEntities(EntityTypeTest.forClass(LivingEntity.class), box,
                 e -> e != this.mob && e.isAlive() && e.getType().builtInRegistryHolder().is(this.preyTag) && isWild(e)
@@ -96,7 +102,7 @@ public class PredatorHuntGoal extends Goal {
         for (int i = 0; i < dist.length; i++) {
             dist[i] = this.mob.distanceToSqr(found.get(i));
         }
-        int best = PredatorPreyRules.nearestWithin(dist, this.radius);
+        int best = PredatorPreyRules.nearestWithin(dist, this.reach);
         if (best < 0) {
             return false;
         }
@@ -127,7 +133,7 @@ public class PredatorHuntGoal extends Goal {
         if (target == null || target != this.prey || !target.isAlive()) {
             return false;
         }
-        double leash = this.radius * 1.5D;
+        double leash = this.reach * 1.5D;
         return this.mob.distanceToSqr(target) <= leash * leash
                 && !PredatorPreyRules.chaseTimedOut(this.mob.level().getGameTime(), this.chaseStart, this.maxChaseTicks);
     }

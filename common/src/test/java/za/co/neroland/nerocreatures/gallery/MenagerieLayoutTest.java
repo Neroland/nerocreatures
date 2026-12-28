@@ -40,14 +40,17 @@ class MenagerieLayoutTest {
         for (BestiaryCatalog.Entry entry : BestiaryCatalog.entries()) {
             long base = MenagerieLayout.baseSlots().stream().filter(s -> s.entity().equals(entry.id())).count();
             long poses = MenagerieLayout.BOSS_POSES.stream().filter(p -> p.boss().equals(entry.id())).count();
-            if (entry.boss()) {
+            if (entry.titan()) {
+                assertEquals(0, base, entry.id() + " is far too big for a pavilion");
+                assertTrue(MenagerieLayout.titan(entry.id()).isPresent(), entry.id() + " stands in the Titan Field");
+            } else if (entry.boss()) {
                 assertEquals(0, base, entry.id());
                 assertEquals(3, poses, entry.id() + " is posed once per phase");
             } else {
                 assertEquals(1, base, entry.id() + " has exactly one base slot");
             }
         }
-        assertEquals(34, MenagerieLayout.baseSlots().size());
+        assertEquals(37, MenagerieLayout.baseSlots().size());
         assertEquals(4, MenagerieLayout.BOSSES.size());
     }
 
@@ -61,7 +64,7 @@ class MenagerieLayoutTest {
             assertEquals(entry.radiant(), wall.contains(entry.id()), entry.id());
         }
         assertEquals(16, MenagerieLayout.alphaSlots().size());
-        assertEquals(13, MenagerieLayout.TRAIT_WALL.size());
+        assertEquals(16, MenagerieLayout.TRAIT_WALL.size());
         Map<String, Integer> modifiers = new HashMap<>();
         MenagerieLayout.alphaSlots().forEach(s -> modifiers.merge(s.alpha(), 1, Integer::sum));
         assertEquals(7, modifiers.size(), "all seven modifiers shown");
@@ -84,9 +87,9 @@ class MenagerieLayoutTest {
                 assertTrue(blocks.contains(parts[2]), "block placed: " + parts[2]);
             }
         }
-        assertEquals(35, MenagerieLayout.dropStands().size(), "35 drops on the stepped stand");
-        assertEquals(14, MenagerieLayout.GEAR.size());
-        assertEquals(12, MenagerieLayout.eggStands().size());
+        assertEquals(38, MenagerieLayout.dropStands().size(), "38 drops on the stepped stand");
+        assertEquals(15, MenagerieLayout.GEAR.size());
+        assertEquals(18, MenagerieLayout.eggStands().size());
     }
 
     // --- 2. fit ------------------------------------------------------------------------------------
@@ -96,6 +99,7 @@ class MenagerieLayoutTest {
         MenagerieLayout.Box build = MenagerieLayout.BUILD_BOX;
         assertTrue(MenagerieLayout.CLEAR_BOX.containsBox(build, 3), "Menagerie clear box has a margin of 3");
         assertTrue(MenagerieLayout.GRID_CLEAR_BOX.containsBox(MenagerieLayout.GRID_BUILD_BOX, 3), "grid margin 3");
+        assertTrue(MenagerieLayout.WING_CLEAR_BOX.containsBox(MenagerieLayout.WING_BUILD_BOX, 3), "wing margin 3");
         Map<String, String> used = new HashMap<>();
         for (MenagerieLayout.Slot s : MenagerieLayout.SLOTS) {
             put(used, s.x(), 6, s.z(), "exhibit " + s.suffix());
@@ -104,8 +108,8 @@ class MenagerieLayoutTest {
             if (!s.isAlpha()) {
                 put(used, s.plateX(), 1, s.plateZ(), "plate " + s.suffix());
             }
-            assertTrue(build.contains(s.x() - 2, 0, s.z()) && build.contains(s.x() + 2, 10, s.z()), s.suffix());
-            assertTrue(build.contains((int) Math.floor(s.entityX()), (int) (1 + s.hover() + 3), s.z()),
+            assertTrue(built(s.x() - 2, 0, s.z()) && built(s.x() + 2, 10, s.z()), s.suffix());
+            assertTrue(built((int) Math.floor(s.entityX()), (int) (1 + s.hover() + 3), s.z()),
                     s.suffix() + " stands inside the box");
         }
         for (MenagerieLayout.BossPose p : MenagerieLayout.BOSS_POSES) {
@@ -133,9 +137,47 @@ class MenagerieLayoutTest {
             assertTrue(m.yard().containsXZ(m.entityX(), m.entityZ()), m.suffix() + " stands in its yard");
         }
         for (MenagerieLayout.Label label : MenagerieLayout.labels()) {
-            assertTrue(build.contains(label.x(), 7, label.z()), label.key());
+            assertTrue(built(label.x(), 7, label.z()), label.key());
         }
         put(used, MenagerieLayout.CRUST_PLATE_X, 1, MenagerieLayout.CRUST_PLATE_Z, "crust plate");
+        MenagerieLayout.Box wing = MenagerieLayout.WING_BUILD_BOX;
+        for (MenagerieLayout.TitanPose t : MenagerieLayout.TITANS) {
+            put(used, t.plateX(), 1, t.plateZ(), "plate " + t.entity());
+            put(used, t.signX(), 1, t.signZ(), "sign " + t.entity());
+            double[] size = MenagerieLayout.size(t.entity());
+            double half = size[0] / 2;
+            assertTrue(wing.containsBox(t.pad(), 0), t.entity() + " has its pad in the wing");
+            assertTrue(t.pad().containsXZ(t.x() - half, t.z() - half) && t.pad().containsXZ(t.x() + half, t.z() + half),
+                    t.entity() + " stands on its pad");
+            assertTrue(1 + t.hover() + size[1] <= wing.maxY(), t.entity() + " fits under the top");
+            for (MenagerieLayout.TitanPose other : MenagerieLayout.TITANS) {
+                assertTrue(other == t || other.pad().minX() > t.pad().maxX() || other.pad().maxX() < t.pad().minX()
+                        || other.pad().minZ() > t.pad().maxZ() || other.pad().maxZ() < t.pad().minZ(),
+                        t.entity() + " and " + other.entity() + " have a pad each");
+            }
+        }
+        for (MenagerieLayout.TitanItem st : MenagerieLayout.TITAN_ITEMS) {
+            MenagerieLayout.TitanPose t = MenagerieLayout.titan(st.titan()).orElseThrow();
+            put(used, st.x(), 2, st.z(), "stand " + st.item());
+            put(used, st.x() + t.faceX(), 1, st.z() + t.faceZ(), "sign " + st.item());
+            assertTrue(wing.contains(st.x(), 2, st.z()), st.item());
+        }
+        MenagerieLayout.Bay wild = MenagerieLayout.bay("wild").orElseThrow();
+        for (MenagerieLayout.WildAnimal a : MenagerieLayout.WILD) {
+            assertTrue(a.x() > wild.minX() + 1 && a.x() < wild.maxX() && a.depth() >= 2 && a.depth() <= 10, a.suffix());
+        }
+        MenagerieLayout.Box house = MenagerieLayout.GLASS_HOUSE;
+        for (MenagerieLayout.Slot s : MenagerieLayout.baseSlots()) {
+            if (s.bay().equals("conservatory")) {
+                assertTrue(house.containsXZ(s.entityX() - 1, s.entityZ() - 1)
+                        && house.containsXZ(s.entityX() + 1, s.entityZ() + 1), s.suffix() + " lives in the glass house");
+            }
+        }
+    }
+
+    /** Whether the block is in the ground a build writes: the main scene or the east wing. */
+    private static boolean built(int x, int y, int z) {
+        return MenagerieLayout.BUILD_BOX.contains(x, y, z) || MenagerieLayout.WING_BUILD_BOX.contains(x, y, z);
     }
 
     private static void put(Map<String, String> used, int x, int y, int z, String what) {
@@ -152,9 +194,9 @@ class MenagerieLayoutTest {
         for (int[] p : MenagerieLayout.plates()) {
             plates.add(p[0] + "," + p[1]);
         }
-        assertEquals(34 + 12 + 1, plates.size(), "47 plates");
+        assertEquals(37 + 12 + 3 + 1, plates.size(), "53 plates");
         MenagerieLayout.Box box = MenagerieLayout.BUILD_BOX;
-        for (int x = box.minX(); x <= box.maxX(); x++) {
+        for (int x = box.minX(); x <= MenagerieLayout.WING_BUILD_BOX.maxX(); x++) {
             for (int z = box.minZ(); z <= box.maxZ(); z++) {
                 Optional<String> slot = MenagerieLayout.plateAt(x, 1, z);
                 assertEquals(plates.contains(x + "," + z), slot.isPresent(), x + "," + z);
@@ -174,12 +216,12 @@ class MenagerieLayoutTest {
 
     @Test
     void everyTourStopIsOnStreetOrPlazaFloorInsideTheBox() {
-        assertEquals(25, MenagerieLayout.TOUR.size());
+        assertEquals(30, MenagerieLayout.TOUR.size());
         for (int i = 0; i < MenagerieLayout.TOUR.size(); i++) {
             MenagerieLayout.TourStop stop = MenagerieLayout.TOUR.get(i);
             assertEquals(i + 1, stop.n());
             assertTrue(MenagerieLayout.isStreet(stop.x(), stop.z()), stop.id());
-            assertTrue(MenagerieLayout.BUILD_BOX.contains(stop.x(), 1, stop.z()), stop.id());
+            assertTrue(built(stop.x(), 1, stop.z()), stop.id());
         }
     }
 
@@ -187,13 +229,13 @@ class MenagerieLayoutTest {
 
     @Test
     void budgetWithinCaps() {
-        assertEquals(82, MenagerieLayout.menagerieMobs());
-        assertEquals(124, MenagerieLayout.menagerieItemStands());
-        assertEquals(23, MenagerieLayout.labels().size());
-        assertEquals(230, MenagerieLayout.menagerieEntities());
+        assertEquals(95, MenagerieLayout.menagerieMobs());
+        assertEquals(143, MenagerieLayout.menagerieItemStands());
+        assertEquals(28, MenagerieLayout.labels().size());
+        assertEquals(267, MenagerieLayout.menagerieEntities());
         assertTrue(MenagerieLayout.menagerieMobs() <= MenagerieLayout.MAX_MOBS);
         assertTrue(MenagerieLayout.menagerieEntities() <= MenagerieLayout.MAX_ENTITIES);
-        assertEquals(67, MenagerieLayout.gridMobs());
+        assertEquals(73, MenagerieLayout.gridMobs());
         assertTrue(MenagerieLayout.gridMobs() <= MenagerieLayout.MAX_MOBS);
         assertEquals(4, MenagerieLayout.MAX_RUNNING_DEMOS);
     }
@@ -254,7 +296,7 @@ class MenagerieLayoutTest {
         for (MenagerieLayout.BossPose p : MenagerieLayout.BOSS_POSES) {
             assertTrue(MenagerieLayout.demo(p.suffix()).isPresent(), p.suffix());
         }
-        assertEquals(47, MenagerieLayout.DEMOS.size());
+        assertEquals(53, MenagerieLayout.DEMOS.size());
         for (MenagerieLayout.Demo demo : MenagerieLayout.DEMOS) {
             assertTrue(demo.shoot() < demo.ticks(), demo.slot());
             MenagerieLayout.Box box = MenagerieLayout.slotBox(demo.slot()).orElseThrow();
@@ -283,15 +325,15 @@ class MenagerieLayoutTest {
     // --- shots -------------------------------------------------------------------------------------
 
     @Test
-    void harnessShotListIs160NamedShots() {
+    void harnessShotListIs181NamedShots() {
         List<MenagerieShots.Shot> shots = MenagerieShots.menagerie();
-        assertEquals(160, shots.size());
+        assertEquals(181, shots.size());
         Set<String> names = new HashSet<>();
         shots.forEach(s -> assertTrue(names.add(s.name()), "unique " + s.name()));
         Map<String, Integer> perSet = new HashMap<>();
         shots.forEach(s -> perSet.merge(s.set(), 1, Integer::sum));
-        assertEquals(Map.of("overview", 3, "pavilions", 11, "creatures", 38, "abilities", 46, "alphas", 16,
-                "radiant", 14, "bosses", 16, "rows", 16), perSet);
+        assertEquals(Map.of("overview", 3, "pavilions", 13, "creatures", 41, "abilities", 52, "alphas", 16,
+                "radiant", 17, "bosses", 16, "rows", 18, "titans", 5), perSet);
         assertTrue(names.contains("gallery_overview"), "the published lead image keeps its name");
         for (MenagerieShots.Shot s : shots) {
             if (s.set().equals("abilities")) {
@@ -299,6 +341,7 @@ class MenagerieLayoutTest {
                 assertTrue(s.pre().get(0).startsWith("nerocreatures gallery demo "), s.name());
             }
             assertTrue(MenagerieLayout.CLEAR_BOX.containsXZ(s.cam()[0], s.cam()[2])
+                    || MenagerieLayout.WING_CLEAR_BOX.containsXZ(s.cam()[0], s.cam()[2])
                     || s.set().equals("overview"), s.name() + " camera inside the gallery");
         }
         assertEquals(9, MenagerieShots.grid().size());

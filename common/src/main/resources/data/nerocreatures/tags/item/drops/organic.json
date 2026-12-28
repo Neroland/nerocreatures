@@ -52,6 +52,14 @@
     {
       "id": "nerocreatures:sovereign_seed",
       "required": false
+    },
+    {
+      "id": "nerocreatures:opal_plume",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:cloud_fleece",
+      "required": false
     }
   ]
 }

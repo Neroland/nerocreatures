@@ -4,11 +4,14 @@
 
 ![The Cinder Tyrant, a towering lava boss from NeroCreatures](https://raw.githubusercontent.com/Neroland/nerocreatures/main/art/gallery/nerocreatures_gallery_01_cinder_tyrant_close.png)
 
-NeroCreatures is a Minecraft alien mobs and bosses mod with 38 creatures. Some hunt you, some carry your bags, and some just need a snack before they become your best friend.
+NeroCreatures is a Minecraft alien mobs and bosses mod with 44 creatures. Some hunt you, some carry your bags, and some just need a snack before they become your best friend.
 
 ## Why you'll want it
 
 - 🔥 **Face four bosses.** Each fight has three phases. Build an Apex Altar, craft a sigil and call the fight when your group is ready. Everyone who joins in gets a base share of the reward, and the biggest hitters get more.
+- 🏔️ **Hunt titans together.** A walking hill, a tower on stilts and a flying giant with sails roam the land, one in each world. Sound a Hunt Horn to call everyone nearby, break the glowing weak points and share the spoils.
+- 🪺 **Walk into a living world.** Creatures build nests and guard them, herds travel between grazing grounds, and an area you hunt too hard goes quiet until it recovers.
+- 🌿 **Build a conservatory.** Make a glass house comfortable enough and your animals may lay a rare egg. Three species hatch nowhere else.
 - 🐾 **Pets with real jobs.** A Slag Beetle smelts raw ore you throw to it, a Strata Hound sniffs out the ore you show it, a Magnet Crab pulls in dropped items and a Lumen Moth lights your way.
 - 🦅 **Ride something strange.** Bound over dunes on a Dune Loper, or take a Void Manta gliding, blinking and, in low gravity, truly flying. Add a chest for saddlebags.
 - 🧬 **Breed your favourites.** Tameable creatures pass traits on to their young, and a rare Radiant look can turn up along the way.
@@ -17,6 +20,8 @@ NeroCreatures is a Minecraft alien mobs and bosses mod with 38 creatures. Some h
 - ⚔️ **Hunt for gear.** Turn drops into Graviton Boots, a Blink Charm, a Mirror Shield or greaves that let you walk on lava. Watch for alphas: they are bigger and drop something extra.
 
 ![A Drift Leviathan, a sky giant you can stand on, passing overhead](https://raw.githubusercontent.com/Neroland/nerocreatures/main/art/gallery/nerocreatures_gallery_05_drift_leviathan.png)
+
+![Three titans: a mossy giant with crystals on its back, a tower on long legs and a flying giant with sails](https://raw.githubusercontent.com/Neroland/nerocreatures/main/art/gallery/nerocreatures_gallery_10_titan_field.png)
 
 ## Your first hour
 
@@ -40,7 +45,7 @@ All of these are optional.
 
 - **Minecraft 1.20 to 26.4.1** on NeoForge (1.20.2 and later), Forge (every version except 1.20.5) and Fabric.
 - **Requires [Neroland Core](https://www.curseforge.com/minecraft/mc-mods/neroland-core)**, plus Fabric API on Fabric.
-- **Without a planet mod** three creatures live in the Overworld: the Lumen Moth, the Lode Tortoise and the Static Swarm. For the full set, play with Nerospace.
+- **Without a planet mod** the Lumen Moth, the Lode Tortoise, the Static Swarm and all three titans live in the Overworld. For the full set, play with Nerospace.
 - **Servers:** pets, mounts, drones, eggs and spawns all have limits you can change in the config.
 - **See everything:** operators in creative can run `/nerocreatures gallery`.
 - **Modpacks:** allowed and encouraged, no need to ask. Use the official files and credit *NeroCreatures by Neroland* with links to this page and the [GitHub repository](https://github.com/Neroland/nerocreatures). Full terms: [LICENSE](https://github.com/Neroland/nerocreatures/blob/main/LICENSE).
@@ -56,7 +61,7 @@ All of these are optional.
 
 ## Privacy
 
-Crash reports are on by default and contain the error, version numbers, your list of other mods, this mod's settings, recent mod actions and anonymous performance data, sent to Sentry in the EU. They never contain your name, IP address, player ID or world data. To turn them off, set `telemetryEnabled=false` in `config/nerocreatures.properties`. Your server stores your player ID with the creatures you own, damage in summoned boss fights until they end, and Bestiary progress. `/neroland data eraseme` removes it. Full details: [PRIVACY.md](https://github.com/Neroland/nerocreatures/blob/main/PRIVACY.md).
+Crash reports are on by default and contain the error, version numbers, your list of other mods, this mod's settings, recent mod actions and anonymous performance data, sent to Sentry in the EU. They never contain your name, IP address, player ID or world data. To turn them off, set `telemetryEnabled=false` in `config/nerocreatures.properties`. Your server stores your player ID with the creatures you own, damage in summoned boss fights and called titan hunts until they end, and Bestiary progress. `/neroland data eraseme` removes it. Full details: [PRIVACY.md](https://github.com/Neroland/nerocreatures/blob/main/PRIVACY.md).
 
 ---
 
