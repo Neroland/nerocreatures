@@ -1114,6 +1114,7 @@
   "item.nerocreatures.wild_nest": "Wild Nest",
   "message.nerocreatures.wild_nest.decoration": "An empty nest. Sneak and use it with an empty hand to change how it looks.",
   "message.nerocreatures.wild_nest.empty": "%s nest. There are no eggs in it right now.",
+  "message.nerocreatures.wild_nest.protected": "This ground is protected. You may not take eggs here.",
   "message.nerocreatures.wild_nest.taken": "You took one: %s. The nest is not happy about it!",
   "message.nerocreatures.wild_nest.rare": "A rare find: %s! The nest is not happy about it!",
   "message.nerocreatures.territory.defended": "%s territory. Do not stay long.",

@@ -474,7 +474,8 @@ public final class Titans {
 
     // --- small things --------------------------------------------------------------------
 
-    private static boolean isBody(ServerLevel level, TitanEntity body) {
+    /** Whether the book knows {@code body} as this world's titan. */
+    public static boolean isBody(ServerLevel level, TitanEntity body) {
         return TitanState.get(level.getServer()).ledger().body(world(level)).filter(body.getUUID()::equals).isPresent();
     }
 

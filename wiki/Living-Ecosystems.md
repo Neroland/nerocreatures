@@ -41,7 +41,7 @@ minutes, until it has three residents (four once it is four days old).
 | Xertz Forager | crystal | no |
 | Magnet Crab | crystal | yes |
 
-**Taking an egg.** Use the nest with an empty hand. You get one egg with traits of its own, or, from a
+**Taking an egg.** Use the nest with an empty hand. On protected ground only people allowed there can. You get one egg with traits of its own, or, from a
 creature that has no egg item, one of its drops. Now and then it is a rare egg instead. The residents
 see it, and those that fight come after you.
 

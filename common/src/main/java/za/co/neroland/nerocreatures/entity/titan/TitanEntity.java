@@ -554,7 +554,7 @@ public abstract class TitanEntity extends NeroCreatureEntity {
         if (!this.isAlive() || !BossDamageRules.accepts(playerBehind(source), false)) {
             return false;
         }
-        int hunters = Math.max(Titans.hunters(level), this.foes.size());
+        int hunters = Math.max(Titans.hunters(level), this.playersAgainst(level));
         float worth = amount / TitanRules.toughness(hunters);
         int point = index < HULL ? index : this.aimedAt(source);
         if (point < 0 || this.isBroken(point)) {
@@ -603,6 +603,17 @@ public abstract class TitanEntity extends NeroCreatureEntity {
             }
         }
         return true;
+    }
+
+    /** How many players it is angry with. Their pets are no hunters of their own. */
+    private int playersAgainst(ServerLevel level) {
+        int players = 0;
+        for (UUID id : this.foes.keySet()) {
+            if (level.getPlayerByUUID(id) != null) {
+                players++;
+            }
+        }
+        return players;
     }
 
     private void provoke(ServerLevel level, @Nullable Entity attacker) {
@@ -755,6 +766,13 @@ public abstract class TitanEntity extends NeroCreatureEntity {
     @Override
     public void tick() {
         super.tick();
+        // A chunk that goes out of sight keeps an entity it does not save and wakes it later. By then the titan
+        // lives on in the book or in another body, and this one must not become a second titan.
+        if (this.tickCount > 1 && this.level() instanceof ServerLevel server && this.isAlive()
+                && !GalleryDisplays.isDisplay(this) && !Titans.isBody(server, this)) {
+            this.discard();
+            return;
+        }
         if (this.level().isClientSide()) {
             double dx = this.getX() - this.xo;
             double dz = this.getZ() - this.zo;

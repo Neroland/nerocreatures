@@ -12,6 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -47,6 +48,7 @@ import za.co.neroland.nerocreatures.ecosystem.WildNests;
 import za.co.neroland.nerocreatures.progression.CreatureMilestones;
 import za.co.neroland.nerocreatures.registry.ModSounds;
 import za.co.neroland.nerocreatures.spawn.CreatureCensus;
+import za.co.neroland.nerolandcore.protection.ClaimChecks;
 
 /**
  * The living half of a {@link WildNestBlock}: whose nest it is, since when, and how far the next young one is.
@@ -222,6 +224,10 @@ public class WildNestBlockEntity extends HabitatBlockEntity {
         int eggs = state.getValue(WildNestBlock.EGGS);
         if (eggs <= 0) {
             HabitatBlock.tell(player, Component.translatable("message.nerocreatures.wild_nest.empty", this.creature()));
+            return;
+        }
+        if (player instanceof ServerPlayer visitor && !ClaimChecks.mayInteract(visitor, level, pos)) {
+            HabitatBlock.tell(player, Component.translatable("message.nerocreatures.wild_nest.protected"));
             return;
         }
         setEggs(level, pos, state, eggs - 1);

@@ -69,7 +69,7 @@ ones. That is when a sword reaches its weak points. Arrows reach them any time.
 
 A Skyrafter with all four sails torn comes down and does not fly again in that fight.
 
-- **More hunters make it tougher**, but always by less than they add. The count stops at eight.
+- **More hunters make it tougher**, but always by less than they add; pets do not count as hunters. The count stops at eight.
 - It only goes for those who fight it. People, pets and villagers who just watch are not hurt.
 - Left alone for a minute it starts to heal, about 4% of its health a minute. Broken parts grow back ten
   minutes after the last hit, but not during a hunt.
