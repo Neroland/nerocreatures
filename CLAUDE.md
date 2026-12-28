@@ -341,7 +341,7 @@
   **additive** — it never overwrites an existing file, so painted or hand-drawn art survives reruns.
 - Block textures are drawn by `tools/art/paint/blocks.py` and finished by `tools/neroland_style.py` (`save_block`;
   both have `--check` and need Pillow; the style file is the same in every Neroland mod). The style keeps every pixel's
-  colour and only changes shading; natural blocks are skipped by name. Never run a hue change over a block.
+  colour and only changes shading; natural blocks are skipped by name. The one colour it changes is a machine light: a cyan light takes the mod's colour (lime green here), by the rules and name lists in the file. Never run any other hue change over a block.
 - Sounds are **mapped to vanilla `SoundEvents`**, not shipped. Note 26.x moved the wolf set behind
   the per-variant wolf sound registry, so `SoundEvents.WOLF_*` no longer resolves.
 - Loader entry points: `NeroCreaturesFabric` (+ `NeroCreaturesFabricClient`), `NeroCreaturesForge`,
