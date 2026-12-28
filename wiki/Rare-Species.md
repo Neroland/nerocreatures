@@ -3,6 +3,8 @@
 Three species never spawn in the wild. They hatch from **rare eggs**, and only a good
 [Conservatory](Conservatory.md) gets you one.
 
+![A Glimmer Hare, an Opal Strutter and a Nimbus Calf](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/rare_species.png)
+
 ## How to get one
 
 1. Build a conservatory with a comfort of **70** or more.

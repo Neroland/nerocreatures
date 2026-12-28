@@ -5,11 +5,15 @@ put a **Conservatory Heart** in it, and make the animals inside comfortable. The
 faster, traits come out better, and in a really good one a pair may lay the egg of a
 [rare species](Rare-Species.md) that lives nowhere else.
 
+![A conservatory of glass and wood seen from outside](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/conservatory.png)
+
 ## The Conservatory Heart
 
 Craft it from three glass, two amethyst shards, one Lumen Dust, two copper ingots and one moss block. Place it
 anywhere inside the room and use it: it measures the room and shows you what it found. It lights up while the room
 counts.
+
+![Inside a conservatory, with plants, water and three rare animals](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/conservatory_inside.png)
 
 ## What counts as a room
 
@@ -42,6 +46,8 @@ Comfort runs from 0 to 100 and is made of six parts. The heart's screen shows ev
 Night does not lower the light. Flowers, crops, saplings, leaves, vines, mushrooms and water plants all count as
 plants (block tag `nerocreatures:conservatory_plants`). Up to 24 pets, mounts and livestock of this mod count as
 residents.
+
+![The screen of a Conservatory Heart, with the six parts of the comfort](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/conservatory_screen.png)
 
 ## What comfort does
 

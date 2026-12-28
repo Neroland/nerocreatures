@@ -35,6 +35,8 @@ public final class MenagerieLayout {
     public static final String ANCHOR_TAG = "nerocreatures_gallery_anchor";
     public static final String LAYOUT_MENAGERIE_TAG = "nerocreatures_gallery_layout_menagerie";
     public static final String LAYOUT_GRID_TAG = "nerocreatures_gallery_layout_grid";
+    /** On the anchor of a Menagerie that has the east wing, so clearing an older one leaves that ground alone. */
+    public static final String WING_TAG = "nerocreatures_gallery_layout_wing";
     /** Rideable paddock mounts. */
     public static final String PADDOCK_TAG = "nerocreatures_gallery_paddock";
 
@@ -59,21 +61,24 @@ public final class MenagerieLayout {
 
     public static final Box BUILD_BOX = new Box(-55, 55, -52, 52, 0, 15);
     public static final Box CLEAR_BOX = new Box(-58, 58, -55, 55, 0, 20);
+    /** The east wing: the conservatory, the wild and the Titan Field. */
+    public static final Box WING_BUILD_BOX = new Box(56, 106, -28, 28, 0, 22);
+    public static final Box WING_CLEAR_BOX = new Box(53, 109, -31, 31, 0, 26);
     public static final Box GRID_BUILD_BOX = new Box(-27, 53, -34, 40, 0, 8);
     public static final Box GRID_CLEAR_BOX = new Box(-30, 56, -37, 43, 0, 12);
     /** A 0.4.x scene with no anchor: the old constants, around the invoker. */
     public static final Box LEGACY_CLEAR_BOX = new Box(-40, 58, -44, 36, 0, 16);
 
     /** {@code gallery} refuses to build with another anchor this close. */
-    public static final int NO_STACK_RADIUS = 160;
+    public static final int NO_STACK_RADIUS = 200;
     /** Tour, demos, plates, the paddock and {@code clear} look this far for an anchor. */
-    public static final int ANCHOR_RADIUS = 96;
+    public static final int ANCHOR_RADIUS = 128;
 
     // --- budget ----------------------------------------------------------------------------------
 
     public static final int MAX_MOBS = 96;
-    public static final int MAX_ENTITIES = 260;
-    public static final int MAX_BLOCKS = 30_000;
+    public static final int MAX_ENTITIES = 280;
+    public static final int MAX_BLOCKS = 38_000;
     public static final int MAX_RUNNING_DEMOS = 4;
 
     // --- rows and bays ---------------------------------------------------------------------------
@@ -152,7 +157,9 @@ public final class MenagerieLayout {
             new Bay("hatchery", Row.B, 40, 54, "utility"),
             new Bay("deep_space", Row.E, -34, -5, "deep_space"),
             new Bay("blocks", Row.E, -54, -35, "utility"),
-            new Bay("traits", Row.E, 5, 54, "traits"));
+            new Bay("traits", Row.E, 5, 54, "traits"),
+            new Bay("conservatory", Row.C, 57, 71, "greenxertz"),
+            new Bay("wild", Row.D, 57, 71, "mars"));
 
     public static Optional<Bay> bay(String id) {
         for (Bay bay : BAYS) {
@@ -250,9 +257,9 @@ public final class MenagerieLayout {
             s("greenxertz", "bloom_host_alpha", "bloom_host", "swift", 22, 22.5, 0),
             s("greenxertz", "mossback", "mossback", "", 27, 27.5, 0),
             s("greenxertz", "drift_leviathan", "drift_leviathan", "", 42, 42.5, 4.0),
-            s("greenxertz", "glimmer_hare", "glimmer_hare", "", 32, 32.5, 0),
-            s("greenxertz", "opal_strutter", "opal_strutter", "", 47, 47.5, 0),
-            s("greenxertz", "nimbus_calf", "nimbus_calf", "", 52, 52.5, 0),
+            s("conservatory", "glimmer_hare", "glimmer_hare", "", 59, 59.5, 0),
+            s("conservatory", "opal_strutter", "opal_strutter", "", 64, 64.5, 0),
+            s("conservatory", "nimbus_calf", "nimbus_calf", "", 69, 69.5, 0),
             s("nyxara", "crystal_golem", "crystal_golem", "", -7, -6.5, 0),
             s("nyxara", "prism_stag", "prism_stag", "", -12, -11.5, 0),
             s("nyxara", "shardback", "shardback", "", -17, -16.5, 0),
@@ -376,6 +383,89 @@ public final class MenagerieLayout {
         }
         return Optional.empty();
     }
+
+    // --- titan field -------------------------------------------------------------------------------
+
+    /**
+     * One posed titan on its own pad. {@code yaw} is the way it faces: the street.
+     *
+     * @param entity     entity path, also the slot tag suffix, demo and shot id
+     * @param brokenMask the weak points shown broken
+     * @param pad        the ground it stands on
+     */
+    public record TitanPose(String entity, int x, int z, double hover, float yaw, int plateX, int plateZ,
+            int brokenMask, Box pad) {
+
+        /** The unit step it faces along x. */
+        public int faceX() {
+            return this.yaw == 90.0F ? -1 : 0;
+        }
+
+        /** The unit step it faces along z. */
+        public int faceZ() {
+            return this.yaw == 0.0F ? 1 : this.yaw == 180.0F ? -1 : 0;
+        }
+
+        /** The sign stands next to the plate, on the reader's right. */
+        public int signX() {
+            return this.plateX + Math.abs(this.faceZ());
+        }
+
+        public int signZ() {
+            return this.plateZ + Math.abs(this.faceX());
+        }
+
+        /** Standing-sign rotation that faces the reader. */
+        public int signRotation() {
+            return this.yaw == 0.0F ? 0 : this.yaw == 90.0F ? 4 : 8;
+        }
+    }
+
+    public static final List<TitanPose> TITANS = List.of(
+            new TitanPose("mountainback", 83, -17, 0, 0.0F, 83, -5, 0, new Box(73, 93, -28, -4, 0, 12)),
+            new TitanPose("skyrafter", 83, 17, 5, 180.0F, 83, 5, 0, new Box(73, 93, 4, 28, 0, 20)),
+            new TitanPose("stiltstrider", 100, 0, 0, 90.0F, 93, 0, 0b0010, new Box(95, 105, -10, 10, 0, 20)));
+
+    public static Optional<TitanPose> titan(String entity) {
+        for (TitanPose pose : TITANS) {
+            if (pose.entity().equals(entity)) {
+                return Optional.of(pose);
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** What the hunt gives: a stand on a block beside the titan it comes from, with a sign on the block. */
+    public record TitanItem(String item, String titan, int x, int z) {
+    }
+
+    public static final List<TitanItem> TITAN_ITEMS = List.of(
+            new TitanItem("titan_plate", "mountainback", 78, -5),
+            new TitanItem("titan_harness", "mountainback", 88, -5),
+            new TitanItem("sky_sail", "skyrafter", 78, 5),
+            new TitanItem("titan_glider", "skyrafter", 88, 5),
+            new TitanItem("hunt_horn", "stiltstrider", 95, -5),
+            new TitanItem("titan_sinew", "stiltstrider", 95, 5));
+
+    // --- the wild ----------------------------------------------------------------------------------
+
+    /** An animal of the wild scene. */
+    public record WildAnimal(String suffix, String entity, double x, int depth, float yaw) {
+    }
+
+    /** A Dune Loper herd on the move, and a Strata Hound at its nest. */
+    public static final List<WildAnimal> WILD = List.of(
+            new WildAnimal("wild_herd_a", "dune_loper", 58.8, 5, 90.0F),
+            new WildAnimal("wild_herd_b", "dune_loper", 61.6, 7, 80.0F),
+            new WildAnimal("wild_herd_c", "dune_loper", 64.2, 5, 95.0F),
+            new WildAnimal("wild_guard", "strata_hound", 67.4, 5, 180.0F));
+    public static final int WILD_NEST_X = 69;
+    public static final int WILD_NEST_DEPTH = 6;
+
+    /** The glass house of the conservatory bay: its walls, from the front glass to the back glass. */
+    public static final Box GLASS_HOUSE = new Box(57, 71, -14, -6, 1, 6);
+    public static final int HOUSE_DOOR_X = 62;
+    public static final int HEART_X = 66;
 
     // --- trait wall ------------------------------------------------------------------------------
 
@@ -582,6 +672,9 @@ public final class MenagerieLayout {
         for (int i = 0; i < BOSSES.size(); i++) {
             out.add(new Label("entity.nerocreatures." + BOSSES.get(i), ALCOVE_S[i] + 11, -35));
         }
+        for (TitanPose pose : TITANS) {
+            out.add(new Label("entity.nerocreatures." + pose.entity(), pose.plateX(), pose.plateZ()));
+        }
         out.add(new Label("gallery.nerocreatures.bay.paddock", -28, 35));
         out.add(new Label("gallery.nerocreatures.bay.paddock", 28, 35));
         out.add(new Label("gallery.nerocreatures.bay.menagerie", 0, 0));
@@ -611,6 +704,11 @@ public final class MenagerieLayout {
                 return Optional.of(pose.suffix());
             }
         }
+        for (TitanPose pose : TITANS) {
+            if (pose.plateX() == dx && pose.plateZ() == dz) {
+                return Optional.of(pose.entity());
+            }
+        }
         if (dx == CRUST_PLATE_X && dz == CRUST_PLATE_Z) {
             return Optional.of(CRUST);
         }
@@ -624,6 +722,10 @@ public final class MenagerieLayout {
             return slot.get().isAlpha() ? Optional.empty()
                     : Optional.of(new int[] {slot.get().plateX(), slot.get().plateZ()});
         }
+        Optional<TitanPose> titan = titan(suffix);
+        if (titan.isPresent()) {
+            return Optional.of(new int[] {titan.get().plateX(), titan.get().plateZ()});
+        }
         return bossPose(suffix).map(pose -> new int[] {pose.plateX(), pose.plateZ()});
     }
 
@@ -634,6 +736,9 @@ public final class MenagerieLayout {
             out.add(new int[] {slot.plateX(), slot.plateZ()});
         }
         for (BossPose pose : BOSS_POSES) {
+            out.add(new int[] {pose.plateX(), pose.plateZ()});
+        }
+        for (TitanPose pose : TITANS) {
             out.add(new int[] {pose.plateX(), pose.plateZ()});
         }
         out.add(new int[] {CRUST_PLATE_X, CRUST_PLATE_Z});
@@ -657,6 +762,10 @@ public final class MenagerieLayout {
         if (pose.isPresent()) {
             int x = pose.get().x();
             return Optional.of(new Box(x - 4, x + 3, -52, -35, 0, 12));
+        }
+        Optional<TitanPose> titan = titan(suffix);
+        if (titan.isPresent()) {
+            return Optional.of(titan.get().pad());
         }
         if (CRUST.equals(suffix)) {
             return Optional.of(new Box(-37, -35, 22, 27, 0, 4));
@@ -729,6 +838,9 @@ public final class MenagerieLayout {
             new Demo("facet_colossus_p1", "ability", 80, 40, "prism_glint", "facet_colossus.rotate"),
             new Demo("facet_colossus_p2", "ability_2", 60, 30, "prism_glint", "facet_colossus.summon"),
             new Demo("facet_colossus_p3", "ability", 80, 40, "prism_glint", "facet_colossus.beam"),
+            new Demo("mountainback", "ability", 64, 24, "prism_glint", "mountainback.ambient"),
+            new Demo("skyrafter", "ability", 64, 28, "minecraft:cloud", "skyrafter.gust"),
+            new Demo("stiltstrider", "ability", 64, 24, "dust_swirl", "stiltstrider.sweep"),
             new Demo(CRUST, "", 100, 30, "", ""));
 
     public static Optional<Demo> demo(String slot) {
@@ -798,7 +910,12 @@ public final class MenagerieLayout {
             new TourStop(22, "traits", 30, 30, 180),
             new TourStop(23, "paddock_loper", -28, 32, 0),
             new TourStop(24, "paddock_manta", 28, 32, 0),
-            new TourStop(25, "end", 0, 0, 0));
+            new TourStop(25, "conservatory", 64, -1, 180),
+            new TourStop(26, "wild", 64, 1, 0),
+            new TourStop(27, "mountainback", 83, 2, 180),
+            new TourStop(28, "skyrafter", 83, -2, 0),
+            new TourStop(29, "stiltstrider", 80, 0, -90),
+            new TourStop(30, "end", 0, 0, 0));
 
     /** Whether an offset is street, concourse or plaza floor. */
     public static boolean isStreet(int x, int z) {
@@ -806,7 +923,8 @@ public final class MenagerieLayout {
         boolean central = z >= -3 && z <= 3;
         boolean south = z >= 28 && z <= 34;
         boolean concourse = x >= -4 && x <= 4 && z >= -34 && z <= 34;
-        return (north || central || south || concourse) && x >= -55 && x <= 55;
+        boolean wing = central && x > 55 && x <= 94;
+        return wing || (north || central || south || concourse) && x >= -55 && x <= 55;
     }
 
     // --- grid ------------------------------------------------------------------------------------
@@ -909,6 +1027,9 @@ public final class MenagerieLayout {
             case "rime_matriarch" -> new double[] {1.8, 4.2};
             case "bloom_sovereign" -> new double[] {3.0, 4.5};
             case "facet_colossus" -> new double[] {2.8, 4.4};
+            case "mountainback" -> new double[] {9.0, 9.0};
+            case "skyrafter" -> new double[] {10.0, 7.0};
+            case "stiltstrider" -> new double[] {5.0, 14.0};
             default -> new double[] {1.0, 1.0};
         };
     }
@@ -918,13 +1039,14 @@ public final class MenagerieLayout {
     /** Mob displays the Menagerie places. */
     public static int menagerieMobs() {
         return SLOTS.size() + 1 /* sporeling */ + TRAIT_WALL.size() + BOSS_POSES.size() + POD_SUFFIXES.size()
-                + PADDOCK.size();
+                + PADDOCK.size() + TITANS.size() + WILD.size();
     }
 
     /** Item stands the Menagerie places (gear and the kiosk scanner included). */
     public static int menagerieItemStands() {
         return baseSlots().size() /* spawn eggs */ + alphaSlots().size() /* alpha drops */ + dropStands().size()
-                + GEAR.size() + eggStands().size() + bossStands().size() + 1 /* kiosk */;
+                + GEAR.size() + eggStands().size() + bossStands().size() + 1 /* kiosk */
+                + TITAN_ITEMS.size();
     }
 
     public static int menagerieEntities() {
@@ -954,6 +1076,9 @@ public final class MenagerieLayout {
             out.add(st.item());
         }
         out.add(KIOSK_SCANNER.item());
+        for (TitanItem st : TITAN_ITEMS) {
+            out.add(st.item());
+        }
         out.add("apex_trophy");
         out.addAll(HABITAT_BLOCKS);
         out.add("wild_nest");
@@ -1001,6 +1126,9 @@ public final class MenagerieLayout {
             out.add(slot.entity());
         }
         out.addAll(BOSSES);
+        for (TitanPose pose : TITANS) {
+            out.add(pose.entity());
+        }
         return Collections.unmodifiableSet(out);
     }
 }

@@ -55,6 +55,8 @@ nest and 64 from the world spawn, never on claimed land, never close to things p
 never where players have lived for a long time. There are at most 24 in a dimension. A creature that is
 not allowed to change the world (`mobGriefing`) builds none.
 
+![Two Lunar Stalkers guarding their wild nest](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/wild_nest.png)
+
 ## Territories
 
 The ground within **28 blocks** of a nest belongs to its residents. A line above your hotbar tells you
@@ -72,6 +74,8 @@ Gentle creatures defend nothing. In creative and on Peaceful nobody attacks you.
 Herds of grazers walk a round of three to five grazing grounds and rest about four minutes at each. They keep
 going while nobody is near. Come within about 96 blocks and you see them: grown animals with their
 young between them, walking together.
+
+![A herd of Mossbacks grazing in a meadow](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/herd.png)
 
 | Animal | Where |
 | --- | --- |

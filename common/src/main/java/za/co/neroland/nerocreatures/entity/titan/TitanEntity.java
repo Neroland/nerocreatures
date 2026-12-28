@@ -187,6 +187,7 @@ public abstract class TitanEntity extends NeroCreatureEntity {
     protected void onFirstServerTick(ServerLevel level) {
         super.onFirstServerTick(level);
         if (GalleryDisplays.isDisplay(this)) {
+            za.co.neroland.nerocreatures.gallery.MenagerieBuilder.restorePose(this);
             return;
         }
         boolean stranger = Double.isNaN(this.groundY);

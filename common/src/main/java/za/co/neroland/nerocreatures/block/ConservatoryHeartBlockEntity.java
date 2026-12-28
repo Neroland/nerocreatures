@@ -20,6 +20,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
@@ -33,6 +34,8 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.AABB;
 
 import za.co.neroland.nerocreatures.NeroCreaturesCommon;
@@ -55,7 +58,7 @@ import za.co.neroland.nerocreatures.registry.ModSounds;
  * {@link ConservatoryScan}, a few hundred cells a tick; every {@link #PULSE_TICKS} the comfort is worked
  * out and {@link ConservatoryResidents} lets the animals have it.
  *
- * <p>Nothing is saved: a loaded heart measures its room again. The player who used the heart is
+ * <p>Nothing is saved but the mark of an exhibit: a loaded heart measures its room again. The player who used the heart is
  * remembered only until the measurement they are waiting for is done.
  *
  * <p>Cost: about {@link #SCAN_BUDGET} cells a tick while scanning (a full 4096-cell room every ten seconds
@@ -98,6 +101,8 @@ public class ConservatoryHeartBlockEntity extends HabitatBlockEntity {
     private int gapSparkle;
     @Nullable
     private ServerPlayer viewer;
+    /** Built by a gallery or an exhibit: it works, but looking at it is nobody's milestone. */
+    private boolean exhibit;
 
     public ConservatoryHeartBlockEntity(BlockPos pos, BlockState state) {
         super(type(), pos, state);
@@ -281,7 +286,7 @@ public class ConservatoryHeartBlockEntity extends HabitatBlockEntity {
         }
         Pos gap = this.state == ConservatoryState.OPEN && this.room != null ? this.room.hole() : null;
         this.gapSparkle = gap == null ? 0 : GAP_SPARKLE_TICKS;
-        if (this.state == ConservatoryState.WORKING) {
+        if (this.state == ConservatoryState.WORKING && !this.exhibit) {
             CreatureMilestones.record(player, CreatureMilestones.FIRST_CONSERVATORY);
         }
         Services.NETWORK.sendToPlayer(player, new ConservatoryPayload(this.state.ordinal(), this.comfort, this.parts,
@@ -306,6 +311,42 @@ public class ConservatoryHeartBlockEntity extends HabitatBlockEntity {
     @Override
     protected void onBlockRemoved(ServerLevel level, BlockPos pos) {
         ConservatoryRooms.clear(level, pos);
+    }
+
+    // --- gallery ----------------------------------------------------------------------------------
+
+    @Override
+    public void showForGallery(ItemStack stack) {
+        this.exhibit = true;
+        this.changed();
+    }
+
+    //? if >=1.21.6 {
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+    //?} else {
+    /*@Override
+    protected void saveAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        ValueOutput output = ValueOutput.of(tag, registries);
+    *///?}
+        if (this.exhibit) {
+            output.putBoolean("Exhibit", true);
+        }
+    }
+
+    //? if >=1.21.6 {
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+    //?} else {
+    /*@Override
+    protected void loadAdditional(net.minecraft.nbt.CompoundTag tag, net.minecraft.core.HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        ValueInput input = ValueInput.of(tag, registries);
+    *///?}
+        this.exhibit = input.getBooleanOr("Exhibit", false);
     }
 
     // --- the world as the scan sees it ----------------------------------------------------------

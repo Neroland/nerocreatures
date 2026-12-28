@@ -69,6 +69,7 @@ class GalleryExclusionTest {
                 "entity/tame/TameableCreature.java",         // no taming, feeding, breeding, companion goals
                 "entity/tame/LivestockCreature.java",
                 "entity/mount/MountCreature.java",           // paddock ride only, no owner read
+                "entity/titan/TitanEntity.java",             // no hunt, no boss bar, no weak points to hit
                 "entity/greenxertz/BloomHost.java",          // gallery sporeling never expires
                 "budget/CreatureBudget.java",                // one "gallery" line, outside the total
                 "command/CreatureCommands.java");            // list command counts creatures only
@@ -98,7 +99,7 @@ class GalleryExclusionTest {
                 String text = Files.readString(file, StandardCharsets.UTF_8);
                 for (String forbidden : List.of("CreatureOwnershipState", "CreatureLink", "ProgressionGates",
                         "awardStat", "BossSummons", "BossContributionState", "finalizeSpawn(", ".tame(",
-                        "setOwner", "Telemetry", "LOGGER", "LoggerFactory")) {
+                        "setOwner", "TitanLedger", "TitanHunt", "WildBalance", "MigratingHerds", "WildNests", "Telemetry", "LOGGER", "LoggerFactory")) {
                     assertFalse(text.contains(forbidden), file.getFileName() + " must not use " + forbidden);
                 }
             }

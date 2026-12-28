@@ -10,6 +10,12 @@ group with a **Hunt Horn** can bring one down for materials no other creature dr
 | **Stiltstrider** | 450 | Mars, Cindara, Luna; overworld deserts, savannas, badlands and swamps | 4 knees | |
 | **Skyrafter** | 400 | Glacira, Luna; overworld snow, peaks and jungles | 4 sails | Sky Sail |
 
+![A Mountainback walking across a plain](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/mountainback.png)
+
+![A Stiltstrider on its four long legs](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/stiltstrider.png)
+
+![A Skyrafter in the air with its sails spread](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/skyrafter.png)
+
 You don't need any other mod to meet one: the overworld has its own habitats for all three.
 
 ## Finding one
@@ -37,11 +43,15 @@ wear out. A hunt is given up after three minutes with nobody near.
 
 Attacking a titan without calling the hunt works too, but then it drops only its small loot.
 
+![A called hunt: the health bar of a Mountainback at the top of the screen](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/titan_hunt.png)
+
 ## The fight
 
 **Weak points first.** While any weak point holds, a hit on the body does only 20% of its damage. Hit
 the glowing places instead. When the last one breaks, the titan **staggers** for 15 seconds and takes
 full damage. After that its body takes 60%.
+
+![A staggered Mountainback lying on the ground](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/titan_staggered.png)
 
 **Three phases.** At 60% and 25% health it staggers for a moment, then attacks more often.
 
@@ -94,6 +104,8 @@ After a titan falls, the next one comes to that world five days later (`titanRet
 
 Both are worn on the chest. On Minecraft 1.21.1 and older you hold them in the off hand instead. See
 [Gear](Gear.md).
+
+![A Titan Harness, a Sky Sail Glider worn, and the same glider in the air](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/titan_gear.png)
 
 ## Milestones
 

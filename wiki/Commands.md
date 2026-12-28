@@ -198,7 +198,8 @@ The state of the wild where you stand, and two ways to add to it
 - `nest [creature]` builds a wild nest with two eggs on your spot, whatever the distance to the next one.
   Without a creature it is a Lunar Stalker's.
 - `herd [creature]` starts a migrating herd where you stand, in any country, and even past
-  `maxHerdsPerDimension`. Without a creature it is Mossbacks.
+  `maxHerdsPerDimension`. Without a creature it is Mossbacks. Its animals appear once nobody stands within
+  16 blocks, so step back.
 
 Write the creature as `lunar_stalker` or `mossback`; tab completion lists those that nest or migrate.
 

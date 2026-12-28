@@ -89,4 +89,24 @@ if (nerolandNode.mc == "26.4.1") {
             }
         }
     }
+
+    // Titan hunts, wild nests, herds, the conservatory and the titan gear, played in a real client; same rules.
+    //   ./gradlew :fabric:26.4.1:testEcosystem        (pictures go to build/ecosystem-capture/)
+    // -Pecosystem=conservatory,nest,herd,gear,titans,bestiary,gallery picks parts.
+    val ecosystemOutDir = layout.buildDirectory.dir("ecosystem-capture")
+    tasks.register("testEcosystem") {
+        group = "gallery"
+        description = "Opens the game (Fabric 26.4.1) and plays the titans and the ecosystem once. Local only."
+        dependsOn(prepareGalleryRun, "runClientGameTest")
+    }
+    val testEcosystemPath = "${project.path}:testEcosystem"
+    gradle.taskGraph.whenReady {
+        if (hasTask(testEcosystemPath)) {
+            tasks.named<JavaExec>("runClientGameTest").configure {
+                systemProperty("neroland.ecosystem.test", "true")
+                systemProperty("neroland.ecosystem.parts", providers.gradleProperty("ecosystem").getOrElse(""))
+                systemProperty("neroland.ecosystem.outDir", ecosystemOutDir.get().asFile.absolutePath)
+            }
+        }
+    }
 }

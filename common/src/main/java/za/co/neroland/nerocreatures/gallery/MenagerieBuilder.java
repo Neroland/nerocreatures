@@ -44,6 +44,7 @@ import za.co.neroland.nerocreatures.entity.boss.FacetRules;
 import za.co.neroland.nerocreatures.entity.glacira.FrostLurker;
 import za.co.neroland.nerocreatures.entity.greenxertz.BloomHost;
 import za.co.neroland.nerocreatures.entity.mount.MountCreature;
+import za.co.neroland.nerocreatures.entity.rare.NimbusCalf;
 import za.co.neroland.nerocreatures.entity.tame.TameableCreature;
 import za.co.neroland.nerocreatures.entity.visual.CreatureVisuals;
 import za.co.neroland.nerocreatures.entity.visual.CreatureVisualsHolder;
@@ -292,6 +293,7 @@ public final class MenagerieBuilder {
     public static void startMenagerie(ServerLevel level, BlockPos origin, Consumer<Stats> done) {
         W w = new W(level, origin);
         Job job = new Job(level, w, done);
+        bulldozeSteps(job.steps, level, origin, MenagerieLayout.WING_BUILD_BOX, new int[2]);
         bulldozeSteps(job.steps, level, origin, MenagerieLayout.BUILD_BOX, new int[2]);
         job.steps.add(() -> {
             GalleryDisplays.anchor(level, origin, false); // first, so a second build nearby is refused
@@ -301,6 +303,12 @@ public final class MenagerieBuilder {
             final int a = x0;
             final int b = Math.min(55, x0 + SLAB - 1);
             job.steps.add(() -> w.fill(a, 0, -52, b, 0, 52, GalleryPalette.STREET));
+        }
+        MenagerieLayout.Box wing = MenagerieLayout.WING_BUILD_BOX;
+        for (int x0 = wing.minX(); x0 <= wing.maxX(); x0 += SLAB) {
+            final int a = x0;
+            final int b = Math.min(wing.maxX(), x0 + SLAB - 1);
+            job.steps.add(() -> w.fill(a, 0, wing.minZ(), b, 0, wing.maxZ(), GalleryPalette.STREET));
         }
         job.steps.add(() -> streets(w));
         for (MenagerieLayout.Bay bay : MenagerieLayout.BAYS) {
@@ -319,6 +327,16 @@ public final class MenagerieBuilder {
         job.steps.add(() -> job.poses = bossHall(w));
         job.steps.add(() -> paddock(w));
         job.steps.add(() -> traitWall(w));
+        job.steps.add(() -> glassHouse(w));
+        job.steps.add(() -> wild(w));
+        for (MenagerieLayout.TitanPose pose : MenagerieLayout.TITANS) {
+            job.steps.add(() -> {
+                if (titan(w, pose)) {
+                    job.creatures++;
+                }
+            });
+        }
+        job.steps.add(() -> titanItems(w));
         job.steps.add(() -> extraItems(w));
         job.steps.add(() -> {
             for (MenagerieLayout.Label label : MenagerieLayout.labels()) {
@@ -438,6 +456,16 @@ public final class MenagerieBuilder {
         for (int x = -54; x <= 54; x += 6) {
             for (int z : new int[] {-31, 0, 31}) {
                 w.set(x, 5, z, GalleryPalette.LIGHT);
+            }
+        }
+        for (int x = 56; x <= 94; x++) {
+            w.set(x, 0, -3, GalleryPalette.KERB);
+            w.set(x, 0, 3, GalleryPalette.KERB);
+            if (x % 8 == 0) {
+                w.set(x, 0, 0, GalleryPalette.STREET_LAMP);
+            }
+            if (x % 6 == 0) {
+                w.set(x, 5, 0, GalleryPalette.LIGHT);
             }
         }
         for (int z = -30; z <= 30; z += 6) {
@@ -575,6 +603,9 @@ public final class MenagerieBuilder {
         }
         if (v != null && slot.entity().equals("lode_tortoise")) {
             v.setStage(3);
+        }
+        if (mob instanceof NimbusCalf calf) {
+            calf.showFleece();
         }
         if (slot.entity().equals("bloom_host")) {
             MenagerieLayout.Row row = slot.row();
@@ -725,6 +756,8 @@ public final class MenagerieBuilder {
                                 .write(pod);
                         habitat.showForGallery(pod);
                     }
+                } else if (id.equals("conservatory_heart")) {
+                    habitat.showForGallery(ItemStack.EMPTY);
                 }
             }
             String key = "gallery.nerocreatures.sign.block." + id;
@@ -898,12 +931,14 @@ public final class MenagerieBuilder {
     }
 
     /**
-     * Gives a posed boss its phase look back after a world load: the look is synced but not saved, and a
+     * Gives a posed boss or titan its phase look or broken weak points back after a world load: the look is synced but not saved, and a
      * display runs no fight that would set it again. Does nothing for a boss that is not a display.
      */
     public static void restorePose(Mob boss) {
         if (GalleryDisplays.isDisplay(boss)) {
-            MenagerieLayout.bossPose(GalleryDisplays.slotOf(boss)).ifPresent(pose -> applyPose(boss, pose));
+            String slot = GalleryDisplays.slotOf(boss);
+            MenagerieLayout.bossPose(slot).ifPresent(pose -> applyPose(boss, pose));
+            MenagerieLayout.titan(slot).ifPresent(pose -> applyTitan(boss, pose));
         }
     }
 
@@ -961,6 +996,217 @@ public final class MenagerieBuilder {
         bossPose(w, pose);
         GalleryDisplays.exhibitPlate(level, w.at(pose.plateX(), 1, pose.plateZ()), suffix);
         return List.copyOf(w.missing);
+    }
+
+    /**
+     * Builds one posed titan outside a Menagerie, at once: its display, sign and working demo plate. The
+     * floor is the caller's. It faces the way it faces in the Menagerie and joins no hunt.
+     *
+     * @param front the floor block under the plate
+     * @param back  how many blocks behind the plate the titan's middle is
+     * @param hover how high it floats
+     * @return the ids that could not be placed
+     */
+    public static List<String> placeTitan(ServerLevel level, BlockPos front, String entity, int back, double hover) {
+        MenagerieLayout.TitanPose pose = MenagerieLayout.titan(entity).orElse(null);
+        if (pose == null) {
+            return List.of(entity);
+        }
+        W w = new W(level, front.offset(-pose.plateX(), 0, -pose.plateZ()));
+        titanExhibit(w, new MenagerieLayout.TitanPose(entity, pose.plateX() - pose.faceX() * back,
+                pose.plateZ() - pose.faceZ() * back, hover, pose.yaw(), pose.plateX(), pose.plateZ(),
+                pose.brokenMask(), pose.pad()));
+        GalleryDisplays.exhibitPlate(level, w.at(pose.plateX(), 1, pose.plateZ()), entity);
+        return List.copyOf(w.missing);
+    }
+
+    /**
+     * Builds the conservatory with its three rare species outside a Menagerie, at once. It runs north from
+     * {@code front}, the floor block at the west end of its front edge.
+     */
+    public static List<String> placeConservatory(ServerLevel level, BlockPos front) {
+        MenagerieLayout.Bay bay = MenagerieLayout.bay("conservatory").orElseThrow();
+        List<String> missing = placeBay(level, front, bay.row(), bay.palette(),
+                List.of("glimmer_hare", "opal_strutter", "nimbus_calf"));
+        glassHouse(new W(level, front.offset(-bay.minX(), 0, -bay.row().z(0))));
+        return missing;
+    }
+
+    // --- the conservatory and the wild ---------------------------------------------------------------
+
+    /** The glass house round the rare species: a real, finished conservatory with a working Heart. */
+    private static void glassHouse(W w) {
+        MenagerieLayout.Row row = MenagerieLayout.Row.C;
+        MenagerieLayout.Box h = MenagerieLayout.GLASS_HOUSE;
+        String post = "minecraft:stripped_jungle_log";
+        for (int x = h.minX(); x <= h.maxX(); x++) {
+            for (int z = h.minZ(); z <= h.maxZ(); z++) {
+                boolean edgeX = x == h.minX() || x == h.maxX();
+                boolean edgeZ = z == h.minZ() || z == h.maxZ();
+                boolean rib = x == 57 || x == 61 || x == 67 || x == 71;
+                w.set(x, h.maxY(), z, (edgeX || edgeZ) || rib ? post : "minecraft:glass");
+                if (edgeX || edgeZ) {
+                    String wall = edgeZ && rib ? post : "minecraft:glass";
+                    for (int y = h.minY(); y < h.maxY(); y++) {
+                        w.set(x, y, z, wall);
+                    }
+                }
+            }
+        }
+        int door = MenagerieLayout.HOUSE_DOOR_X;
+        w.set(door, 1, h.maxZ(), "minecraft:jungle_door[facing=north,half=lower]");
+        w.set(door, 2, h.maxZ(), "minecraft:jungle_door[facing=north,half=upper]");
+        // the Heart in its corner, a mat either side
+        int heart = MenagerieLayout.HEART_X;
+        w.fill(heart - 1, 1, row.z(9), heart + 1, 2, row.z(7), "minecraft:air");
+        w.set(heart, 1, row.z(8), "nerocreatures:conservatory_heart");
+        if (w.level.getBlockEntity(w.at(heart, 1, row.z(8))) instanceof HabitatBlockEntity habitat) {
+            habitat.showForGallery(ItemStack.EMPTY); // an exhibit: looking at it is nobody's milestone
+        }
+        w.set(heart - 1, 1, row.z(7), "nerocreatures:fleece_mat");
+        w.set(heart + 1, 1, row.z(7), "nerocreatures:fleece_mat");
+        w.set(heart + 1, 1, row.z(6), "nerocreatures:fleece_mat");
+        w.set(61, 1, row.z(8), "minecraft:air");
+        w.set(61, 2, row.z(8), "minecraft:air");
+        w.set(61, 0, row.z(8), w.supported(61, row.z(8)) ? "minecraft:water" : "minecraft:mud_bricks");
+        String[] flowers = {"poppy", "allium", "fern", "azure_bluet", "oxeye_daisy", "fern"};
+        int[] fx = {58, 61, 63, 66, 67, 70};
+        for (int i = 0; i < flowers.length; i++) {
+            w.set(fx[i], 1, row.z(i % 2 == 0 ? 3 : 4), "minecraft:" + flowers[i]);
+        }
+        String sign = GalleryPalette.of("greenxertz").sign() + "[rotation=0]";
+        blockSign(w, heart, row.z(1), sign, "conservatory_heart");
+        blockSign(w, heart + 1, row.z(1), sign, "fleece_mat");
+    }
+
+    private static void blockSign(W w, int x, int z, String sign, String block) {
+        String key = "gallery.nerocreatures.sign.block." + block;
+        sign(w, x, 1, z, sign, false, Component.translatable("block.nerocreatures." + block),
+                Component.translatable(key + ".a"), Component.translatable(key + ".b"), Component.empty());
+    }
+
+    /** A herd on the move and a guarded nest. Displays and a decoration: no herd, nest or balance row. */
+    private static void wild(W w) {
+        MenagerieLayout.Row row = MenagerieLayout.Row.D;
+        MenagerieLayout.Bay bay = MenagerieLayout.bay("wild").orElseThrow();
+        for (int x = bay.minX(); x <= bay.maxX(); x++) {
+            for (int d = 2; d <= 10; d++) {
+                int k = Math.floorMod(x * 7 + d * 13, 11);
+                if (k < 4 && w.supported(x, row.z(d))) {
+                    w.set(x, 0, row.z(d), "minecraft:red_sand");
+                    if (d >= 9 && k < 2) {
+                        w.set(x, 1, row.z(d), "minecraft:dead_bush");
+                    }
+                }
+            }
+        }
+        for (int x = bay.minX() + 2; x <= bay.maxX(); x += 5) {
+            w.set(x, 5, row.z(3), GalleryPalette.LIGHT);
+            w.set(x, 5, row.z(9), GalleryPalette.LIGHT);
+            w.set(x, 0, row.z(2), GalleryPalette.of("mars").lamp());
+        }
+        w.set(MenagerieLayout.WILD_NEST_X, 1, row.z(MenagerieLayout.WILD_NEST_DEPTH),
+                "nerocreatures:wild_nest[look=burrow,eggs=3]");
+        for (MenagerieLayout.WildAnimal animal : MenagerieLayout.WILD) {
+            Mob mob = GalleryDisplays.spawn(w.level, animal.entity(), w.ex(animal.x()), w.ey(1),
+                    w.ez(row.z(animal.depth()) + 0.5), animal.yaw(), 0, animal.suffix());
+            if (mob == null) {
+                w.missing.add(animal.entity());
+                continue;
+            }
+            w.mobs++;
+            w.entities++;
+            plainTraits(mob);
+        }
+        String sign = GalleryPalette.of("mars").sign() + "[rotation=8]";
+        sign(w, 61, 1, row.z(1), sign, false, lines("gallery.nerocreatures.sign.herd"));
+        sign(w, 68, 1, row.z(1), sign, false, lines("gallery.nerocreatures.sign.nest"));
+    }
+
+    private static Component[] lines(String base) {
+        return new Component[] {Component.translatable(base + ".l1"), Component.translatable(base + ".l2"),
+                Component.translatable(base + ".l3"), Component.translatable(base + ".l4")};
+    }
+
+    // --- titan field ---------------------------------------------------------------------------------
+
+    /** One titan on its pad. A display: no hunt, no boss bar, no weak point that can be hit. */
+    private static boolean titan(W w, MenagerieLayout.TitanPose pose) {
+        MenagerieLayout.Box pad = pose.pad();
+        String[] ground = switch (pose.entity()) {
+            case "mountainback" -> new String[] {"minecraft:grass_block", "minecraft:moss_block", "minecraft:stone"};
+            case "skyrafter" -> new String[] {"minecraft:light_blue_concrete", "minecraft:white_concrete",
+                    "minecraft:white_concrete"};
+            default -> new String[] {"minecraft:smooth_red_sandstone", "minecraft:terracotta",
+                    "minecraft:cut_red_sandstone"};
+        };
+        for (int x = pad.minX(); x <= pad.maxX(); x++) {
+            for (int z = pad.minZ(); z <= pad.maxZ(); z++) {
+                boolean edge = x == pad.minX() || x == pad.maxX() || z == pad.minZ() || z == pad.maxZ();
+                int k = Math.floorMod(x * 7 + z * 13, 11);
+                String block = edge ? GalleryPalette.KERB : k < 2 ? ground[1] : k == 5 ? ground[2] : ground[0];
+                if (edge && Math.floorMod(x + z, 5) == 0) {
+                    block = GalleryPalette.STREET_LAMP;
+                }
+                w.set(x, 0, z, block);
+            }
+        }
+        for (int x = pad.minX() + 1; x <= pad.maxX(); x += 6) {
+            for (int z = pad.minZ() + 1; z <= pad.maxZ(); z += 6) {
+                for (int y = 3; y < pad.maxY(); y += 6) {
+                    w.set(x, y, z, GalleryPalette.LIGHT);
+                }
+            }
+        }
+        return titanExhibit(w, pose);
+    }
+
+    private static boolean titanExhibit(W w, MenagerieLayout.TitanPose pose) {
+        w.upd(pose.plateX(), 1, pose.plateZ(), GalleryPalette.PLATE);
+        String key = "gallery.nerocreatures.sign." + pose.entity();
+        sign(w, pose.signX(), 1, pose.signZ(), "minecraft:oak_sign[rotation=" + pose.signRotation() + "]", false,
+                Component.translatable("entity.nerocreatures." + pose.entity()),
+                Component.translatable("gui.nerocreatures.bestiary.kind.titan"),
+                Component.translatable(key + ".a"), Component.translatable(key + ".b"));
+        Mob mob = GalleryDisplays.spawn(w.level, pose.entity(), w.ex(pose.x() + 0.5), w.ey(1), w.ez(pose.z() + 0.5),
+                pose.yaw(), pose.hover(), pose.entity());
+        if (mob == null) {
+            w.missing.add(pose.entity());
+            return false;
+        }
+        w.mobs++;
+        w.entities++;
+        applyTitan(mob, pose);
+        return true;
+    }
+
+    private static void applyTitan(Mob mob, MenagerieLayout.TitanPose pose) {
+        if (mob instanceof CreatureVisualsHolder holder) {
+            holder.visuals().setBrokenMask(pose.brokenMask());
+        }
+    }
+
+    /** What the hunt gives, each on a block with its sign on the front. */
+    private static void titanItems(W w) {
+        for (MenagerieLayout.TitanItem st : MenagerieLayout.TITAN_ITEMS) {
+            MenagerieLayout.TitanPose pose = MenagerieLayout.titan(st.titan()).orElseThrow();
+            w.set(st.x(), 1, st.z(), "minecraft:smooth_stone");
+            ItemStack stack = item(st.item());
+            if (stack.isEmpty()) {
+                w.missing.add(st.item());
+                continue;
+            }
+            if (GalleryDisplays.stand(w.level, w.ex(st.x() + 0.5), w.ey(2), w.ez(st.z() + 0.5), pose.yaw(), stack,
+                    true) != null) {
+                w.items++;
+                w.entities++;
+            }
+            String facing = pose.faceX() < 0 ? "west" : pose.faceZ() > 0 ? "south" : "north";
+            String key = "gallery.nerocreatures.sign.item." + st.item();
+            sign(w, st.x() + pose.faceX(), 1, st.z() + pose.faceZ(), "minecraft:oak_wall_sign[facing=" + facing + "]",
+                    false, Component.translatable("item.nerocreatures." + st.item()),
+                    Component.translatable(key + ".a"), Component.translatable(key + ".b"), Component.empty());
+        }
     }
 
     // --- paddock ---------------------------------------------------------------------------------
@@ -1103,9 +1349,7 @@ public final class MenagerieBuilder {
     private static List<EntityTypeKey> modEntityTypes() {
         List<EntityTypeKey> out = new ArrayList<>();
         for (BestiaryCatalog.Entry entry : BestiaryCatalog.entries()) {
-            if (!entry.titan()) {
-                out.add(new EntityTypeKey(entry.id()));
-            }
+            out.add(new EntityTypeKey(entry.id()));
         }
         return out;
     }
@@ -1196,16 +1440,19 @@ public final class MenagerieBuilder {
     // --- clear -----------------------------------------------------------------------------------
 
     /**
-     * Steps 4 to 7 of {@code clear} over a box: empty every container so nothing drops, set every
+     * Steps 4 to 7 of {@code clear} over boxes, in order (the one with the anchor last): empty every container so nothing drops, set every
      * non-air block to air from the top down (the layer below F is never touched), discard every
      * tagged entity (the anchor last), then discard item and XP litter. Untagged entities stay.
      *
      * <p>Spread over server ticks like a build; {@code done} gets {blocks cleared, entities removed}.
      */
-    public static void startClear(ServerLevel level, BlockPos origin, MenagerieLayout.Box box, Consumer<int[]> done) {
+    public static void startClear(ServerLevel level, BlockPos origin, List<MenagerieLayout.Box> boxes,
+            Consumer<int[]> done) {
         int[] result = new int[2];
         Job job = new Job(level, new W(level, origin), stats -> done.accept(result));
-        bulldozeSteps(job.steps, level, origin, box, result);
+        for (MenagerieLayout.Box box : boxes) {
+            bulldozeSteps(job.steps, level, origin, box, result);
+        }
         JOBS.add(job);
     }
 

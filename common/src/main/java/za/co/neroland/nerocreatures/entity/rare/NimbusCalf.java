@@ -223,5 +223,13 @@ public class NimbusCalf extends LivestockCreature implements RareSpecies {
             this.product.setProgress(this.savedProgress);
         }
         this.visuals().setStage(this.isBaby() ? 0 : this.product().stage());
+        if (GalleryDisplays.isDisplay(this)) {
+            this.showFleece();
+        }
+    }
+
+    /** Gallery: stands in full fleece. A display grows none of its own. */
+    public void showFleece() {
+        this.visuals().setStage(RareRules.PRODUCT_STAGES);
     }
 }

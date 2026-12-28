@@ -94,7 +94,7 @@ final class GalleryCheck {
             case GRID -> {
                 if (this.jobDone) {
                     this.jobDone = false;
-                    MenagerieBuilder.startClear(this.host.level(), this.origin, MenagerieLayout.GRID_CLEAR_BOX,
+                    MenagerieBuilder.startClear(this.host.level(), this.origin, java.util.List.of(MenagerieLayout.GRID_CLEAR_BOX),
                             r -> this.jobDone = true);
                     this.stage = Stage.GRID_CLEARING;
                 }
@@ -121,6 +121,11 @@ final class GalleryCheck {
         if (!ok) {
             this.host.fail();
         }
+    }
+
+    /** The main scene and the east wing. */
+    private AABB both() {
+        return box(MenagerieLayout.CLEAR_BOX).minmax(box(MenagerieLayout.WING_CLEAR_BOX));
     }
 
     private AABB box(MenagerieLayout.Box b) {
@@ -160,8 +165,8 @@ final class GalleryCheck {
                 s.slowestStepMicros() / 1000.0D));
         expect(s.maxTickMicros() <= 150_000L, "no single tick of build work over 150 ms");
         expect(s.missing().isEmpty(), "self-check: nothing missing " + s.missing());
-        expect(!s.overBudget(), "within budget (mobs <= 96, entities <= 260, blocks <= 30000)");
-        expect(s.creatures() == 34 && s.bossPoses() == 12, "34 creatures and 12 boss poses on show");
+        expect(!s.overBudget(), "within budget (mobs <= 96, entities <= 280, blocks <= 38000)");
+        expect(s.creatures() == 40 && s.bossPoses() == 12, "40 creatures and 12 boss poses on show");
         expect(s.mobs() == MenagerieLayout.menagerieMobs(), "mob displays = layout (" + MenagerieLayout.menagerieMobs() + ")");
         expect(s.entities() == MenagerieLayout.menagerieEntities(), "entities = layout ("
                 + MenagerieLayout.menagerieEntities() + ")");
@@ -169,7 +174,7 @@ final class GalleryCheck {
 
     void check() {
         ServerLevel level = this.host.level();
-        AABB all = box(MenagerieLayout.CLEAR_BOX);
+        AABB all = both();
         List<Entity> tagged = level.getEntitiesOfClass(Entity.class, all, GalleryDisplays::isDisplay);
         long mobs = tagged.stream().filter(e -> e instanceof Mob).count();
         expect(tagged.size() == MenagerieLayout.menagerieEntities(), "tagged entities loaded: " + tagged.size());
@@ -209,7 +214,7 @@ final class GalleryCheck {
     void demosDone() {
         ServerLevel level = this.host.level();
         expect(GalleryDemos.running() == 0, "every demo ended by itself");
-        long items = level.getEntitiesOfClass(Entity.class, box(MenagerieLayout.CLEAR_BOX),
+        long items = level.getEntitiesOfClass(Entity.class, both(),
                 e -> e instanceof ItemEntity || e instanceof ExperienceOrb).size();
         expect(items == 0, "demos dropped nothing and gave no XP");
         BlockPos light = this.origin.offset(-42, 3, MenagerieLayout.Row.C.z(4));
@@ -221,7 +226,8 @@ final class GalleryCheck {
         GalleryDemos.stopAt(level, this.origin);
         this.jobDone = false;
         long start = level.getGameTime();
-        MenagerieBuilder.startClear(level, this.origin, MenagerieLayout.CLEAR_BOX, r -> {
+        MenagerieBuilder.startClear(level, this.origin,
+                java.util.List.of(MenagerieLayout.WING_CLEAR_BOX, MenagerieLayout.CLEAR_BOX), r -> {
             this.jobDone = true;
             line("clear over " + (level.getGameTime() - start + 1) + " ticks: " + r[0] + " blocks to air, " + r[1]
                     + " entities removed");
@@ -230,20 +236,23 @@ final class GalleryCheck {
 
     void verifyCleared(boolean grid) {
         ServerLevel level = this.host.level();
-        MenagerieLayout.Box b = grid ? MenagerieLayout.GRID_CLEAR_BOX : MenagerieLayout.CLEAR_BOX;
-        long tagged = level.getEntitiesOfClass(Entity.class, box(b), GalleryDisplays::isDisplay).size();
+        long tagged = level.getEntitiesOfClass(Entity.class, grid ? box(MenagerieLayout.GRID_CLEAR_BOX) : both(),
+                GalleryDisplays::isDisplay).size();
         expect(tagged == 0, (grid ? "grid" : "Menagerie") + " clear removed every tagged entity (" + tagged + " left)");
         long alive = this.sentinels.stream().filter(m -> m.isAlive() && !m.isRemoved()).count();
         expect(alive == this.sentinels.size(), "untagged creatures in the box survive clear (" + alive + "/"
                 + this.sentinels.size() + ")");
         int blocks = 0;
         BlockPos.MutableBlockPos c = new BlockPos.MutableBlockPos();
-        for (int x = b.minX(); x <= b.maxX(); x++) {
-            for (int z = b.minZ(); z <= b.maxZ(); z++) {
-                for (int y = b.minY(); y <= b.maxY(); y++) {
-                    c.set(this.origin.getX() + x, this.origin.getY() + y, this.origin.getZ() + z);
-                    if (!level.getBlockState(c).isAir()) {
-                        blocks++;
+        for (MenagerieLayout.Box b : grid ? java.util.List.of(MenagerieLayout.GRID_CLEAR_BOX)
+                : java.util.List.of(MenagerieLayout.WING_CLEAR_BOX, MenagerieLayout.CLEAR_BOX)) {
+            for (int x = b.minX(); x <= b.maxX(); x++) {
+                for (int z = b.minZ(); z <= b.maxZ(); z++) {
+                    for (int y = b.minY(); y <= b.maxY(); y++) {
+                        c.set(this.origin.getX() + x, this.origin.getY() + y, this.origin.getZ() + z);
+                        if (!level.getBlockState(c).isAir()) {
+                            blocks++;
+                        }
                     }
                 }
             }

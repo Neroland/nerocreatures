@@ -54,6 +54,11 @@ public class TitanWeakPoint extends Entity {
         }
     }
 
+    /** Whether this is a real weak point, not a piece of the hull that only passes hits on. */
+    public boolean isWeakPoint() {
+        return this.index() < TitanEntity.HULL;
+    }
+
     private int index() {
         return this.entityData.get(DATA_INDEX);
     }
