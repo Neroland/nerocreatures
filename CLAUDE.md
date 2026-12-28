@@ -11,7 +11,8 @@
   companions and planet bosses; its drops are raw materials the rest of the ecosystem spends.
 - Mod id: **`nerocreatures`** (matches the registry namespace + every loader manifest). Package
   root: `za.co.neroland.nerocreatures`. Author: **Neroland**.
-- Version: **0.15.1** (`mod_version` in `gradle.properties` is the source of truth). 0.15.0 adds the public
+- Version: **0.16.0** (`mod_version` in `gradle.properties` is the source of truth). 0.16.0 adds living ecosystems, titans
+  and conservatories (see "Living ecosystems, titans and conservatories"). 0.15.0 adds the public
   saddlebag seam (`api/Saddlebags`, `SaddlebagType`, `WornSaddlebag`): `MountCreature` keeps another mod's bag as the
   very item stack under `nerocreatures:mount.saddlebag`, moved with `split(1)` even in creative so it is never copied. 0.14.0 adds
   `demo/NeroCreaturesDemoModule`, the exhibit for Core's Nero Mods Demo world (`>=26.3` only; it places gallery bays, a
@@ -197,7 +198,7 @@
   no-op-defaulted). **No reflection into another mod, ever.** The boundary: NeroCreatures owns
   taming, ownership/caps, the command cycle, owner-only interaction, defending the owner and the
   species perk; everything deeper is NeroCompanion's. Documented in `wiki/Pets-and-Drones.md`.
-- `progression/CreatureMilestones` — the two player-scope Core **record** gates
+- `progression/CreatureMilestones` — the player-scope Core **record** gates
   (`nerocreatures:first_tame`, opened in `TameableCreature.tryTame`; `nerocreatures:first_deploy`,
   opened in `TerraformingDrone.deployBy`), shipped as `data/nerocreatures/neroland_gates/*.json`.
   They have no `requires` and are **never checked for access** — a quest pack reads them with
@@ -213,7 +214,7 @@
   `close`. Its budget is an **allowance on the dimension cap only** — the chunk cap is never
   relaxed and a cap of 0 still means zero — and it cleans up two ways, because the handle's UUID
   set cannot survive a restart and the persistent `WaveId` marker cannot cover another mod's entity.
-- `command/CreatureCommands` — the `/nerocreatures` tree (`list`, `caps`, `summon-boss`, `export`,
+- `command/CreatureCommands` — the `/nerocreatures` tree (`list`, `caps`, `summon-boss`, `ecosystem`, `titan`, `export`,
   `telemetry-test`, `gallery`), built once in common and registered from each loader's
   `*CreatureEvents`.
   Whole tree at `LEVEL_GAMEMASTERS`; every `sendSuccess` passes `false` for "broadcast to ops".
@@ -286,6 +287,26 @@
   client parser matches the root, fails on the server-only child and never forwards. The HUD-hide
   flag and the main render target diverge across 26.1.2 ↔ 26.2 and are resolved reflectively.
   Output is `screenshots/nerocreatures/<shot>.png`, under the NeoForge 26.3 run directory.
+
+## Living ecosystems, titans and conservatories (0.16.0)
+
+- **World data without players.** `ecosystem/WildBalance` (region levels, nests), `ecosystem/MigratingHerds` and `titan/TitanState`
+  are `SavedData` through Core's `SavedDataRecovery` and never hold a player. Nothing here
+  loads a chunk; herds and titans far from everybody move as numbers only.
+- **Pure rules** live in `BalanceRules`, `MigrationRules`, `WildNestRules`, `TitanRules`, `HuntRules`, `ComfortRules`,
+  `RarePairs` and `RareRules`, all unit-tested. Change a number there, and on its wiki page.
+- **Herds need a planet mod's biomes** (`EcosystemTie` ties a creature to its nest or herd; taming cuts the tie).
+- **Titans** (`entity/titan/TitanEntity`): one per world, outside the population caps, peaceful until hurt, never breaking a
+  block, kept off oceans and protected ground. Weak points are `TitanWeakPoint` entities placed from the art spec; which
+  are broken is synced in `CreatureVisuals.setBroken` (spec condition `not_flag`). Titan models are drawn at scale 2.
+- **A called hunt is a summoned fight.** Only the Hunt Horn turns contribution on (`BossContributionState`); an uncalled
+  attack stores nothing about anybody. `nerocreatures:titan_felled` carries a dimension id and nothing else.
+- **Conservatories** (`conservatory/`): the Conservatory Heart measures its room again and saves nothing. An exhibit Heart
+  records no milestone.
+- **Rare species** (`entity/rare/`) never spawn; they come from conservatory pairs. Never add them to the spawn table.
+- The gallery and demo show titans as displays: no ledger entry, no hunt, no health bar.
+- Check with a real client: `:fabric:26.4.1:testEcosystem` (`-Pecosystem=titans,nest,...` picks parts) after any change to a
+  titan, a nest, a herd or a conservatory.
 
 ## Build & verify
 

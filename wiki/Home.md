@@ -10,9 +10,10 @@ resource creatures, humanoid raiders, tameable companions, mounts, livestock and
 drops are deliberately raw materials that other mods spend, and every drop also has a use inside the
 mod.
 
-> **Version 0.15.1.** 41 creatures across nine habitats, including four bosses
+> **Version 0.16.0.** 44 creatures across nine habitats, including four bosses
 > (the Cinder Tyrant and the altar-summoned Rime Matriarch, Bloom Sovereign and Facet Colossus);
-> mounts, husbanded livestock, traits and breeding; habitat blocks and creature gear; the Field
+> three roaming titans and server-wide hunts; wild nests, territories and migrating herds;
+> conservatories and rare species; mounts, husbanded livestock, traits and breeding; habitat blocks and creature gear; the Field
 > Scanner and Bestiary; alphas; a companion-app link (schema 2); and the walkable Menagerie gallery.
 > See the [Changelog](https://github.com/Neroland/nerocreatures/blob/main/CHANGELOG.md).
 

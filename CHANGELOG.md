@@ -7,11 +7,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-28
+
+### Added
+
+- Living ecosystems. Every region of the world now keeps a balance of grazers and predators. Hunt too much in one place
+  and it goes quiet for a while; leave it alone and it recovers.
+- Wild nests. Groups settle down, lay eggs and raise their young. Taking an egg makes the nest's guardians angry.
+- Territories. Nest guardians chase rivals off their ground and go home afterwards. You get a short notice when you walk in.
+- Migrating herds. Herds walk from one grazing ground to the next, also while nobody is near. Tame one of them and it
+  leaves the herd.
+- Three titans, creatures as big as a house: the Mountainback, the Stiltstrider and the Skyrafter. Each world has one at a
+  time, the overworld too. They are peaceful until attacked and never break a block.
+- The Hunt Horn calls everybody nearby to one titan hunt. Break the weak points to stagger the titan. Everybody who helped
+  gets a share of Titan Plates, Titan Sinew and Sky Sails.
+- Titan Harness and Sky Sail Glider, made from what titans drop.
+- Conservatories. Build a glass house around a Conservatory Heart and it scores the comfort of the animals inside. In a
+  comfortable one the young grow faster, eggs hatch faster and traits come out better.
+- Three rare species that only a good conservatory can raise: the Glimmer Hare, which points to wild nests, the Opal
+  Strutter, which drops opal plumes, and the Nimbus Calf, which grows cloud fleece. With them come the Plume Brush and the
+  Fleece Mat.
+- The Field Scanner reports on the country around you: its balance, nests, herds and titan tracks.
+- Operator commands `/nerocreatures ecosystem` and `/nerocreatures titan`, and a server setting for every new part.
+- Record milestones for nests, herds, hunts, conservatories and rare species, which quest packs can read. They lock nothing.
+- The creative gallery and the demo world show the titans, a wild nest with a herd, and a conservatory.
+
 ### Changed
 
+- Requires Neroland Core 1.39.1.
+- Updated the Neroland build plugins to 0.6.3, and builds against NeoForge 21.1.269 on Minecraft 1.21.1.
+- The gallery is larger, so a second one needs 200 blocks of distance.
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.
+
+### Fixed
+
+- The killing blow on a summoned boss now counts towards your share of the reward.
+- The Bestiary shows its turning 3D models again on Minecraft 26.4.1, and large creatures stay inside the picture frame.
+- The tooltip of the first Bestiary tile no longer covers the page when you open the book.
+- The Scrap Hulk's Bestiary picture matches its model.
 
 ## [0.15.1] - 2026-12-26
 
