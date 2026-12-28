@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-28
+
+### Fixed
+
+- On Forge, joining a server that does not have NeroCreatures no longer crashes the game with "Registry Object not
+  present".
+
+### Changed
+
+- Requires Neroland Core 1.39.2.
+- Updated NeoForm for 26.1.2 and 26.3.
+
 ## [0.16.0] - 2026-12-28
 
 ### Added
