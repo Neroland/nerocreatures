@@ -16,6 +16,14 @@
     {
       "id": "nerocreatures:lode_tortoise",
       "required": false
+    },
+    {
+      "id": "nerocreatures:opal_strutter",
+      "required": false
+    },
+    {
+      "id": "nerocreatures:nimbus_calf",
+      "required": false
     }
   ]
 }

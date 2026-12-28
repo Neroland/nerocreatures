@@ -432,6 +432,206 @@ crust("ephemeral_crust_slag_end", "cindara", "clinker", (1, 0, 2), "accent2", "a
 crust("ephemeral_crust_rime", "glacira", "accent", (3, 4, 2), "indigo3", "wool@4")
 crust("ephemeral_crust_prism", "nyxara", "opal", (2, 4, 1), "accent2", "accent_b@3")
 
+# --------------------------------------------------------------------------- wild nest, conservatory heart
+# Their models and blockstates are hand-written with the blocks; these tiles are made to be cut into
+# elements (a low wall, a rim, a bed, small egg boxes), so every 4x4 patch of one reads on its own.
+
+EXTERNAL = set()   # tiles whose model is not written by this file
+
+
+def ext(name: str, habitat: str, ramp: str = None, step: int = 2) -> Tile:
+    EXTERNAL.add(name)
+    return tile(name, habitat, ramp, step)
+
+
+def _speck(x: int, y: int, seed: int) -> int:
+    """A fixed 0..7 value per texel: the nest tiles' grain."""
+    return ((x * 37 + y * 101 + seed * 53) ^ (x * y * 7 + seed)) % 8
+
+
+# look: (habitat, wall ramp, lining ramp, accent ramp, egg shell ramp, egg speckle ramp, wall style)
+NEST_LOOKS = {
+    "burrow": ("titan_green", "earth", "stone", "luna.umber", "luna.umber", "earth", "roots"),
+    "moss": ("titan_green", "moss", "earth", "greenxertz.accent", "greenxertz.cream", "moss", "tufts"),
+    "crystal": ("nyxara", "plum", "silver", "accent", "opal", "accent", "shards"),
+    "ice": ("glacira", "indigo", "wool", "accent", "wool", "accent", "shards"),
+    "ember": ("cindara", "clinker", "ash", "accent", "ash", "accent", "cracks"),
+}
+
+
+def wild_nest(look: str) -> None:
+    habitat, wall, lining, accent, shell, speckle, style = NEST_LOOKS[look]
+    seed = sorted(NEST_LOOKS).index(look) + 3
+
+    # side: grain bands that darken to the ground, a lit lip on top
+    t = ext("wild_nest_%s_side" % look, habitat, wall, 2)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            v = _speck(x, y // 2 if style in ("roots", "tufts") else y, seed)
+            step = 2 + (1 if v == 0 else -1 if v >= 6 else 0) - (1 if y >= 12 else 0)
+            t.px(x, y, wall, step)
+    if style == "roots":
+        for x0, y0, n in ((1, 3, 9), (6, 1, 12), (11, 4, 8), (14, 2, 11)):
+            for i in range(n):
+                t.px((x0 + (i // 3) % 2) % SIZE, y0 + i, wall, 4 if i % 4 else 3)
+                t.px((x0 + 1 + (i // 3) % 2) % SIZE, y0 + i, wall, 0)
+    elif style == "tufts":
+        for x in range(SIZE):
+            drop = 2 + _speck(x, 0, seed) % 4
+            for y in range(drop):
+                t.px(x, y, wall, 4 if y == 0 else 3)
+            t.px(x, drop, wall, 1)
+        for x, y in ((3, 9), (9, 7), (13, 11), (6, 12)):
+            t.px(x, y, accent, 3)
+            t.px(x, y + 1, lining, 1)
+    elif style == "shards":
+        for x0, top, w in ((0, 5, 3), (3, 2, 4), (7, 6, 3), (10, 1, 3), (13, 4, 3)):
+            for x in range(x0, x0 + w):
+                lift = top + abs(x - x0 - w // 2)
+                for y in range(lift, SIZE):
+                    t.px(x, y, wall, 3 if x == x0 else 1 if x == x0 + w - 1 else 2)
+                t.px(x, lift, lining, 4)
+            t.px(x0 + w // 2, top + 2, accent, 3)
+    elif style == "cracks":
+        t.grid(CRACKS, "c=%s2" % accent)
+        for x, y in ((4, 2), (9, 5), (6, 8), (2, 11), (10, 13)):
+            t.px(x, y, accent, 4)
+        for x in range(SIZE):
+            t.px(x, 0, lining, 3 if x % 3 else 2)
+    t.row(15, wall, 0)
+
+    # top: a rim two texels wide round a soft bed
+    t = ext("wild_nest_%s_top" % look, habitat, lining, 2)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            edge = min(x, y, SIZE - 1 - x, SIZE - 1 - y)
+            v = _speck(x, y, seed + 9)
+            if edge < 2:
+                t.px(x, y, wall, (3 if edge == 0 else 2) + (1 if v == 0 else -1 if v == 7 else 0))
+            elif edge == 2:
+                t.px(x, y, wall, 0)
+            else:
+                t.px(x, y, lining, 2 + (1 if v < 2 else -1 if v > 5 else 0) - (1 if edge == 3 else 0))
+    for x, y in ((5, 5), (10, 6), (7, 10), (11, 11), (4, 9)):
+        t.px(x, y, accent, 3 if style != "roots" else 2)
+
+    # egg: shell with a lit crown, speckles; reads whole and in 4x4 cuts
+    t = ext("wild_nest_egg_%s" % look, habitat, shell, 3)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            v = _speck(x, y, seed + 21)
+            step = 3 + (1 if (x % 4 in (0, 1) and y % 4 in (0, 1)) else 0) - (1 if (x % 4 == 3 or y % 4 == 3) else 0)
+            t.px(x, y, shell, step)
+            if v == 0 or (v == 1 and (x + y) % 3 == 0):
+                t.px(x, y, speckle, 3 if speckle == accent or speckle == "accent" else 2)
+
+
+for _look in NEST_LOOKS:
+    wild_nest(_look)
+
+
+def heart_side(name: str, lit: bool) -> None:
+    t = ext(name, "conservatory", "pearl", 2)
+    for y in range(SIZE):
+        for x in range(SIZE):
+            t.px(x, y, "pearl", 2 + (1 if _speck(x, y, 5) == 0 else 0) - (1 if y > 11 else 0))
+    t.frame(0, 0, 16, 16, "rosegold", 2)
+    t.row(0, "rosegold", 4)
+    t.row(15, "rosegold", 0)
+    for x in (0, 15):
+        t.px(x, 0, "rosegold", 1)
+    # leaf-shaped window on a vine stem
+    t.grid("""
+................
+................
+.......rr.......
+......rggr......
+.....rgGGgr.....
+....rgGWWGgr....
+....rgGWWGgr....
+....rgGGGGgr....
+.....rgGGgr.....
+......rggr......
+.......rr.......
+.......tt.......
+..t....tt....t..
+..tt..tttt..tt..
+................
+................
+""".split(), ("r=rosegold3 g=accent_b2 G=accent_b3 W=accent_b4 t=teal2" if lit
+              else "r=rosegold2 g=teal0 G=teal1 W=teal2 t=teal1"))
+    for x, y in ((2, 2), (13, 2), (2, 9), (13, 9)):
+        t.px(x, y, "accent" if lit else "rosegold", 4 if lit else 1)
+
+
+heart_side("conservatory_heart_side", False)
+heart_side("conservatory_heart_side_lit", True)
+
+
+def heart_top(name: str, lit: bool) -> None:
+    t = ext(name, "conservatory", "pearl", 2)
+    t.frame(0, 0, 16, 16, "rosegold", 2)
+    t.frame(1, 1, 14, 14, "pearl", 3)
+    t.grid("""
+................
+................
+.....rrrrrr.....
+...rrttttttrr...
+...rttggggttr...
+..rttgGGGGgttr..
+..rtgGGWWGGgtr..
+..rtgGWWWWGgtr..
+..rtgGWWWWGgtr..
+..rtgGGWWGGgtr..
+..rttgGGGGgttr..
+...rttggggttr...
+...rrttttttrr...
+.....rrrrrr.....
+................
+................
+""".split(), ("r=rosegold3 t=teal2 g=accent_b2 G=accent_b3 W=accent_b4" if lit
+              else "r=rosegold2 t=teal1 g=teal0 G=teal1 W=teal2"))
+    for x, y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+        t.px(x, y, "accent" if lit else "rosegold", 4 if lit else 0)
+
+
+heart_top("conservatory_heart_top", False)
+heart_top("conservatory_heart_top_lit", True)
+
+t = ext("conservatory_heart_bottom", "conservatory", "storm", 1)
+t.frame(0, 0, 16, 16, "rosegold", 1)
+t.bevel(3, 3, 10, 10, "storm", 2)
+for _x, _y in ((2, 2), (13, 2), (2, 13), (13, 13)):
+    t.px(_x, _y, "rosegold", 3)
+t.rect(6, 7, 4, 2, "teal", 1)
+
+# Fleece Mat (a 3-texel slab; its sides read rows 13..15): cloud fleece in soft curls.
+t = ext("fleece_mat", "conservatory", "cloud", 3)
+for _y in range(SIZE):
+    for _x in range(SIZE):
+        _cx, _cy = (_x + (2 if (_y // 4) % 2 else 0)) % 4, _y % 4
+        _step = 3 + (1 if (_cx, _cy) in ((0, 0), (1, 0), (0, 1)) else 0) - (1 if (_cx == 3 or _cy == 3) else 0)
+        if _speck(_x, _y, 31) == 0:
+            _step -= 1
+        t.px(_x, _y, "cloud", _step)
+for _x in range(SIZE):                      # the slab's side band: a lit lip, a shadowed foot
+    t.px(_x, 13, "cloud", 4 if _x % 4 != 3 else 3)
+    t.px(_x, 15, "cloud" if _x % 4 != 1 else "storm", 1 if _x % 4 != 1 else 3)
+for _x, _y in ((5, 2), (10, 9), (2, 10)):
+    t.px(_x, _y, "accent", 3)
+
+GLASS.add("conservatory_heart_glass")
+t = ext("conservatory_heart_glass", "conservatory")   # clear pane, rose-gold leading
+t.frame(0, 0, 16, 16, "rosegold", 3)
+t.col(8, "rosegold", 2, 1, 14)
+for _i in range(5):
+    t.px(7 - _i, 3 + _i, "rosegold", 2)
+    t.px(9 + _i, 3 + _i, "rosegold", 2)
+for _i in range(3):
+    t.px(2 + _i, 12 - _i, "pearl", 4)
+    t.px(11 + _i, 13 - _i, "pearl", 4)
+
+
 # --------------------------------------------------------------------------- models
 
 def cube(parent: str, **textures) -> dict:
@@ -631,7 +831,7 @@ def main(argv: list) -> int:
         body = json.dumps(MODELS[name], indent=2) + "\n"
         failed += not write_text(os.path.join(BLOCK_MODELS, name + ".json"), body, check)
     used = set(v.split("/")[-1] for m in MODELS.values() for v in m["textures"].values())
-    for orphan in sorted(set(TEXTURES) - used):
+    for orphan in sorted(set(TEXTURES) - used - EXTERNAL):
         print("FAIL  textures/block/%s.png is used by no model" % orphan)
         failed += 1
     for name in sorted(MODELS):

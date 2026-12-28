@@ -32,6 +32,10 @@
     {
       "id": "nerocreatures:tyrant_ember",
       "required": false
+    },
+    {
+      "id": "nerocreatures:glimmer_tuft",
+      "required": false
     }
   ]
 }

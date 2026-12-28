@@ -35,6 +35,8 @@ class PennedLivestockTagTest {
     private static final Map<String, String> LIVESTOCK = new TreeMap<>(Map.of(
             "nerocreatures:lode_tortoise", "za.co.neroland.nerocreatures.entity.luna.LodeTortoise",
             "nerocreatures:mossback", "za.co.neroland.nerocreatures.entity.greenxertz.Mossback",
+            "nerocreatures:nimbus_calf", "za.co.neroland.nerocreatures.entity.rare.NimbusCalf",
+            "nerocreatures:opal_strutter", "za.co.neroland.nerocreatures.entity.rare.OpalStrutter",
             "nerocreatures:prism_stag", "za.co.neroland.nerocreatures.entity.nyxara.PrismStag",
             "nerocreatures:rime_yak", "za.co.neroland.nerocreatures.entity.glacira.RimeYak"));
 

@@ -5,13 +5,13 @@
       "slug": "plot",
       "camera": [
         -3,
-        14,
-        26
+        18,
+        30
       ],
       "target": [
-        22,
+        30,
         0,
-        16
+        15
       ],
       "settleTicks": 100
     },
@@ -68,6 +68,48 @@
         32.5,
         1.2,
         25
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "conservatory",
+      "camera": [
+        57.5,
+        2.6,
+        17.5
+      ],
+      "target": [
+        62.5,
+        2,
+        6
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "rare_species",
+      "camera": [
+        56.5,
+        1.8,
+        9.8
+      ],
+      "target": [
+        65,
+        0.6,
+        5.5
+      ],
+      "settleTicks": 60
+    },
+    {
+      "slug": "titan",
+      "camera": [
+        70,
+        3,
+        12.5
+      ],
+      "target": [
+        62.5,
+        5.5,
+        27
       ],
       "settleTicks": 60
     },

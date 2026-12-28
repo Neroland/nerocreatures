@@ -4,7 +4,7 @@
     python tools/gen_bestiary_gates.py           # write the gate files
     python tools/gen_bestiary_gates.py --check   # change nothing; exit 1 if a file is missing, stale or stray
 
-For every species with an art spec (``art/models/<id>.json``, the 38 roster entities) this writes
+For every species in ``bestiary/BestiaryCatalog`` or with an art spec (``art/models/<id>.json``) this writes
 
 - ``data/nerocreatures/neroland_gates/bestiary/scanned/<id>.json``: ``{"scope": "player", "title": "<Name> scanned"}``
 - ``data/nerocreatures/neroland_gates/bestiary/studied/<id>.json``: the same, requiring the scanned gate.
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,10 +24,14 @@ RES = os.path.join(ROOT, "common", "src", "main", "resources")
 GATES = os.path.join(RES, "data", "nerocreatures", "neroland_gates", "bestiary")
 LANG = os.path.join(RES, "assets", "nerocreatures", "lang", "en_us.json")
 SPECS = os.path.join(ROOT, "art", "models")
+CATALOG = os.path.join(ROOT, "common", "src", "main", "java", "za", "co", "neroland", "nerocreatures", "bestiary",
+                       "BestiaryCatalog.java")
 
 
 def species() -> list:
-    return sorted(n[:-5] for n in os.listdir(SPECS) if n.endswith(".json"))
+    with open(CATALOG, encoding="utf-8") as handle:
+        listed = set(re.findall(r'\be\("([a-z_]+)"', handle.read()))
+    return sorted(listed | {n[:-5] for n in os.listdir(SPECS) if n.endswith(".json")})
 
 
 def render(obj: dict) -> bytes:
@@ -55,7 +60,8 @@ def main(argv: list) -> int:
     for rel, data in sorted(files.items()):
         path = os.path.join(GATES, rel)
         current = open(path, "rb").read() if os.path.isfile(path) else None
-        if current == data:
+        # Git may hand the files out with either line ending; only the content counts.
+        if current is not None and current.replace(b"\r\n", b"\n") == data.replace(b"\r\n", b"\n"):
             continue
         if check:
             print("FAIL  %s is %s" % (os.path.relpath(path, ROOT), "missing" if current is None else "stale"))

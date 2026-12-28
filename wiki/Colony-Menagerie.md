@@ -53,7 +53,7 @@ Menagerie can be built without a planet mod.
 
 ## NeroCreatures' creatures and the pen
 
-Since 0.10.0 NeroCreatures adds its four **livestock** species to NeroColonies' `nerocolonies:penned` tag, so a
+NeroCreatures adds its **livestock** species to NeroColonies' `nerocolonies:penned` tag, so a
 colony pen (the one beside a Menagerie, or any other Beastkeeper's pen) keeps them alongside the cows and sheep:
 
 | Species | What the pen does with it |
@@ -62,6 +62,7 @@ colony pen (the one beside a Menagerie, or any other Beastkeeper's pen) keeps th
 | Mossback | Herded, bred on Fern or Short Grass, culled; its drops are gathered. |
 | Prism Stag | Herded, bred on Amethyst Shards, culled; shed antlers lying in the pen are gathered. |
 | Rime Yak | Herded, bred on Sweet Berries, culled. The colony's Rancher shears and milks only vanilla sheep and cows, so the yak's wool and milk are still yours to take. |
+| Opal Strutter, Nimbus Calf | Herded and kept. These [rare species](Rare-Species.md) breed only in a [Conservatory](Conservatory.md), so a pen never breeds them. |
 
 The pens need NeroColonies 1.0.0 or later. Pets (Glacite Wisp, Xertz Forager and the other tameable species),
 mounts, hostile and neutral creatures and bosses are not in the tag and a colony pen leaves them alone.

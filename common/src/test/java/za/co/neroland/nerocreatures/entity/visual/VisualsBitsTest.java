@@ -43,6 +43,19 @@ class VisualsBitsTest {
     }
 
     @Test
+    void brokenMaskRoundTripsAndIsSaved() {
+        int s = VisualsBits.withFlag(VisualsBits.withForm(0, 7), VisualsBits.FLAG_PANNIERS, true);
+        s = VisualsBits.withBroken(s, 0b101001);
+        assertEquals(0b101001, VisualsBits.broken(s));
+        assertEquals(7, VisualsBits.form(s));
+        assertTrue(VisualsBits.flag(s, VisualsBits.FLAG_PANNIERS));
+        assertEquals(VisualsBits.MAX_BROKEN, VisualsBits.broken(VisualsBits.withBroken(s, -1)));
+        assertEquals(0, VisualsBits.withBroken(0, -1) >>> 22, "the mask never spills into the reserved bits");
+        assertEquals(0b101001, VisualsBits.broken(VisualsBits.restorePersistent(0, VisualsBits.persistent(s))));
+        assertEquals(0b101001, VisualsSnapshot.of(s, 0, 0.0F).broken());
+    }
+
+    @Test
     void persistentBitsExcludePoseAndPhase() {
         int s = VisualsBits.withPose(0, 1);
         s = VisualsBits.withPhase(s, 2);

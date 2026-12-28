@@ -1,0 +1,429 @@
+{
+  "format": 1,
+  "id": "glimmer_hare",
+  "name": "Glimmer Hare",
+  "habitat": "conservatory",
+  "size_class": "M",
+  "silhouette": "a small lilac hare sat on big haunches under two tall feather ears, with a cream puff of a tail",
+  "hitbox_guide": [0.5, 0.5],
+  "texture": {"width": 64, "height": 64},
+  "render_type": "cutout",
+  "renderer": {"scale": 1.0, "shadow": 0.3},
+  "materials": ["lilac", "cream"],
+  "accent": "accent",
+  "glow_organs": ["speckles on the haunches and back", "the eye spots of the ear plumes", "eyes"],
+  "radiant": {"lilac": "pearl", "cream": "pearl_light"},
+  "parts": [
+    {
+      "name": "body",
+      "parent": null,
+      "pivot": [0, 19, 1],
+      "rotation": [-8, 0, 0],
+      "cubes": [
+        {"name": "torso", "origin": [-2, -3, -5], "size": [4, 4, 6], "uv": [22, 0]},
+        {"name": "haunch", "origin": [-3, -4, 0], "size": [6, 6, 5], "uv": [0, 0]},
+        {"name": "bib", "origin": [-1.5, -2, -6], "size": [3, 3, 2], "uv": [10, 11]}
+      ]
+    },
+    {
+      "name": "head",
+      "parent": "body",
+      "pivot": [0, -3, -4.5],
+      "rotation": [8, 0, 0],
+      "cubes": [
+        {"name": "skull", "origin": [-2.5, -4, -4], "size": [5, 4, 5], "uv": [42, 0]},
+        {"name": "muzzle", "origin": [-1.5, -2, -5], "size": [3, 2, 1], "uv": [32, 16]},
+        {"name": "cheeks", "origin": [-3, -1.5, -3], "size": [6, 2, 2], "uv": [10, 16]}
+      ]
+    },
+    {
+      "name": "ear_l",
+      "parent": "head",
+      "pivot": [1.5, -4, -0.5],
+      "rotation": [-18, 0, 14],
+      "cubes": [
+        {"name": "shaft", "origin": [-0.5, -5, -0.5], "size": [1, 5, 1], "uv": [34, 10]},
+        {"name": "plume", "origin": [-1.5, -11, -0.5], "size": [3, 6, 1], "uv": [56, 9]},
+        {"name": "tip", "origin": [-0.5, -13, -0.5], "size": [2, 2, 1], "uv": [40, 16]}
+      ]
+    },
+    {
+      "name": "ear_r",
+      "parent": "head",
+      "pivot": [-1.5, -4, -0.5],
+      "rotation": [-18, 0, -14],
+      "uv_like": "ear_l",
+      "cubes": [
+        {"name": "shaft", "origin": [-0.5, -5, -0.5], "size": [1, 5, 1], "uv": [34, 10], "mirror": true},
+        {"name": "plume", "origin": [-1.5, -11, -0.5], "size": [3, 6, 1], "uv": [56, 9], "mirror": true},
+        {"name": "tip", "origin": [-1.5, -13, -0.5], "size": [2, 2, 1], "uv": [40, 16], "mirror": true}
+      ]
+    },
+    {
+      "name": "tail",
+      "parent": "body",
+      "pivot": [0, -2, 5],
+      "rotation": [30, 0, 0],
+      "cubes": [
+        {"name": "puff", "origin": [-1.5, -2, -0.5], "size": [3, 3, 3], "uv": [22, 10]},
+        {"name": "feather", "origin": [-1, -5, 1], "size": [2, 3, 1], "uv": [26, 16]}
+      ]
+    },
+    {
+      "name": "leg_fl",
+      "parent": null,
+      "pivot": [1.5, 20, -3],
+      "rotation": [0, 0, 0],
+      "cubes": [
+        {"name": "leg", "origin": [-0.5, 0, -0.5], "size": [1, 4, 1], "uv": [38, 10]}
+      ]
+    },
+    {
+      "name": "leg_fr",
+      "parent": null,
+      "pivot": [-1.5, 20, -3],
+      "rotation": [0, 0, 0],
+      "uv_like": "leg_fl",
+      "cubes": [
+        {"name": "leg", "origin": [-0.5, 0, -0.5], "size": [1, 4, 1], "uv": [38, 10], "mirror": true}
+      ]
+    },
+    {
+      "name": "leg_rl",
+      "parent": null,
+      "pivot": [2.5, 20, 3.5],
+      "rotation": [0, 0, 0],
+      "cubes": [
+        {"name": "thigh", "origin": [-1, -1, -1.5], "size": [2, 3, 3], "uv": [0, 11]},
+        {"name": "foot", "origin": [-1, 2, -4.5], "size": [2, 2, 5], "uv": [42, 9]}
+      ]
+    },
+    {
+      "name": "leg_rr",
+      "parent": null,
+      "pivot": [-2.5, 20, 3.5],
+      "rotation": [0, 0, 0],
+      "uv_like": "leg_rl",
+      "cubes": [
+        {"name": "thigh", "origin": [-1, -1, -1.5], "size": [2, 3, 3], "uv": [0, 11], "mirror": true},
+        {"name": "foot", "origin": [-1, 2, -4.5], "size": [2, 2, 5], "uv": [42, 9], "mirror": true}
+      ]
+    }
+  ],
+  "procedural": {
+    "swing": [
+      {"part": "leg_fl", "phase": 0, "amplitude": 30},
+      {"part": "leg_fr", "phase": 20, "amplitude": 30},
+      {"part": "leg_rl", "phase": 180, "amplitude": 34},
+      {"part": "leg_rr", "phase": 200, "amplitude": 34}
+    ],
+    "wave": [
+      {"part": "ear_l", "axis": "z", "frequency": 0.09, "phase": 0, "amplitude": 4, "fade_with_walk": false},
+      {"part": "ear_r", "axis": "z", "frequency": 0.09, "phase": 60, "amplitude": 4, "fade_with_walk": false}
+    ],
+    "look": [
+      {"part": "head", "yaw": 0.8, "pitch": 0.6, "limit": 40}
+    ]
+  },
+  "clips": {
+    "idle": {
+      "length": 80,
+      "loop": true,
+      "key_pose": 30,
+      "note": "sits up and listens: nose twitches, one ear swivels after the other, the tail flicks twice",
+      "tracks": {
+        "body": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-10, 0, 0], "ease": "smooth"},
+            {"t": 56, "v": [-10, 0, 0], "ease": "smooth"},
+            {"t": 80, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [8, 12, 0], "ease": "smooth"},
+            {"t": 40, "v": [8, -12, 0], "ease": "smooth"},
+            {"t": 56, "v": [6, 0, 0], "ease": "smooth"},
+            {"t": 80, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 26, "v": [0, 0, -0.25], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 34, "v": [0, 0, -0.25], "ease": "smooth"},
+            {"t": 38, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 80, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "ear_l": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 24, "v": [10, 0, 16], "ease": "smooth"},
+            {"t": 44, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 80, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "ear_r": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 36, "v": [10, 0, -16], "ease": "smooth"},
+            {"t": 56, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 80, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "tail": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 60, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 64, "v": [-20, 0, 0], "ease": "smooth"},
+            {"t": 68, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 72, "v": [-20, 0, 0], "ease": "smooth"},
+            {"t": 76, "v": [0, 0, 0], "ease": "smooth"},
+            {"t": 80, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "move": {
+      "length": 10,
+      "loop": true,
+      "key_pose": 3,
+      "note": "bounding hop: the legs are the swing; the body stretches out and tucks, ears streaming flat behind on the leap",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 3, "v": [0, -2.5, 0], "ease": "smooth"},
+            {"t": 7, "v": [0, -0.5, 0], "ease": "smooth"},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 3, "v": [-14, 0, 0], "ease": "smooth"},
+            {"t": 7, "v": [10, 0, 0], "ease": "smooth"},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 3, "v": [10, 0, 0], "ease": "smooth"},
+            {"t": 7, "v": [-8, 0, 0], "ease": "smooth"},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "ear_l": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 3, "v": [-40, 0, 0], "ease": "smooth"},
+            {"t": 7, "v": [-20, 0, 0], "ease": "smooth"},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "ear_r": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 3, "v": [-40, 0, 0], "ease": "smooth"},
+            {"t": 7, "v": [-20, 0, 0], "ease": "smooth"},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "tail": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 3, "v": [-24, 0, 0], "ease": "smooth"},
+            {"t": 10, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "hurt": {
+      "length": 6,
+      "loop": false,
+      "key_pose": 2,
+      "note": "flinch: flattens, ears clap back, tail fluffs up",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [0, 1, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [14, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "ear_l": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-60, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "ear_r": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-60, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "tail": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 2, "v": [-40, 0, 0], "ease": "smooth"},
+            {"t": 6, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "ability": {
+      "length": 30,
+      "loop": false,
+      "key_pose": 12,
+      "damaging": false,
+      "glow": [
+        {"t": 0, "v": 0.35},
+        {"t": 10, "v": 1.0, "ease": "smooth"},
+        {"t": 22, "v": 1.0, "ease": "smooth"},
+        {"t": 30, "v": 0.35, "ease": "smooth"}
+      ],
+      "note": "glimmer: stands tall on its hind feet with both ears fanned wide and every speckle at full light, then drops back",
+      "tracks": {
+        "body": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [-38, 0, 0], "ease": "smooth"},
+            {"t": 22, "v": [-38, 0, 0], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [0, -2, 1], "ease": "smooth"},
+            {"t": 22, "v": [0, -2, 1], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [30, 0, 0], "ease": "smooth"},
+            {"t": 22, "v": [30, 0, 0], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "ear_l": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [6, 0, 24], "ease": "smooth"},
+            {"t": 22, "v": [6, 0, 24], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "ear_r": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 10, "v": [6, 0, -24], "ease": "smooth"},
+            {"t": 22, "v": [6, 0, -24], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_fl": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [-50, 0, 0], "ease": "smooth"},
+            {"t": 22, "v": [-50, 0, 0], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [0, -3.5, 0], "ease": "smooth"},
+            {"t": 22, "v": [0, -3.5, 0], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_fr": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [-50, 0, 0], "ease": "smooth"},
+            {"t": 22, "v": [-50, 0, 0], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 8, "v": [0, -3.5, 0], "ease": "smooth"},
+            {"t": 22, "v": [0, -3.5, 0], "ease": "smooth"},
+            {"t": 30, "v": [0, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    },
+    "rest": {
+      "length": 20,
+      "loop": false,
+      "key_pose": 20,
+      "damaging": false,
+      "note": "loafs: tucks its feet under, ears laid along the back",
+      "tracks": {
+        "body": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [0, 1.5, 0], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [8, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "head": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-4, 0, 0], "ease": "smooth"}
+          ],
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [0, 1, 1], "ease": "smooth"}
+          ]
+        },
+        "ear_l": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-62, 0, -8], "ease": "smooth"}
+          ]
+        },
+        "ear_r": {
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-62, 0, 8], "ease": "smooth"}
+          ]
+        },
+        "leg_fl": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [0, 0, 1], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-70, 0, 0], "ease": "smooth"}
+          ]
+        },
+        "leg_fr": {
+          "pos": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [0, 0, 1], "ease": "smooth"}
+          ],
+          "rot": [
+            {"t": 0, "v": [0, 0, 0]},
+            {"t": 20, "v": [-70, 0, 0], "ease": "smooth"}
+          ]
+        }
+      }
+    }
+  },
+  "uv_fill": 0.276
+}

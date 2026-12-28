@@ -73,6 +73,8 @@ public final class ClientBestiary {
         BestiaryClientHooks.counts = ClientBestiary::onCounts;
         BestiaryClientHooks.event = ClientBestiary::onEvent;
         BestiaryClientHooks.clear = ClientBestiary::clear;
+        za.co.neroland.nerocreatures.conservatory.ConservatoryClientHook.open =
+                za.co.neroland.nerocreatures.client.ConservatoryScreen::show;
     }
 
     /** Client tick: the key, and the HUD's scan prediction. */

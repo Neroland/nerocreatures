@@ -26,6 +26,8 @@ import za.co.neroland.nerocreatures.block.HabitatFields;
 import za.co.neroland.nerocreatures.boss.BossFights;
 import za.co.neroland.nerocreatures.boss.BossSpawns;
 import za.co.neroland.nerocreatures.config.NeroCreaturesConfig;
+import za.co.neroland.nerocreatures.ecosystem.BalanceRules;
+import za.co.neroland.nerocreatures.ecosystem.WildBalance;
 import za.co.neroland.nerocreatures.entity.asteroid.GravityTether;
 import za.co.neroland.nerocreatures.entity.greenxertz.DriftLeviathan;
 import za.co.neroland.nerocreatures.entity.luna.LunaSpawnGates;
@@ -33,6 +35,7 @@ import za.co.neroland.nerocreatures.entity.wrecks.ScrapHulkAssembly;
 import za.co.neroland.nerocreatures.entity.wrecks.WrecksSpawnGates;
 import za.co.neroland.nerocreatures.item.gear.CreatureGear;
 import za.co.neroland.nerocreatures.registry.ModEntities;
+import za.co.neroland.nerocreatures.titan.Titans;
 
 /**
  * NeroCreatures' natural-spawn engine.
@@ -309,8 +312,11 @@ public final class CreatureSpawns {
         GravityTether.sweepIfDue(server);
         // Creature gear's passive effects (cloak, greaves, boots, bulwark, amulet); own cadence.
         CreatureGear.serverTick(server);
+        Titans.serverTick(server);
         // Gallery demo plates and running demo scripts (creative players on a plate only).
         za.co.neroland.nerocreatures.gallery.GalleryDemos.serverTick(server);
+        // Living ecosystem: herds and nest territories, once a second.
+        za.co.neroland.nerocreatures.ecosystem.Ecosystem.serverTick(server);
         if (RULES.isEmpty() || !NeroCreaturesConfig.SPAWNS_ENABLED.get()) {
             return;
         }
@@ -338,10 +344,12 @@ public final class CreatureSpawns {
     public static void reset() {
         tickCounter = 0;
         CreatureCensus.reset();
+        Titans.reset();
         BossSpawns.reset();
         BossFights.reset();
         ScrapHulkAssembly.reset();
         za.co.neroland.nerocreatures.gallery.GalleryDemos.reset();
+        za.co.neroland.nerocreatures.ecosystem.Ecosystem.reset();
     }
 
     private static void sweep(ServerLevel level) {
@@ -382,7 +390,12 @@ public final class CreatureSpawns {
                 || !overworldRoom(level, pick.rule())) {
             return false;
         }
-        return placeGroup(level, pick.rule(), pick.pos(), random) > 0;
+        if (placeGroup(level, pick.rule(), pick.pos(), random) <= 0) {
+            return false;
+        }
+        // Living ecosystem: now and then newcomers settle down and build a wild nest.
+        za.co.neroland.nerocreatures.ecosystem.WildNests.maybeFound(level, pick.pos(), pick.rule().creatureId(), random);
+        return true;
     }
 
     /** An overworld-capped rule needs room under {@code overworldSpawnCap} in the overworld. */
@@ -468,6 +481,8 @@ public final class CreatureSpawns {
         if (multiplier <= 0.0D) {
             return null;
         }
+        // Living ecosystem: a side that is doing badly here turns up less, one that thrives more.
+        BalanceRules.Levels wild = WildBalance.levelsAt(level, candidates.surface);
         double total = 0.0D;
         List<Pick> eligible = new ArrayList<>(RULES.size());
         for (SpawnRule rule : RULES) {
@@ -482,7 +497,8 @@ public final class CreatureSpawns {
                 }
                 // Lure Beacons raise one species (hard cap 8x); Sonic Wards zero hostiles nearby.
                 double weight = rule.weight() * multiplier
-                        * HabitatFields.spawnWeightFactor(level, pos, rule.creatureId(), type);
+                        * HabitatFields.spawnWeightFactor(level, pos, rule.creatureId(), type)
+                        * WildBalance.spawnFactor(wild, type);
                 if (weight <= 0.0D) {
                     continue;
                 }

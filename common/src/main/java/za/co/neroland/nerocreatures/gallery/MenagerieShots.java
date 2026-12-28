@@ -7,9 +7,9 @@ import java.util.List;
  * The capture harness's shot list, built from {@link MenagerieLayout} so the camera always matches the
  * scene. Pure: offsets from the gallery origin, with {@code y} relative to the floor layer {@code F}.
  *
- * <p>Sets (Menagerie pass, 160 shots): {@code overview} 3, {@code pavilions} 11, {@code creatures} 38,
- * {@code abilities} 46, {@code alphas} 16, {@code radiant} 14, {@code bosses} 16, {@code rows} 16. The
- * {@code grid} pass is separate (9 shots).
+ * <p>Sets (Menagerie pass, 181 shots): {@code overview} 3, {@code pavilions} 13, {@code creatures} 41,
+ * {@code abilities} 52, {@code alphas} 16, {@code radiant} 17, {@code bosses} 16, {@code rows} 18,
+ * {@code titans} 5. The {@code grid} pass is separate (9 shots).
  */
 public final class MenagerieShots {
 
@@ -32,7 +32,7 @@ public final class MenagerieShots {
     }
 
     public static final List<String> SETS = List.of("overview", "pavilions", "creatures", "abilities", "alphas",
-            "radiant", "bosses", "rows");
+            "radiant", "bosses", "rows", "titans");
 
     private static Shot shot(String set, String name, double cx, double cy, double cz, double tx, double ty,
             double tz) {
@@ -59,6 +59,7 @@ public final class MenagerieShots {
             case "radiant" -> radiant();
             case "bosses" -> bosses();
             case "rows" -> rows();
+            case "titans" -> titans();
             default -> List.of();
         };
     }
@@ -90,6 +91,8 @@ public final class MenagerieShots {
                     outer + 0.5, 1.8, bay.row().z(6) + 0.5));
         }
         out.add(shot("pavilions", "pavilion_leviathan", 42.5, 1.6, 3.5, 42.5, 6.5, 10.5));
+        out.add(shot("pavilions", "pavilion_conservatory", 58.5, 3.4, 0.5, 65.0, 2.4, -9.5));
+        out.add(shot("pavilions", "pavilion_wild", 70.0, 3.2, 0.5, 63.5, 1.6, 10.0));
         return out;
     }
 
@@ -134,6 +137,9 @@ public final class MenagerieShots {
         }
         for (MenagerieLayout.BossPose pose : MenagerieLayout.BOSS_POSES) {
             out.add(withDemo(bossPortrait("abilities", "ability_" + pose.suffix(), pose), pose.suffix()));
+        }
+        for (MenagerieLayout.TitanPose pose : MenagerieLayout.TITANS) {
+            out.add(withDemo(titanPortrait("abilities", "ability_" + pose.entity(), pose), pose.entity()));
         }
         return out;
     }
@@ -188,11 +194,35 @@ public final class MenagerieShots {
         return out;
     }
 
+    /** From the front, a little to one side, far enough back to take the whole titan in. */
+    private static Shot titanPortrait(String set, String name, MenagerieLayout.TitanPose pose) {
+        double[] size = MenagerieLayout.size(pose.entity());
+        double m = Math.max(size[0], size[1]);
+        double ex = pose.x() + 0.5;
+        double ez = pose.z() + 0.5;
+        double y0 = 1 + pose.hover();
+        double ahead = 4 + 1.2 * m;
+        double aside = 0.6 * m;
+        double cx = ex + pose.faceX() * ahead + Math.abs(pose.faceZ()) * aside;
+        double cz = ez + pose.faceZ() * ahead + Math.abs(pose.faceX()) * aside;
+        return shot(set, name, cx, Math.max(2.5, y0 + 0.45 * size[1]), cz, ex, y0 + 0.5 * size[1], ez);
+    }
+
+    private static List<Shot> titans() {
+        List<Shot> out = new ArrayList<>();
+        out.add(shot("titans", "titan_field", 60.5, 13, 0.5, 92, 3, 0.5));
+        for (MenagerieLayout.TitanPose pose : MenagerieLayout.TITANS) {
+            out.add(titanPortrait("titans", "titan_" + pose.entity(), pose));
+        }
+        out.add(shot("titans", "titan_gear", 88.5, 3.2, -0.8, 88.5, 2.6, -4.5));
+        return out;
+    }
+
     private static List<Shot> rows() {
         List<Shot> out = new ArrayList<>();
         out.add(shot("rows", "blocks_row", -44.5, 2.6, 30.5, -44.5, 2.0, 23.5));
         for (int b = 0; b < MenagerieLayout.HABITAT_BLOCKS.size(); b++) {
-            double x = MenagerieLayout.BLOCKS_FIRST_X + 2 * b + 0.5;
+            double x = MenagerieLayout.blockX(b) + 0.5;
             out.add(shot("rows", "block_" + MenagerieLayout.HABITAT_BLOCKS.get(b), x + 0.6, 2.9, 26.0, x, 2.5,
                     23.5));
         }

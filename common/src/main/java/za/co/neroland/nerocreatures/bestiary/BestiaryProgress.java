@@ -28,6 +28,7 @@ import za.co.neroland.nerocreatures.bestiary.BestiaryRules.StudyKind;
 import za.co.neroland.nerocreatures.bestiary.BestiaryRules.Tier;
 import za.co.neroland.nerocreatures.breeding.SpeciesProfile;
 import za.co.neroland.nerocreatures.breeding.SpeciesProfiles;
+import za.co.neroland.nerocreatures.config.NeroCreaturesConfig;
 import za.co.neroland.nerocreatures.data.CreatureOwnershipState;
 import za.co.neroland.nerocreatures.data.OwnedCreature;
 import za.co.neroland.nerocreatures.network.BestiaryCountsPayload;
@@ -197,6 +198,9 @@ public final class BestiaryProgress {
         } else {
             ProgressionGates.open(server, owner, CreatureMilestones.FIRST_BREED);
         }
+        if (za.co.neroland.nerocreatures.conservatory.RarePairs.get().isRare(EntityType.getKey(type).getPath())) {
+            ProgressionGates.open(server, owner, CreatureMilestones.FIRST_RARE_SPECIES);
+        }
         entryOf(type).ifPresent(entry -> {
             StudyKind study = BestiaryRules.studyKind(entry.kind());
             if (study == StudyKind.TAME_OR_BREED || study == StudyKind.HARVEST_OR_BREED) {
@@ -364,7 +368,10 @@ public final class BestiaryProgress {
         if (server == null || ProgressionGates.isOpen(server, player, CreatureMilestones.BESTIARY_COMPLETE)) {
             return;
         }
-        if (allStudied(BestiaryCatalog.entries(), id -> ProgressionGates.isOpen(server, player, studiedGate(id)))) {
+        // With titans switched off nobody can study one, so they are not asked for.
+        List<Entry> asked = NeroCreaturesConfig.TITANS_ENABLED.get() ? BestiaryCatalog.entries()
+                : BestiaryCatalog.entries().stream().filter(entry -> !entry.titan()).toList();
+        if (allStudied(asked, id -> ProgressionGates.isOpen(server, player, studiedGate(id)))) {
             ProgressionGates.open(server, player, CreatureMilestones.BESTIARY_COMPLETE);
         }
     }

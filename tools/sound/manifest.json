@@ -5457,6 +5457,785 @@
       ]
     },
     {
+      "id": "mountainback.ambient",
+      "sound_event": "nerocreatures:mountainback.ambient",
+      "owner": "mountainback",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "idle",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.mountainback.ambient",
+      "subtitle": "Mountainback rumbles",
+      "volume": 0.96,
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "range": 56,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/mountainback_ambient_1",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/mountainback_ambient_1.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 21928,
+          "pcm_sha256": "1691598f565c4d840499d0ce34b90270779cd5eab0f7c09cb761d4601beb305c",
+          "ogg_sha256": "453d6b15170b207f7a69d318271082edfc2c80f93b4a422e36ef778ce8c03120"
+        },
+        {
+          "name": "nerocreatures:entity/mountainback_ambient_2",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/mountainback_ambient_2.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 21879,
+          "pcm_sha256": "7bb11e5aa4680f9d1ce0b526c57689be293c588a2aaae699a3fe3bbb5a8817d5",
+          "ogg_sha256": "419a3362e653c94eb1e8414741e357a99439f136cc1a830fb177fde6813a2db8"
+        }
+      ]
+    },
+    {
+      "id": "mountainback.hurt",
+      "sound_event": "nerocreatures:mountainback.hurt",
+      "owner": "mountainback",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "hurt",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.mountainback.hurt",
+      "subtitle": "Mountainback hurts",
+      "volume": 1.2,
+      "pitch": [
+        0.9,
+        1.15
+      ],
+      "range": 56,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/mountainback_hurt",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/mountainback_hurt.ogg",
+          "seconds": 0.85,
+          "peak_dbfs": -3.0,
+          "bytes": 9737,
+          "pcm_sha256": "6528972d744d7ec949dc6486e5c16191925013575b713e58df2360296eab34b0",
+          "ogg_sha256": "9940564d5adef1b6bcaa7d081727a46e67db2587a343e671b55ebb62f66f84c4"
+        }
+      ]
+    },
+    {
+      "id": "mountainback.death",
+      "sound_event": "nerocreatures:mountainback.death",
+      "owner": "mountainback",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "death",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.mountainback.death",
+      "subtitle": "Mountainback dies",
+      "volume": 1.2,
+      "pitch": [
+        0.92,
+        1.05
+      ],
+      "range": 56,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/mountainback_death",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/mountainback_death.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 22130,
+          "pcm_sha256": "c665b078fec139ce5ed3d0b6903956fe0d1a1a23793f49f9c4e931cc41c2a385",
+          "ogg_sha256": "e52115c17f37cc5063216f468aa4a52edfa55b95e1d33e8241719009ba71b625"
+        }
+      ]
+    },
+    {
+      "id": "mountainback.step",
+      "sound_event": "nerocreatures:mountainback.step",
+      "owner": "mountainback",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "each footfall",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.mountainback.step",
+      "subtitle": "Mountainback treads",
+      "volume": 1.3,
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "range": 48,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/mountainback_step",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/mountainback_step.ogg",
+          "seconds": 1.38,
+          "peak_dbfs": -3.0,
+          "bytes": 13400,
+          "pcm_sha256": "b59e4c6402868178a3e9d036bd7f819d2b124035dae05e0f36c9f4ea2cf35ad2",
+          "ogg_sha256": "3759ead0c283b7ab357738f7ada963133ceef680f6935eec0f758f0337fba9af"
+        }
+      ]
+    },
+    {
+      "id": "mountainback.stomp",
+      "sound_event": "nerocreatures:mountainback.stomp",
+      "owner": "mountainback",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "stomp windup and impact (ability); the hit lands 1.1 s in",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.mountainback.stomp",
+      "subtitle": "Mountainback stomps",
+      "volume": 1.6,
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "range": 64,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/mountainback_stomp",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/mountainback_stomp.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 20882,
+          "pcm_sha256": "6bba6ccbc127f526fe0c8c97894ebf0b1973b263bea05637aeb200b5729fe920",
+          "ogg_sha256": "afa77ee15d6e55a09fa7459d02dd1223b7230b1a8474c5f283271c7a1d11dfca"
+        }
+      ]
+    },
+    {
+      "id": "stiltstrider.ambient",
+      "sound_event": "nerocreatures:stiltstrider.ambient",
+      "owner": "stiltstrider",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "idle",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.stiltstrider.ambient",
+      "subtitle": "Stiltstrider creaks",
+      "volume": 0.96,
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "range": 48,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/stiltstrider_ambient_1",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/stiltstrider_ambient_1.ogg",
+          "seconds": 1.4,
+          "peak_dbfs": -3.0,
+          "bytes": 17443,
+          "pcm_sha256": "962663efaad7c2b7cd207696ef7e8b87ebc63cb7f009a069d752c5d7c73de8e5",
+          "ogg_sha256": "c3e8d4deeb047a1d2b8295f895ddf403e26447f0a5ff34b96c3e5d56594df0f0"
+        },
+        {
+          "name": "nerocreatures:entity/stiltstrider_ambient_2",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/stiltstrider_ambient_2.ogg",
+          "seconds": 1.4,
+          "peak_dbfs": -3.0,
+          "bytes": 17979,
+          "pcm_sha256": "d5a0a96daaee242a7d8d8a5ff04a4dddc4222cdab1c5cc5a7cbe72c17430598e",
+          "ogg_sha256": "0eecbf441dae99f52a21c5a8b0bbd4f7ab9a5cb26960f130f2cd2d02f73ad577"
+        }
+      ]
+    },
+    {
+      "id": "stiltstrider.hurt",
+      "sound_event": "nerocreatures:stiltstrider.hurt",
+      "owner": "stiltstrider",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "hurt",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.stiltstrider.hurt",
+      "subtitle": "Stiltstrider hurts",
+      "volume": 1.2,
+      "pitch": [
+        0.9,
+        1.15
+      ],
+      "range": 48,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/stiltstrider_hurt",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/stiltstrider_hurt.ogg",
+          "seconds": 0.64,
+          "peak_dbfs": -3.0,
+          "bytes": 8741,
+          "pcm_sha256": "32698aca9a4778dc9d36ebd6a7bd2ed6cd64a79154b79a1837576e0c38d69047",
+          "ogg_sha256": "2f849456ffef42dceb23139084a3d54b3b087b99ad13d12ea7f8dd0c4a68fc47"
+        }
+      ]
+    },
+    {
+      "id": "stiltstrider.death",
+      "sound_event": "nerocreatures:stiltstrider.death",
+      "owner": "stiltstrider",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "death",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.stiltstrider.death",
+      "subtitle": "Stiltstrider dies",
+      "volume": 1.2,
+      "pitch": [
+        0.92,
+        1.05
+      ],
+      "range": 48,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/stiltstrider_death",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/stiltstrider_death.ogg",
+          "seconds": 2.2,
+          "peak_dbfs": -3.0,
+          "bytes": 26592,
+          "pcm_sha256": "a463f3dc6c9fa902bf2a4dbfa0a58aa2e0ebc3bfcd53f4829d2f46e64939b64f",
+          "ogg_sha256": "06f79f98581f6c632034c77863d68fcdbcf0281e15c81018b983e252bda561b7"
+        }
+      ]
+    },
+    {
+      "id": "stiltstrider.step",
+      "sound_event": "nerocreatures:stiltstrider.step",
+      "owner": "stiltstrider",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "each footfall",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.stiltstrider.step",
+      "subtitle": "Stiltstrider steps",
+      "volume": 1.2,
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "range": 48,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/stiltstrider_step",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/stiltstrider_step.ogg",
+          "seconds": 1.32,
+          "peak_dbfs": -3.0,
+          "bytes": 13309,
+          "pcm_sha256": "3034b987fb85ce8ac3795be429201c72b52d54ce695f89834a9ca09e4898465f",
+          "ogg_sha256": "ee7758a52f9c102b27595b2aad597eebe696cd5fedd79fe9540c088376c02ff7"
+        }
+      ]
+    },
+    {
+      "id": "stiltstrider.sweep",
+      "sound_event": "nerocreatures:stiltstrider.sweep",
+      "owner": "stiltstrider",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "leg sweep windup and swing (ability)",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.stiltstrider.sweep",
+      "subtitle": "Stiltstrider sweeps a leg",
+      "volume": 1.5,
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "range": 56,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/stiltstrider_sweep",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/stiltstrider_sweep.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 22365,
+          "pcm_sha256": "f292b051e1cd66a084ab056304168715d0268b48e00b6f567fdb4e8ac17d08e7",
+          "ogg_sha256": "fb402df97afe4555f2b1771460c059b6654f35385558383ea6ea11afb842605f"
+        }
+      ]
+    },
+    {
+      "id": "skyrafter.ambient",
+      "sound_event": "nerocreatures:skyrafter.ambient",
+      "owner": "skyrafter",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "idle",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.skyrafter.ambient",
+      "subtitle": "Skyrafter sings overhead",
+      "volume": 0.96,
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "range": 64,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/skyrafter_ambient_1",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/skyrafter_ambient_1.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 22103,
+          "pcm_sha256": "d4b4dc2326c064fc58ac70edba969e05ee25fc86dd35d3b75db3df54924f90db",
+          "ogg_sha256": "bd035b4081b3fdc1629b395e5e5aae00159311159d1b94ea13e6784bde27d4fa"
+        },
+        {
+          "name": "nerocreatures:entity/skyrafter_ambient_2",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/skyrafter_ambient_2.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 21972,
+          "pcm_sha256": "0d741a032483cd1c22dfb71dec070b4eee859f4cd5d17fd697defb9bdf5e9e74",
+          "ogg_sha256": "9039fb2691bf55d48d0ae6337d402f4ce6aaf5c64b0337e01e82cc6521582d9e"
+        }
+      ]
+    },
+    {
+      "id": "skyrafter.hurt",
+      "sound_event": "nerocreatures:skyrafter.hurt",
+      "owner": "skyrafter",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "hurt",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.skyrafter.hurt",
+      "subtitle": "Skyrafter hurts",
+      "volume": 1.2,
+      "pitch": [
+        0.9,
+        1.15
+      ],
+      "range": 64,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/skyrafter_hurt",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/skyrafter_hurt.ogg",
+          "seconds": 0.95,
+          "peak_dbfs": -3.0,
+          "bytes": 10579,
+          "pcm_sha256": "a1c122b8a27995fd1620119414c7495ee85e5a260f238a0386bbf08c296c7b9f",
+          "ogg_sha256": "5c487519a4ca0d5ba2572519b5c42c09950b72f4d06f1f2959c38a7108646513"
+        }
+      ]
+    },
+    {
+      "id": "skyrafter.death",
+      "sound_event": "nerocreatures:skyrafter.death",
+      "owner": "skyrafter",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "death",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.skyrafter.death",
+      "subtitle": "Skyrafter dies",
+      "volume": 1.2,
+      "pitch": [
+        0.92,
+        1.05
+      ],
+      "range": 64,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/skyrafter_death",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/skyrafter_death.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 22184,
+          "pcm_sha256": "b925837cfc4a492c528176aca3b26319318b3325dccbaa445c0c73e27f5bcb55",
+          "ogg_sha256": "ce2783be065f63a584056c571ea7427beb18599be8822e3150c86013b2220323"
+        }
+      ]
+    },
+    {
+      "id": "skyrafter.gust",
+      "sound_event": "nerocreatures:skyrafter.gust",
+      "owner": "skyrafter",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "downdraught gust (ability)",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.skyrafter.gust",
+      "subtitle": "Skyrafter beats its sails",
+      "volume": 1.5,
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "range": 64,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/skyrafter_gust",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/skyrafter_gust.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 24039,
+          "pcm_sha256": "051d6e86111d38030ec020f7747580c0c7cd6d2fec3187a80d1697be404a6c10",
+          "ogg_sha256": "d9b1e23d032cfb8a2c2f7116579bd00b4a5dd1b9223fa69a3c7fe7eb659b68af"
+        }
+      ]
+    },
+    {
+      "id": "skyrafter.fall",
+      "sound_event": "nerocreatures:skyrafter.fall",
+      "owner": "skyrafter",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "grounded after its sails break (rest); the impact is 1.75 s in",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.skyrafter.fall",
+      "subtitle": "Skyrafter falls",
+      "volume": 1.6,
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "range": 64,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/skyrafter_fall",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/skyrafter_fall.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 23214,
+          "pcm_sha256": "637b3926ae8a22dd142ffe5eca7f5940ef6734b258eb1481d67760ee524777ce",
+          "ogg_sha256": "2cf8cb8311a3f25eeed47ad2daa1e36ca8b33024f46c3999660ec80cb070df9b"
+        }
+      ]
+    },
+    {
+      "id": "titan.weak_point_break",
+      "sound_event": "nerocreatures:titan.weak_point_break",
+      "owner": "titan",
+      "owner_kind": "entity",
+      "habitat": "titan",
+      "used_for": "a titan's weak point breaks",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.titan.weak_point_break",
+      "subtitle": "Weak point shatters",
+      "volume": 1.5,
+      "pitch": [
+        0.9,
+        1.05
+      ],
+      "range": 48,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/titan_weak_point_break",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/titan_weak_point_break.ogg",
+          "seconds": 2.1,
+          "peak_dbfs": -3.0,
+          "bytes": 19460,
+          "pcm_sha256": "0c013b78e9945bcd1b4e027fcd1aad056611dbee82a452360096aa993f6f0a92",
+          "ogg_sha256": "4a0595302288785d0d7f44b624a6d50770f09b5a945b47d44f0865b71f58207b"
+        }
+      ]
+    },
+    {
+      "id": "glimmer_hare.ambient",
+      "sound_event": "nerocreatures:glimmer_hare.ambient",
+      "owner": "glimmer_hare",
+      "owner_kind": "entity",
+      "habitat": "conservatory",
+      "used_for": "idle",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.glimmer_hare.ambient",
+      "subtitle": "Glimmer Hare chitters",
+      "volume": 0.56,
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "range": 16,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/glimmer_hare_ambient_1",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/glimmer_hare_ambient_1.ogg",
+          "seconds": 0.545,
+          "peak_dbfs": -3.0,
+          "bytes": 7909,
+          "pcm_sha256": "fd1a2c3fab89489dfbdaa9673a93457a0a3748b4012520ef35dc9858e8d453a5",
+          "ogg_sha256": "39bec491d5baa9f0834e66b8b68e88ccd39cc03bbc44e0d0b0d2f98f9e8ffc63"
+        },
+        {
+          "name": "nerocreatures:entity/glimmer_hare_ambient_2",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/glimmer_hare_ambient_2.ogg",
+          "seconds": 0.545,
+          "peak_dbfs": -3.0,
+          "bytes": 7839,
+          "pcm_sha256": "737ea4e0a97bf2bdfd2ee277ed1954f3d49df528c306288a42586a71fc8ffefa",
+          "ogg_sha256": "4dbd26c4cb83ce9c4bab240260010cddaade0e1f3e40bf981b57d466b42ffbc3"
+        }
+      ]
+    },
+    {
+      "id": "glimmer_hare.hurt",
+      "sound_event": "nerocreatures:glimmer_hare.hurt",
+      "owner": "glimmer_hare",
+      "owner_kind": "entity",
+      "habitat": "conservatory",
+      "used_for": "hurt",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.glimmer_hare.hurt",
+      "subtitle": "Glimmer Hare hurts",
+      "volume": 0.7,
+      "pitch": [
+        0.9,
+        1.15
+      ],
+      "range": 16,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/glimmer_hare_hurt",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/glimmer_hare_hurt.ogg",
+          "seconds": 0.402,
+          "peak_dbfs": -3.0,
+          "bytes": 6280,
+          "pcm_sha256": "dcab939a08f23ee425cc846be2f8da228234e0d0476ad23c20e05d84d89ff266",
+          "ogg_sha256": "4987ac496ff733943dc0abcd5c6a02bbf6543b0872c3b7e9e1d087afd724b8d7"
+        }
+      ]
+    },
+    {
+      "id": "glimmer_hare.death",
+      "sound_event": "nerocreatures:glimmer_hare.death",
+      "owner": "glimmer_hare",
+      "owner_kind": "entity",
+      "habitat": "conservatory",
+      "used_for": "death",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.glimmer_hare.death",
+      "subtitle": "Glimmer Hare dies",
+      "volume": 0.7,
+      "pitch": [
+        0.92,
+        1.05
+      ],
+      "range": 16,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/glimmer_hare_death",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/glimmer_hare_death.ogg",
+          "seconds": 0.66,
+          "peak_dbfs": -3.0,
+          "bytes": 9294,
+          "pcm_sha256": "d34707220c7296b1fe5fcc65db21d90b61d21b16ba9d4f5957a5f1f403a8800a",
+          "ogg_sha256": "2e2dd9df4a08a89612e18f6a51bd259e26cea1fc1c0b2c18c468f120acf873e8"
+        }
+      ]
+    },
+    {
+      "id": "opal_strutter.ambient",
+      "sound_event": "nerocreatures:opal_strutter.ambient",
+      "owner": "opal_strutter",
+      "owner_kind": "entity",
+      "habitat": "conservatory",
+      "used_for": "idle",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.opal_strutter.ambient",
+      "subtitle": "Opal Strutter coos",
+      "volume": 0.72,
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "range": 16,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/opal_strutter_ambient_1",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/opal_strutter_ambient_1.ogg",
+          "seconds": 0.58,
+          "peak_dbfs": -3.0,
+          "bytes": 8466,
+          "pcm_sha256": "bcdda387cff6188810b3ee561adaf3d0fe55e4394827057e1b3d9e1f37bb45ee",
+          "ogg_sha256": "c6201e9f4d993761a1973cd9266d9f8ec3c2fceece0874180612c9c54f651cf4"
+        },
+        {
+          "name": "nerocreatures:entity/opal_strutter_ambient_2",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/opal_strutter_ambient_2.ogg",
+          "seconds": 0.58,
+          "peak_dbfs": -3.0,
+          "bytes": 8474,
+          "pcm_sha256": "34c76932ae80442a82375327fa92bb4c2955db6765bbc045614aa46438e911e8",
+          "ogg_sha256": "1aaf692d723bf92485f909702f7f948831afb04e8c2b3915b8dda703cdb40a00"
+        }
+      ]
+    },
+    {
+      "id": "opal_strutter.hurt",
+      "sound_event": "nerocreatures:opal_strutter.hurt",
+      "owner": "opal_strutter",
+      "owner_kind": "entity",
+      "habitat": "conservatory",
+      "used_for": "hurt",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.opal_strutter.hurt",
+      "subtitle": "Opal Strutter hurts",
+      "volume": 0.9,
+      "pitch": [
+        0.9,
+        1.15
+      ],
+      "range": 16,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/opal_strutter_hurt",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/opal_strutter_hurt.ogg",
+          "seconds": 0.41,
+          "peak_dbfs": -3.0,
+          "bytes": 6727,
+          "pcm_sha256": "e5551fac4d9893479806c003e51364630fbc1a75007eb9f6027effdf84243126",
+          "ogg_sha256": "ebcdfe98af8fb7d9ec442339b92b0220a77183c11c134589f733502d37904a3b"
+        }
+      ]
+    },
+    {
+      "id": "opal_strutter.death",
+      "sound_event": "nerocreatures:opal_strutter.death",
+      "owner": "opal_strutter",
+      "owner_kind": "entity",
+      "habitat": "conservatory",
+      "used_for": "death",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.opal_strutter.death",
+      "subtitle": "Opal Strutter dies",
+      "volume": 0.9,
+      "pitch": [
+        0.92,
+        1.05
+      ],
+      "range": 16,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/opal_strutter_death",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/opal_strutter_death.ogg",
+          "seconds": 0.88,
+          "peak_dbfs": -3.0,
+          "bytes": 11391,
+          "pcm_sha256": "41ae51342197f165cc22acdba67ed36672cda7d7159ff4e75aa135a61ebbcbd2",
+          "ogg_sha256": "626ffddac8983c2117129717b5586aedaf71ce6a137e3dc57f45491340efe8fb"
+        }
+      ]
+    },
+    {
+      "id": "nimbus_calf.ambient",
+      "sound_event": "nerocreatures:nimbus_calf.ambient",
+      "owner": "nimbus_calf",
+      "owner_kind": "entity",
+      "habitat": "conservatory",
+      "used_for": "idle",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.nimbus_calf.ambient",
+      "subtitle": "Nimbus Calf bleats",
+      "volume": 0.72,
+      "pitch": [
+        0.9,
+        1.1
+      ],
+      "range": 16,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/nimbus_calf_ambient_1",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/nimbus_calf_ambient_1.ogg",
+          "seconds": 0.63,
+          "peak_dbfs": -3.0,
+          "bytes": 8842,
+          "pcm_sha256": "3c114f5073244e8dc0ae4cc7a4486f1c7bf7fd05628e526f5411b6e6197e4222",
+          "ogg_sha256": "497c5257131c59d38cb3f4cceb80f7c1bb27ba34dedd558706bb46f0efef31d2"
+        },
+        {
+          "name": "nerocreatures:entity/nimbus_calf_ambient_2",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/nimbus_calf_ambient_2.ogg",
+          "seconds": 0.63,
+          "peak_dbfs": -3.0,
+          "bytes": 8797,
+          "pcm_sha256": "43aadea768ba623c7079ad00248c9b53ea96d59ad487386d28617c4349581075",
+          "ogg_sha256": "13723f652e0522df977cd8c9243efe30a01a453d5ac3b44506dac0814fd5254a"
+        }
+      ]
+    },
+    {
+      "id": "nimbus_calf.hurt",
+      "sound_event": "nerocreatures:nimbus_calf.hurt",
+      "owner": "nimbus_calf",
+      "owner_kind": "entity",
+      "habitat": "conservatory",
+      "used_for": "hurt",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.nimbus_calf.hurt",
+      "subtitle": "Nimbus Calf hurts",
+      "volume": 0.9,
+      "pitch": [
+        0.9,
+        1.15
+      ],
+      "range": 16,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/nimbus_calf_hurt",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/nimbus_calf_hurt.ogg",
+          "seconds": 0.45,
+          "peak_dbfs": -3.0,
+          "bytes": 6941,
+          "pcm_sha256": "fc3dd4a4d447a818c0cfcf809a8dbbacdaeec003f020593bb696a6c5709d222b",
+          "ogg_sha256": "2ee4c10dcefe8f9f39c2942d11e5dbbe0094ebb7b400af8f3cf6da7a37f09dec"
+        }
+      ]
+    },
+    {
+      "id": "nimbus_calf.death",
+      "sound_event": "nerocreatures:nimbus_calf.death",
+      "owner": "nimbus_calf",
+      "owner_kind": "entity",
+      "habitat": "conservatory",
+      "used_for": "death",
+      "category": "neutral",
+      "subtitle_key": "subtitles.nerocreatures.nimbus_calf.death",
+      "subtitle": "Nimbus Calf dies",
+      "volume": 0.9,
+      "pitch": [
+        0.92,
+        1.05
+      ],
+      "range": 16,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:entity/nimbus_calf_death",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/entity/nimbus_calf_death.ogg",
+          "seconds": 0.99,
+          "peak_dbfs": -3.0,
+          "bytes": 12034,
+          "pcm_sha256": "d90b1e62d6bb48a6e1346c337f23bbfe9df0207b686533233c205a2edcf50cee",
+          "ogg_sha256": "b70df853a0094a6b85a96e28387959b7dd86bc73f99c4293d14b3e05529a0ffe"
+        }
+      ]
+    },
+    {
       "id": "incubator.hatch",
       "sound_event": "nerocreatures:incubator.hatch",
       "owner": "incubator",
@@ -5772,6 +6551,93 @@
           "bytes": 7456,
           "pcm_sha256": "6b0b5b9238196776be38d0e537c73cbdaa604bfba2f9c026e50bbedc5e302e15",
           "ogg_sha256": "2f298a86eed2547081186f2ffdd1504d8c2947ca56338f47138098321eeda9fb"
+        }
+      ]
+    },
+    {
+      "id": "hunt_horn.call",
+      "sound_event": "nerocreatures:hunt_horn.call",
+      "owner": "hunt_horn",
+      "owner_kind": "item",
+      "habitat": null,
+      "used_for": "Hunt Horn starts a hunt",
+      "category": "player",
+      "subtitle_key": "subtitles.nerocreatures.hunt_horn.call",
+      "subtitle": "Hunt Horn sounds",
+      "volume": 1.4,
+      "pitch": [
+        0.97,
+        1.03
+      ],
+      "range": 64,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:item/hunt_horn_call",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/item/hunt_horn_call.ogg",
+          "seconds": 2.5,
+          "peak_dbfs": -3.0,
+          "bytes": 24386,
+          "pcm_sha256": "54cd96690cf019d495a2a7e4b7c14bdf6e087296c085c7eb25d5a565f1c5e992",
+          "ogg_sha256": "1789bddafd0423486bcda20a86b0b55533dc82a368379c73d62614feab23f250"
+        }
+      ]
+    },
+    {
+      "id": "wild_nest.alarm",
+      "sound_event": "nerocreatures:wild_nest.alarm",
+      "owner": "wild_nest",
+      "owner_kind": "block",
+      "habitat": null,
+      "used_for": "Wild Nest alarm when it is robbed or broken",
+      "category": "block",
+      "subtitle_key": "subtitles.nerocreatures.wild_nest.alarm",
+      "subtitle": "Wild Nest is disturbed",
+      "volume": 1.0,
+      "pitch": [
+        0.95,
+        1.05
+      ],
+      "range": 24,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:block/wild_nest_alarm",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/block/wild_nest_alarm.ogg",
+          "seconds": 1.68,
+          "peak_dbfs": -3.0,
+          "bytes": 17441,
+          "pcm_sha256": "6ea1b390879710a380ea89cf9a55b4d5ea9ab58340f80fa0c473174bda45e79d",
+          "ogg_sha256": "e0a3eb0c43d98527687f4383b74655ccec0cf07eb96dc326e517081ed629a56e"
+        }
+      ]
+    },
+    {
+      "id": "conservatory_heart.awake",
+      "sound_event": "nerocreatures:conservatory_heart.awake",
+      "owner": "conservatory_heart",
+      "owner_kind": "block",
+      "habitat": null,
+      "used_for": "Conservatory Heart lights",
+      "category": "block",
+      "subtitle_key": "subtitles.nerocreatures.conservatory_heart.awake",
+      "subtitle": "Conservatory Heart awakens",
+      "volume": 1.0,
+      "pitch": [
+        1.0,
+        1.0
+      ],
+      "range": 24,
+      "loop": false,
+      "sounds": [
+        {
+          "name": "nerocreatures:block/conservatory_heart_awake",
+          "file": "common/src/main/resources/assets/nerocreatures/sounds/block/conservatory_heart_awake.ogg",
+          "seconds": 2.24,
+          "peak_dbfs": -3.0,
+          "bytes": 22207,
+          "pcm_sha256": "d1021eb54d9d8d863437d8f36ea37cbabb6b924e2935f711877bb30c231a3bc1",
+          "ogg_sha256": "41983e1462b03e8be2a04242af657f967672f501b620e21534153de9443a25c4"
         }
       ]
     }

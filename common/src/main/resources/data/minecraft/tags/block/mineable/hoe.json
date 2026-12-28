@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "nerocreatures:nest"
+    "nerocreatures:nest",
+    "nerocreatures:wild_nest"
   ]
 }

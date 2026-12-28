@@ -118,6 +118,11 @@ public final class NeroCreaturesCommon {
         IncubatorBlockEntity.configure(() -> NeroCreaturesConfig.INCUBATOR_HATCH_TICKS.get(),
                 () -> NeroCreaturesConfig.INCUBATOR_POWERED_HATCH_TICKS.get(),
                 () -> NeroCreaturesConfig.INCUBATOR_ENERGY_PER_TICK.get());
+        za.co.neroland.nerocreatures.block.ConservatoryHeartBlockEntity.configure(
+                () -> NeroCreaturesConfig.CONSERVATORY_ENABLED.get(), () -> NeroCreaturesConfig.CONSERVATORY_MAX_CELLS.get(),
+                () -> NeroCreaturesConfig.CONSERVATORY_GROWTH_FACTOR.get(),
+                () -> NeroCreaturesConfig.CONSERVATORY_RARE_CHANCE.get(),
+                () -> NeroCreaturesConfig.CONSERVATORY_ENERGY_PER_TICK.get());
         LureBeaconBlockEntity.configure(() -> NeroCreaturesConfig.LURE_BEACON_BAIT_TICKS.get(),
                 () -> NeroCreaturesConfig.LURE_BEACON_WEIGHT_MULTIPLIER.get());
         SonicWardBlockEntity.configure(() -> NeroCreaturesConfig.SONIC_WARD_FUEL_TICKS.get());
@@ -136,9 +141,12 @@ public final class NeroCreaturesCommon {
         GearSettings.resonantWhistleRange = () -> NeroCreaturesConfig.RESONANT_WHISTLE_RANGE.get();
         GearSettings.chitinBulwarkCooldownTicks = () -> NeroCreaturesConfig.CHITIN_BULWARK_COOLDOWN_TICKS.get();
         GearSettings.bloomAmuletCooldownTicks = () -> NeroCreaturesConfig.BLOOM_AMULET_COOLDOWN_TICKS.get();
+        GearSettings.titanGliderSinkPercent = () -> NeroCreaturesConfig.TITAN_GLIDER_SINK_PERCENT.get();
         SpacePirate.configureContraband(NeroCreaturesConfig.SPACE_PIRATE_TAKES_CONTRABAND);
         // 8h. Egg layer: egg-birth species drop <species>_egg instead of a baby (live birth if the item is missing).
         EggLaying.init();
+        // 8i. Living ecosystem: the Field Scanner's report lines (nests, herds and balance run on the spawn clock).
+        za.co.neroland.nerocreatures.ecosystem.Ecosystem.init();
         // 9. Spawn rules last of the content steps — they reference entity types, which on Fabric
         //    must already have been registered by the step above, and Core's entity seam applies
         //    Fabric registrations eagerly too.
@@ -146,6 +154,8 @@ public final class NeroCreaturesCommon {
         // 10. The summonable-boss registry. After the entity types for the same reason as the spawn
         //     table, and after the spawn table because a boss's natural-spawn rule is part of it.
         BossSummons.init();
+        // 10b. Titans: the Field Scanner's line about tracks. The book itself is read on the first tick.
+        za.co.neroland.nerocreatures.titan.Titans.init();
         // 11. The NeroLink module registers NeroCreatures' read/write/live surfaces with Core's link
         //     registry. It goes LAST so a companion client is never told about something before the
         //     mod itself has finished reacting to it, and its own init swallows any failure — a

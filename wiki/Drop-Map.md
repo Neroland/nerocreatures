@@ -48,11 +48,17 @@ item id.
 | Static Swarm (bottled) | Static Jar | `nerocreatures:static_jar` | `neroland:materials/static_jar`, `neroland:highlight/tools` | NeroCreatures (thrown anti-machine tool; 2 Plasma Sacs with a redstone), Nerotech, Nerospace | A bottled charge: disables machines when thrown; EMP/capacitor reagent elsewhere. |
 | Pirate Captain | Captain's Ledger | `nerocreatures:captains_ledger` | `nerocreatures:treasure_maps`, `neroland:quest/treasure_maps`, `neroland:highlight/tools` | NeroCreatures (opens a pirate stash; Creature Plaque display), NeroQuests, structure mods | Marks one stash for the captain's killer; quest and structure hook. |
 | Void Manta | Leather (vanilla), Void Essence | `minecraft:leather`, `nerocreatures:void_essence` | see Void Essence | — | No new drop: Void Essence's second natural source after the Void Crawler. |
+| Glimmer Hare (brushing) | Glimmer Tuft | `nerocreatures:glimmer_tuft` | `neroland:materials/glimmer_tuft`, `neroland:highlight/materials` | NeroCreatures (glowstone; Glow Item Frame; Lure Beacon), NeroDecor, NeroTech | Living light: a renewable glow for lamps, displays and dyes. |
+| Opal Strutter (shedding) | Opal Plume | `nerocreatures:opal_plume` | `neroland:materials/opal_plume`, `neroland:highlight/materials` | NeroCreatures (Plume Brush), NeroDecor, NeroEconomy | A showpiece: ornaments, fine tools and trade. |
+| Nimbus Calf (shearing) | Cloud Fleece | `nerocreatures:cloud_fleece` | `neroland:materials/cloud_fleece`, `neroland:highlight/materials` | NeroCreatures (Fleece Mat; white wool), Nerospace, NeroDecor | Padding that weighs nothing: soft floors, seats and suit lining. |
 | **Any planet boss** | Apex Trophy | `nerocreatures:apex_trophy` | `neroland:materials/apex_trophy`, `neroland:highlight/materials` | NeroCreatures (Creature Plaque display), Nerotech (exotic recipes), NeroEconomy (high value) | The top of the ladder: proof of a boss kill, and the gating reagent for the ecosystem's most expensive recipes. Stacks to 8, because a trophy is meant to be counted rather than accumulated. |
 | Cinder Tyrant (always) | Tyrant Ember | `nerocreatures:tyrant_ember` | `neroland:materials/tyrant_ember`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Heat-gland Greaves from one ember; Creature Plaque display), Nerotech | High-heat fuel / catalyst. Never a commodity (`neroeconomy:never_commodity`). |
 | Rime Matriarch | Matriarch Frostcore | `nerocreatures:matriarch_frostcore` | `neroland:materials/matriarch_frostcore`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Rime Flask; Creature Plaque display), Nerotech, Nerospace | Cryogenic core: coolant and reactor cooling. Stacks to 16. |
 | Bloom Sovereign | Sovereign Seed | `nerocreatures:sovereign_seed` | `neroland:materials/sovereign_seed`, `neroland:highlight/materials`, `nerocreatures:drops/organic` | NeroCreatures (breaks down into 4 Bloom Hearts), NeroAgriculture | Growth catalyst / resource seed. Stacks to 16. |
 | Facet Colossus (always) | Colossus Facet | `nerocreatures:colossus_facet` | `neroland:materials/colossus_facet`, `neroland:highlight/materials`, `nerocreatures:drops/exotic` | NeroCreatures (Mirror Shield from one facet; Creature Plaque display), Nerotech, Nerospace | Optical focus: lasers and resonators. Never a commodity. |
+| Any [titan](Titans.md) | Titan Plate | `nerocreatures:titan_plate` | `neroland:materials/titan_plate`, `neroland:highlight/materials`, `nerocreatures:drops/organic` | NeroCreatures (Titan Harness, Sky Sail Glider; Creature Plaque display), Nerotech, Nerospace | Living armour plate: heavy hull and casing. Never a commodity. |
+| Any [titan](Titans.md) | Titan Sinew | `nerocreatures:titan_sinew` | `neroland:materials/titan_sinew`, `neroland:highlight/materials`, `nerocreatures:drops/organic` | NeroCreatures (Titan Harness, Sky Sail Glider; Creature Plaque display), NeroLogistics | The strongest cable there is. Never a commodity. |
+| Skyrafter | Sky Sail | `nerocreatures:sky_sail` | `neroland:materials/sky_sail`, `neroland:highlight/materials`, `nerocreatures:drops/organic` | NeroCreatures (Sky Sail Glider; Creature Plaque display), Nerospace | Sail and parachute cloth. Never a commodity. |
 | (crafted from habitat drops) | Boss sigils (4) | `nerocreatures:<boss>_sigil` | `nerocreatures:sigils`, `neroland:highlight/tools` | NeroCreatures (summon a boss at an [Apex Altar](Bosses.md#the-apex-altar)), NeroQuests | Not a drop. No sigil uses a boss signature drop. |
 
 ## Consumption inside NeroCreatures
@@ -75,8 +81,14 @@ their value even with no other Nero mod installed.
 | Sovereign Seed | Breaking down into Bloom Hearts | 1 → 4 | Yes |
 | Graviton Node, Resonant Membrane, Lode Scute + Slag Carapace + Worm Chitin, Charged Sand + Void Essence, Heat Gland, Rime Wool + Cryo Fang, Coolant Milk, Bloom Heart, Mirror Scale | Crafting the nine [creature gear](Gear.md) items | see [Gear](Gear.md) | Yes (the milk bucket comes back) |
 | Matriarch Frostcore / Colossus Facet / Tyrant Ember | a Rime Flask (with a Glass Bottle) / a Mirror Shield / Heat-gland Greaves | 1 each | Yes |
+| Titan Plate, Titan Sinew | A [Titan Harness](Titans.md#what-to-make-of-it) | 6, 2 | Yes |
+| Sky Sail, Titan Plate, Titan Sinew | A [Sky Sail Glider](Titans.md#what-to-make-of-it) | 3, 1, 2 | Yes |
+| Lode Scute, Lumen Dust | A [Hunt Horn](Titans.md#the-hunt-horn) (with 3 copper) | 2, 1 | Yes |
 | Leviathan Barnacle | A [Capture Pod](Gear.md#capture-pod) (cheap recipe) | 1 per pod | Yes |
 | Lumen Dust, Resonant Membrane | [Habitat blocks](Habitat-Blocks.md): Incubator, Lure Beacon, Sonic Ward | per recipe | Yes |
+| Glimmer Tuft | Glowstone (4); a Glow Item Frame (1); a Lure Beacon in place of Lumen Dust (1) | 4 / 1 / 1 | Yes |
+| Opal Plume | A [Plume Brush](Rare-Species.md#plume-brush) | 1 | Yes |
+| Cloud Fleece | [Fleece Mats](Habitat-Blocks.md#fleece-mat) (2 for 2), or white wool (1 for 2) | 2 / 1 | Yes |
 | Apex Trophy and every signature/boss drop | Shown on a [Creature Plaque](Habitat-Blocks.md#creature-plaque) (`#nerocreatures:trophies`) | 1, returned when taken down | No |
 
 The reagent is consumed on a *failed* taming attempt as well as a successful one — but never when
@@ -132,6 +144,9 @@ table is a plain data file — a pack may override any of them without touching 
 | Bloom Sovereign | Apex Trophy 1, Sovereign Seed 1–2, Refined Crystal 4–8 | altar-summoned only (her pods drop nothing) |
 | Facet Colossus | Apex Trophy 1, Colossus Facet 1, Refined Crystal 6–12, Plasma Sac 4–8 | altar-summoned only |
 | Lumen Moth | Lumen Dust | 0–2 |
+| Glimmer Hare | Glimmer Tuft | 0–1 |
+| Opal Strutter | Opal Plume | 0–1 |
+| Nimbus Calf | Cloud Fleece | 0–1 |
 | Echo Shrike | Resonant Membrane | 0–2 |
 | Lode Tortoise | Lode Scute | 0–1 |
 | Dune Loper | Leather | 0–2 |
@@ -158,6 +173,8 @@ table is a plain data file — a pack may override any of them without touching 
 | Pirate Captain | Contraband 2–5, Gold Ingot 1–3 | (+ the Captain's Ledger, to the killer only) |
 | Pirate stash (ledger) | Contraband 4–8, Gold Ingot 3–7, Plasma Sac 1–3, Salvaged Circuitry 2–5, Emerald 1–4; Android Core 25%, Diamond 30% | `nerocreatures:gameplay/pirate_stash` |
 | Void Manta | Leather 0–2, Void Essence 0–1 | |
+| Mountainback, Stiltstrider | Titan Plate 1–2, Titan Sinew 1–2 | a called hunt pays far more, see [Titans](Titans.md#what-a-hunt-pays) |
+| Skyrafter | Titan Plate 1–2, Titan Sinew 1–2, Sky Sail 1 at 50% | a called hunt pays far more |
 
 Lode Tortoise **nodules** are not loot: they are harvested from a living tortoise and yield vanilla
 coal, raw copper, iron or gold nuggets, redstone, lapis, diamond or emerald, capped by

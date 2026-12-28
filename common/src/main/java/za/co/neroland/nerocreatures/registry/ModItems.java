@@ -24,6 +24,7 @@ import za.co.neroland.nerocreatures.item.FieldScannerItem;
 import za.co.neroland.nerocreatures.item.SigilItem;
 import za.co.neroland.nerocreatures.item.StaticJarItem;
 import za.co.neroland.nerocreatures.item.gear.CreatureGearItem;
+import za.co.neroland.nerocreatures.item.HuntHornItem;
 import za.co.neroland.nerocreatures.item.gear.GearKind;
 
 /**
@@ -272,6 +273,14 @@ public final class ModItems {
                     //?}
                     .setId(key)));
 
+    // living ecosystem
+    public static final RegistryEntry<Item> WILD_NEST = ITEMS.register("wild_nest",
+            key -> new BlockItem(ModBlocks.WILD_NEST.get(), new Item.Properties()
+                    //? if >=1.21.2 {
+                    .useBlockDescriptionPrefix()
+                    //?}
+                    .setId(key)));
+
     public static final RegistryEntry<Item> FEEDING_TROUGH = ITEMS.register("feeding_trough",
             key -> new BlockItem(ModBlocks.FEEDING_TROUGH.get(), new Item.Properties()
                     //? if >=1.21.2 {
@@ -329,6 +338,22 @@ public final class ModItems {
     public static final RegistryEntry<Item> CHITIN_BULWARK = gear("chitin_bulwark", GearKind.CHITIN_BULWARK);
     public static final RegistryEntry<Item> BLOOM_AMULET = gear("bloom_amulet", GearKind.BLOOM_AMULET);
 
+    // --- Titans: what they leave, the horn that calls a hunt, and what is made from them ---------
+
+    /** A slab of titan hide. */
+    public static final RegistryEntry<Item> TITAN_PLATE = ITEMS.register("titan_plate",
+            key -> new Item(new Item.Properties().rarity(Rarity.RARE).setId(key)));
+    /** A cord of titan sinew. */
+    public static final RegistryEntry<Item> TITAN_SINEW = ITEMS.register("titan_sinew",
+            key -> new Item(new Item.Properties().rarity(Rarity.RARE).setId(key)));
+    /** A piece of a Skyrafter's sail. */
+    public static final RegistryEntry<Item> SKY_SAIL = ITEMS.register("sky_sail",
+            key -> new Item(new Item.Properties().rarity(Rarity.RARE).setId(key)));
+    public static final RegistryEntry<Item> HUNT_HORN = ITEMS.register("hunt_horn",
+            key -> new HuntHornItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).setId(key)));
+    public static final RegistryEntry<Item> TITAN_HARNESS = gear("titan_harness", GearKind.TITAN_HARNESS);
+    public static final RegistryEntry<Item> TITAN_GLIDER = gear("titan_glider", GearKind.TITAN_GLIDER);
+
     // --- 0.5.0 creature eggs (traits in custom data, hatched in an Incubator) ----------
     public static final RegistryEntry<Item> LUMEN_MOTH_EGG = ITEMS.register("lumen_moth_egg",
             key -> new Item(new Item.Properties().stacksTo(16).setId(key)));
@@ -342,6 +367,35 @@ public final class ModItems {
             key -> new Item(new Item.Properties().stacksTo(16).setId(key)));
     public static final RegistryEntry<Item> VOID_MANTA_EGG = ITEMS.register("void_manta_egg",
             key -> new Item(new Item.Properties().stacksTo(16).setId(key)));
+
+    // --- Conservatory and rare species ----------------------------------------------------------
+    public static final RegistryEntry<Item> CONSERVATORY_HEART = ITEMS.register("conservatory_heart",
+            key -> new BlockItem(ModBlocks.CONSERVATORY_HEART.get(), new Item.Properties()
+                    //? if >=1.21.2 {
+                    .useBlockDescriptionPrefix()
+                    //?}
+                    .setId(key)));
+    public static final RegistryEntry<Item> FLEECE_MAT = ITEMS.register("fleece_mat",
+            key -> new BlockItem(ModBlocks.FLEECE_MAT.get(), new Item.Properties()
+                    //? if >=1.21.2 {
+                    .useBlockDescriptionPrefix()
+                    //?}
+                    .setId(key)));
+    public static final RegistryEntry<Item> GLIMMER_TUFT = ITEMS.register("glimmer_tuft",
+            key -> new Item(new Item.Properties().setId(key)));
+    public static final RegistryEntry<Item> OPAL_PLUME = ITEMS.register("opal_plume",
+            key -> new Item(new Item.Properties().setId(key)));
+    public static final RegistryEntry<Item> CLOUD_FLEECE = ITEMS.register("cloud_fleece",
+            key -> new Item(new Item.Properties().setId(key)));
+    public static final RegistryEntry<Item> PLUME_BRUSH = ITEMS.register("plume_brush",
+            key -> new za.co.neroland.nerocreatures.item.PlumeBrushItem(new Item.Properties()
+                    .durability(za.co.neroland.nerocreatures.item.PlumeBrushItem.DURABILITY).setId(key)));
+    public static final RegistryEntry<Item> GLIMMER_HARE_EGG = ITEMS.register("glimmer_hare_egg",
+            key -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.RARE).setId(key)));
+    public static final RegistryEntry<Item> OPAL_STRUTTER_EGG = ITEMS.register("opal_strutter_egg",
+            key -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.RARE).setId(key)));
+    public static final RegistryEntry<Item> NIMBUS_CALF_EGG = ITEMS.register("nimbus_calf_egg",
+            key -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.RARE).setId(key)));
 
     /** One gear item: stacks to 1, uncommon, and worn in its slot where it has one (1.21.2+). */
     private static RegistryEntry<Item> gear(String id, GearKind kind) {
@@ -377,15 +431,19 @@ public final class ModItems {
             DRIFTER_SPORES, BLOOM_HEART, MOSSBACK_HIDE, RAW_MOSSBACK, COOKED_MOSSBACK, LEVIATHAN_BARNACLE,
             PRISM_ANTLER, MIRROR_SCALE,
             GRAVITON_NODE, CAPTAINS_LEDGER,
-            APEX_TROPHY, MATRIARCH_FROSTCORE, SOVEREIGN_SEED, COLOSSUS_FACET, TYRANT_EMBER);
+            GLIMMER_TUFT, OPAL_PLUME, CLOUD_FLEECE,
+            APEX_TROPHY, MATRIARCH_FROSTCORE, SOVEREIGN_SEED, COLOSSUS_FACET, TYRANT_EMBER,
+            TITAN_PLATE, TITAN_SINEW, SKY_SAIL);
 
     /** Crafted deployables — shown in the creative tab after the drops (sigils, then the altar). */
     private static final List<RegistryEntry<Item>> DEPLOYABLES = List.of(FIELD_SCANNER, DRONE_SHELL, CREATURE_SADDLE, STATIC_JAR,
             CINDER_TYRANT_SIGIL, RIME_MATRIARCH_SIGIL, BLOOM_SOVEREIGN_SIGIL, FACET_COLOSSUS_SIGIL, APEX_ALTAR,
-            NEST, FEEDING_TROUGH, INCUBATOR, LURE_BEACON, SONIC_WARD, TERRARIUM, TROPHY_PLAQUE,
+            NEST, WILD_NEST, FEEDING_TROUGH, INCUBATOR, LURE_BEACON, SONIC_WARD, TERRARIUM, TROPHY_PLAQUE,
             LUMEN_MOTH_EGG, LODE_TORTOISE_EGG, SLAG_BEETLE_EGG, MAGNET_CRAB_EGG, SPORE_DRIFTER_EGG, VOID_MANTA_EGG,
+            CONSERVATORY_HEART, FLEECE_MAT, PLUME_BRUSH, GLIMMER_HARE_EGG, OPAL_STRUTTER_EGG, NIMBUS_CALF_EGG,
             CAPTURE_POD, MIRROR_SHIELD, LURKER_CLOAK, BLINK_CHARM, RIME_FLASK, HEAT_GLAND_GREAVES, GRAVITON_BOOTS,
-            RESONANT_WHISTLE, CHITIN_BULWARK, BLOOM_AMULET);
+            RESONANT_WHISTLE, CHITIN_BULWARK, BLOOM_AMULET,
+            HUNT_HORN, TITAN_HARNESS, TITAN_GLIDER);
 
     private ModItems() {
     }

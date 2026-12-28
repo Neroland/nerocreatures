@@ -49,7 +49,7 @@ class BreedingCycleTest {
 
     /** Every L and T species (the 0.5.0 roster + the two existing pets) and its birth mode. */
     private static final List<String> EGG_SPECIES = List.of("lumen_moth", "slag_beetle", "spore_drifter",
-            "magnet_crab", "void_manta", "lode_tortoise");
+            "magnet_crab", "void_manta", "lode_tortoise", "glimmer_hare", "opal_strutter", "nimbus_calf");
     private static final List<String> LIVE_SPECIES = List.of("dune_loper", "strata_hound", "rime_yak",
             "mossback", "prism_stag", "glacite_wisp", "xertz_forager");
 

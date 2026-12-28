@@ -48,6 +48,11 @@ public class FeedingTroughBlockEntity extends InventoryHabitatBlockEntity {
         }
     }
 
+    /** Whether anything edible is left in it (a conservatory counts a stocked trough). */
+    public boolean hasFood() {
+        return !this.stock.isEmpty();
+    }
+
     @Override
     protected String titleKey() {
         return "container.nerocreatures.feeding_trough";

@@ -1949,6 +1949,286 @@
       }
     ]
   },
+  "mountainback.ambient": {
+    "subtitle": "subtitles.nerocreatures.mountainback.ambient",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/mountainback_ambient_1",
+        "volume": 0.96,
+        "attenuation_distance": 56
+      },
+      {
+        "name": "nerocreatures:entity/mountainback_ambient_2",
+        "volume": 0.96,
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "mountainback.hurt": {
+    "subtitle": "subtitles.nerocreatures.mountainback.hurt",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/mountainback_hurt",
+        "volume": 1.0,
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "mountainback.death": {
+    "subtitle": "subtitles.nerocreatures.mountainback.death",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/mountainback_death",
+        "volume": 1.0,
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "mountainback.step": {
+    "subtitle": "subtitles.nerocreatures.mountainback.step",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/mountainback_step",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "mountainback.stomp": {
+    "subtitle": "subtitles.nerocreatures.mountainback.stomp",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/mountainback_stomp",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "stiltstrider.ambient": {
+    "subtitle": "subtitles.nerocreatures.stiltstrider.ambient",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/stiltstrider_ambient_1",
+        "volume": 0.96,
+        "attenuation_distance": 48
+      },
+      {
+        "name": "nerocreatures:entity/stiltstrider_ambient_2",
+        "volume": 0.96,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "stiltstrider.hurt": {
+    "subtitle": "subtitles.nerocreatures.stiltstrider.hurt",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/stiltstrider_hurt",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "stiltstrider.death": {
+    "subtitle": "subtitles.nerocreatures.stiltstrider.death",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/stiltstrider_death",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "stiltstrider.step": {
+    "subtitle": "subtitles.nerocreatures.stiltstrider.step",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/stiltstrider_step",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "stiltstrider.sweep": {
+    "subtitle": "subtitles.nerocreatures.stiltstrider.sweep",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/stiltstrider_sweep",
+        "volume": 1.0,
+        "attenuation_distance": 56
+      }
+    ]
+  },
+  "skyrafter.ambient": {
+    "subtitle": "subtitles.nerocreatures.skyrafter.ambient",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/skyrafter_ambient_1",
+        "volume": 0.96,
+        "attenuation_distance": 64
+      },
+      {
+        "name": "nerocreatures:entity/skyrafter_ambient_2",
+        "volume": 0.96,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "skyrafter.hurt": {
+    "subtitle": "subtitles.nerocreatures.skyrafter.hurt",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/skyrafter_hurt",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "skyrafter.death": {
+    "subtitle": "subtitles.nerocreatures.skyrafter.death",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/skyrafter_death",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "skyrafter.gust": {
+    "subtitle": "subtitles.nerocreatures.skyrafter.gust",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/skyrafter_gust",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "skyrafter.fall": {
+    "subtitle": "subtitles.nerocreatures.skyrafter.fall",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/skyrafter_fall",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "titan.weak_point_break": {
+    "subtitle": "subtitles.nerocreatures.titan.weak_point_break",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/titan_weak_point_break",
+        "volume": 1.0,
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "glimmer_hare.ambient": {
+    "subtitle": "subtitles.nerocreatures.glimmer_hare.ambient",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/glimmer_hare_ambient_1",
+        "volume": 0.56,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "nerocreatures:entity/glimmer_hare_ambient_2",
+        "volume": 0.56,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glimmer_hare.hurt": {
+    "subtitle": "subtitles.nerocreatures.glimmer_hare.hurt",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/glimmer_hare_hurt",
+        "volume": 0.7,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "glimmer_hare.death": {
+    "subtitle": "subtitles.nerocreatures.glimmer_hare.death",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/glimmer_hare_death",
+        "volume": 0.7,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "opal_strutter.ambient": {
+    "subtitle": "subtitles.nerocreatures.opal_strutter.ambient",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/opal_strutter_ambient_1",
+        "volume": 0.72,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "nerocreatures:entity/opal_strutter_ambient_2",
+        "volume": 0.72,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "opal_strutter.hurt": {
+    "subtitle": "subtitles.nerocreatures.opal_strutter.hurt",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/opal_strutter_hurt",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "opal_strutter.death": {
+    "subtitle": "subtitles.nerocreatures.opal_strutter.death",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/opal_strutter_death",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "nimbus_calf.ambient": {
+    "subtitle": "subtitles.nerocreatures.nimbus_calf.ambient",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/nimbus_calf_ambient_1",
+        "volume": 0.72,
+        "attenuation_distance": 16
+      },
+      {
+        "name": "nerocreatures:entity/nimbus_calf_ambient_2",
+        "volume": 0.72,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "nimbus_calf.hurt": {
+    "subtitle": "subtitles.nerocreatures.nimbus_calf.hurt",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/nimbus_calf_hurt",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "nimbus_calf.death": {
+    "subtitle": "subtitles.nerocreatures.nimbus_calf.death",
+    "sounds": [
+      {
+        "name": "nerocreatures:entity/nimbus_calf_death",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      }
+    ]
+  },
   "incubator.hatch": {
     "subtitle": "subtitles.nerocreatures.incubator.hatch",
     "sounds": [
@@ -2056,6 +2336,36 @@
         "name": "nerocreatures:item/field_scanner_scan",
         "volume": 0.7,
         "attenuation_distance": 8
+      }
+    ]
+  },
+  "hunt_horn.call": {
+    "subtitle": "subtitles.nerocreatures.hunt_horn.call",
+    "sounds": [
+      {
+        "name": "nerocreatures:item/hunt_horn_call",
+        "volume": 1.0,
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "wild_nest.alarm": {
+    "subtitle": "subtitles.nerocreatures.wild_nest.alarm",
+    "sounds": [
+      {
+        "name": "nerocreatures:block/wild_nest_alarm",
+        "volume": 1.0,
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "conservatory_heart.awake": {
+    "subtitle": "subtitles.nerocreatures.conservatory_heart.awake",
+    "sounds": [
+      {
+        "name": "nerocreatures:block/conservatory_heart_awake",
+        "volume": 1.0,
+        "attenuation_distance": 24
       }
     ]
   }

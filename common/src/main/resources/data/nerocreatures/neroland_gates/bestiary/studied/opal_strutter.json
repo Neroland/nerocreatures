@@ -1,0 +1,7 @@
+{
+  "scope": "player",
+  "requires": [
+    "nerocreatures:bestiary/scanned/opal_strutter"
+  ],
+  "title": "Opal Strutter studied"
+}

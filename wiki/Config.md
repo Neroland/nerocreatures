@@ -49,6 +49,27 @@ Every gameplay key is **server-authoritative**: the server's value wins. The one
 | `overworldSpawns` | true | | Lumen Moths, Lode Tortoises and Static Swarms also spawn in the overworld. |
 | `overworldSpawnCap` | 12 | 0-64 | Most of those three alive in the overworld at once. |
 
+## Living ecosystems
+
+[Living Ecosystems](Living-Ecosystems.md) explains what these change.
+
+| Key | Default | Range | What it does |
+| --- | --- | --- | --- |
+| `wildBalance` | true | | Grazers and predators of a region grow scarcer when they are killed and recover over the days. false = every region is ordinary country. |
+| `wildBalanceRecoveryPerDay` | 8 | 1-50 | Points (of 100) a region recovers per Minecraft day. |
+| `wildNests` | true | | Wild creatures build nests and raise young. false = no new nests, and standing ones rest. |
+| `wildNestChance` | 0.04 | 0-1 | Chance that a newly spawned group of a nesting species builds a nest. |
+| `maxWildNestsPerDimension` | 24 | 0-128 | Most wild nests in one dimension. |
+| `wildNestResidents` | 3 | 1-8 | Creatures one nest raises and keeps up. A nest four days old holds one more. |
+| `wildNestRaiseSeconds` | 300 | 30-3600 | Seconds a nest needs to lay or hatch one egg while a player is within 64 blocks. |
+| `rareEggChance` | 0.03 | 0-1 | Chance that an egg taken from a nest is a rare one. |
+| `nestTerritories` | true | | Residents drive off rival predators and visitors who linger. false = they only go after whoever takes an egg or breaks the nest. |
+| `territoryLingerSeconds` | 12 | 5-300 | Seconds a visitor may stay close to a guarded nest. |
+| `migratingHerds` | true | | Herds wander between grazing grounds. false = none are seen; existing herds wait until it is on again. |
+| `maxHerdsPerDimension` | 4 | 0-16 | Most migrating herds in one dimension. |
+| `herdSizeMax` | 9 | 4-24 | Most animals in one herd. |
+| `fieldReports` | true | | The Field Scanner reports on the country when no creature is in its sights. |
+
 ## Tick budget
 
 | Key | Default | Range | What it does |
@@ -89,6 +110,15 @@ its owner's own permission to build there.
 Colossus's prism crystals; `bloomHostSporelings` gates the Bloom Sovereign's sporeling adds. The boss
 health and difficulty multipliers are on [Bosses](Bosses.md#configuration).
 
+## Titans
+
+| Key | Default | Range | What it does |
+| --- | --- | --- | --- |
+| `titansEnabled` | true | | One [titan](Titans.md) may roam each world. false = none comes, and one that is there stays out of sight until this is on again. |
+| `titanReturnDays` | 5 | 1-100 | Minecraft days after a titan fell before the next one may come to that world. |
+| `huntHornCooldownSeconds` | 30 | 1-3600 | Seconds between two calls of the Hunt Horn. |
+| `titanGliderSinkPercent` | 12 | 5-60 | How fast a worn Sky Sail Glider sinks, in hundredths of a block a tick (12 = 2.4 blocks a second). |
+
 ## Companion app (link module)
 
 | Key | Default | Range | What it does |
@@ -110,6 +140,11 @@ The habitat-block keys are on [Habitat Blocks](Habitat-Blocks.md#config) and the
 
 | Key | Default | Range | What it does |
 | --- | --- | --- | --- |
+| `conservatoryEnabled` | true | | false = [Conservatory](Conservatory.md) Hearts do nothing. |
+| `conservatoryMaxCells` | 4096 | 256-4096 | The largest room one heart can tend, in blocks of space. |
+| `conservatoryGrowthFactor` | 2.0 | 1-4 | Growth speed at comfort 100 without power. 1 = no bonus. |
+| `conservatoryRareChance` | 0.15 | 0-1 | The chance of a [rare egg](Rare-Species.md) for each matching pair. 0 = never. |
+| `conservatoryEnergyPerTick` | 20 | 0-10000 | Energy a powered heart uses each tick. 0 = power ignored. |
 | `spacePirateTakesContraband` | true | | Space Pirates pick up loose contraband (max 16, dropped on death). Also needs `mobGriefing`. false = they ignore items. |
 
 ## See also

@@ -6,7 +6,7 @@ and filters (kit.py, standard library only). No samples, no recordings, no
 third-party audio: this script is the provenance record.
 
   python3 -B tools/sound/synth.py            render all, encode, write manifest
-  python3 -B tools/sound/synth.py --only moth  render matching events only
+  python3 -B tools/sound/synth.py --only moth  render matching events only (a,b matches either)
   python3 -B tools/sound/synth.py --check    re-synthesise and verify outputs
   python3 -B tools/sound/synth.py --check --fast   skip the re-synthesis
   python3 -B tools/sound/synth.py --table    print the review table (markdown)
@@ -135,7 +135,7 @@ def cmd_render(only):
         old = {e["id"]: e for e in load_manifest()["events"]}
     entries, total = [], 0
     for ev in EVENTS:
-        if only and only not in ev["id"]:
+        if only and not any(part in ev["id"] for part in only.split(",")):
             if ev["id"] not in old:
                 sys.exit("--only needs an existing manifest entry for " + ev["id"])
             entries.append(old[ev["id"]])

@@ -82,6 +82,14 @@ public final class BestiaryScreen extends Screen {
 
     private static final String K = "gui.nerocreatures.bestiary.";
 
+    /** Models with ears, wings or a tail well outside their hitbox need more room in the picture. */
+    private static final Map<String, Float> ROOM = Map.ofEntries(Map.entry("glimmer_hare", 2.25F),
+            Map.entry("lumen_moth", 2.0F), Map.entry("gravity_leech", 1.6F), Map.entry("opal_strutter", 1.45F),
+            Map.entry("skyrafter", 1.4F), Map.entry("static_swarm", 1.35F), Map.entry("strata_hound", 1.6F),
+            Map.entry("shardback", 1.35F), Map.entry("mountainback", 1.2F), Map.entry("magnet_crab", 1.3F),
+            Map.entry("echo_shrike", 1.25F), Map.entry("rogue_drone", 1.15F), Map.entry("crystal_golem", 1.1F),
+            Map.entry("dune_loper", 1.1F), Map.entry("xertz_forager", 1.1F));
+
     /** Focusable areas, in Tab order. */
     enum Area {
         TABS, LIST, CONTROLS, TEXT, CLOSE
@@ -121,6 +129,8 @@ public final class BestiaryScreen extends Screen {
     private List<Component> focusTip;
     private int focusTipX;
     private int focusTipY;
+    /** The last input was a key: only then does the focused control show its tooltip without the mouse. */
+    private boolean byKeyboard;
     private ItemStack hoverItem = ItemStack.EMPTY;
 
     /** Click targets inside the text region, rebuilt every frame. */
@@ -284,7 +294,7 @@ public final class BestiaryScreen extends Screen {
         if (r.contains(mouseX, mouseY)) {
             this.hoverTip = tip;
         }
-        if (focused) {
+        if (focused && this.byKeyboard) {
             this.focusTip = tip;
             this.focusTipX = r.x();
             this.focusTipY = r.bottom() + 4;
@@ -692,7 +702,8 @@ public final class BestiaryScreen extends Screen {
             goal = study == StudyKind.KILLS ? (entry.elite() ? BestiaryRules.KILLS_ELITE : BestiaryRules.KILLS_COMMON) : 1;
             progress = ClientBestiary.tier(entry.id()) == Tier.STUDIED ? goal : 0;
         }
-        return Component.translatable(K + "goal." + study.name().toLowerCase(Locale.ROOT), progress, goal);
+        String rule = entry.titan() ? "titan_hunt" : study.name().toLowerCase(Locale.ROOT);
+        return Component.translatable(K + "goal." + rule, progress, goal);
     }
 
     // --- viewport -------------------------------------------------------------------------------
@@ -786,7 +797,7 @@ public final class BestiaryScreen extends Screen {
             if (display instanceof CreatureVisualsHolder holder) {
                 holder.visuals().setRadiant(this.radiantOn);
             }
-            float big = Math.max(display.getBbWidth(), display.getBbHeight());
+            float big = Math.max(display.getBbWidth(), display.getBbHeight()) * ROOM.getOrDefault(entry.id(), 1.0F);
             float scale = 0.62F * v.w() / Math.max(0.1F, big);
             int feet = v.y() + Math.round(0.84F * v.h());
             BestiaryGfx.entity(g, display, v.x() + 1, v.y() + 1, v.right() - 1, v.bottom() - 1, this.yaw, 10.0F, scale,
@@ -821,6 +832,8 @@ public final class BestiaryScreen extends Screen {
         if (!(made instanceof LivingEntity living)) {
             return null;
         }
+        // It never joins a level, so nothing gives it a number, and Minecraft 26.4 will not draw it without one.
+        living.setId(-1 - this.displays.size());
         living.tickCount = this.ticks;
         this.displays.put(entry.id(), living);
         return living;
@@ -1142,6 +1155,7 @@ public final class BestiaryScreen extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
     //?}
+        this.byKeyboard = false;
         if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
             return false;
         }
@@ -1328,6 +1342,7 @@ public final class BestiaryScreen extends Screen {
     /*public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         KeyEvent event = new KeyEvent(keyCode, scanCode, modifiers);
     *///?}
+        this.byKeyboard = true;
         int key = event.key();
         boolean ctrl = (event.modifiers() & 2) != 0;
         boolean shift = (event.modifiers() & 1) != 0;

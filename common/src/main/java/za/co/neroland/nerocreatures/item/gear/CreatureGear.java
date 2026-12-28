@@ -64,6 +64,12 @@ public final class CreatureGear {
     private static final Identifier BULWARK_ID =
             Identifier.fromNamespaceAndPath(NeroCreaturesCommon.MOD_ID, "chitin_bulwark");
 
+    private static final Identifier HARNESS_ID =
+            Identifier.fromNamespaceAndPath(NeroCreaturesCommon.MOD_ID, "titan_harness");
+
+    /** Players whose glider is open, this session only. Weak keys as below. */
+    private static final Map<Player, Boolean> GLIDING = new WeakHashMap<>();
+
     /** Greaves charge per player, this session only. Weak keys: a player who leaves is forgotten. */
     private static final Map<Player, int[]> GREAVES_CHARGE = new WeakHashMap<>();
 
@@ -146,10 +152,14 @@ public final class CreatureGear {
             ServerLevel level = levelOf(player);
             tickMirrorShield(level, player);
             tickGreaves(player);
+            if (server.getTickCount() % GearRules.GLIDER_CADENCE == 0) {
+                tickGlider(player);
+            }
             if (cadence) {
                 tickBoots(player);
                 tickBulwark(player);
                 tickAmulet(player);
+                tickHarness(player);
             }
         }
     }
@@ -241,6 +251,49 @@ public final class CreatureGear {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, GearRules.AMULET_REGEN_TICKS, 0));
             startCooldown(player, amulet, GearSettings.bloomAmuletCooldownTicks.getAsInt());
         }
+    }
+
+    /** Worn gear only: below 1.21.2, where these items have no body slot, the off hand stands in for it. */
+    private static boolean wears(Player player, GearKind kind) {
+        //? if >=1.21.2 {
+        return CreatureGearItem.is(player.getItemBySlot(EquipmentSlot.CHEST), kind);
+        //?} else {
+        /*return CreatureGearItem.is(player.getOffhandItem(), kind);
+        *///?}
+    }
+
+    static void tickHarness(ServerPlayer player) {
+        boolean worn = wears(player, GearKind.TITAN_HARNESS);
+        toggle(player.getAttribute(Attributes.ARMOR), HARNESS_ID, worn, GearRules.HARNESS_ARMOR,
+                AttributeModifier.Operation.ADD_VALUE);
+        toggle(player.getAttribute(Attributes.ARMOR_TOUGHNESS), HARNESS_ID, worn, GearRules.HARNESS_TOUGHNESS,
+                AttributeModifier.Operation.ADD_VALUE);
+        toggle(player.getAttribute(Attributes.KNOCKBACK_RESISTANCE), HARNESS_ID, worn,
+                GearRules.HARNESS_KNOCKBACK_RESISTANCE, AttributeModifier.Operation.ADD_VALUE);
+    }
+
+    /** Carries a falling wearer where they look, and down slowly. Never faster or higher than they were. */
+    static void tickGlider(ServerPlayer player) {
+        boolean carried = player.getAbilities().flying || player.isFallFlying() || player.isPassenger()
+                || player.isInWater() || player.isInLava() || player.onClimbable();
+        boolean open = GLIDING.containsKey(player);
+        if (!GearRules.glides(wears(player, GearKind.TITAN_GLIDER), open, player.fallDistance, player.onGround(),
+                player.isShiftKeyDown(), carried)) {
+            if (open) {
+                GLIDING.remove(player);
+            }
+            return;
+        }
+        if (!open) {
+            GLIDING.put(player, Boolean.TRUE);
+            levelOf(player).playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PHANTOM_FLAP,
+                    SoundSource.PLAYERS, 0.7F, 0.8F);
+        }
+        double yaw = Math.toRadians(player.getYRot());
+        player.setDeltaMovement(-Math.sin(yaw) * GearRules.GLIDER_SPEED,
+                GearRules.gliderSink(GearSettings.titanGliderSinkPercent.getAsInt()), Math.cos(yaw) * GearRules.GLIDER_SPEED);
+        player.resetFallDistance();
+        markMoved(player);
     }
 
     /** Without this a client never sees a server-side velocity change. */

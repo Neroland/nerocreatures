@@ -7,7 +7,7 @@
     "min_ground_contrast": 25,
     "baked_light": {"up": 1, "down": -2, "north": 0, "south": 0, "west": -1, "east": -1},
     "glow": {
-      "coverage_cap": {"S": 0.06, "M": 0.06, "L": 0.1, "XL": 0.1, "XXL": 0.1},
+      "coverage_cap": {"S": 0.06, "M": 0.06, "L": 0.1, "XL": 0.1, "XXL": 0.1, "TITAN": 0.1},
       "coverage_exempt": ["static_swarm", "glacite_wisp", "lumen_moth", "plasma_slime"],
       "intensity": {"dim": 0.35, "full": 1.0},
       "telegraph_ticks": 10,
@@ -33,7 +33,10 @@
       "mossback",
       "prism_stag",
       "glacite_wisp",
-      "xertz_forager"
+      "xertz_forager",
+      "glimmer_hare",
+      "opal_strutter",
+      "nimbus_calf"
     ]
   },
   "alpha": {"scale": 1.3, "glow_tint": "#FF2E4D", "pulse_hz": 1.0, "base_multiply": 0.85, "ember_interval_ticks": 20},
@@ -310,6 +313,171 @@
         "pearl_deep": {"seed": "#AEAE6F", "steps": ["#74674E", "#948B5B", "#AEAE6F", "#BDB693", "#CEC9B5"]}
       },
       "ground_lightness": 3.3
+    },
+    "titan_green": {
+      "ground": "#3E9A4A",
+      "hue": 120,
+      "shadow_hue": 200,
+      "light_hue": 55,
+      "ramps": {
+        "stone": {
+          "seed": "#CBC3AC",
+          "steps": ["#A08A7B", "#B6A793", "#CBC3AC", "#DDDBCC", "#F0F0EA"],
+          "ground_contrast": 30.4,
+          "main_body": true
+        },
+        "moss": {
+          "seed": "#4F7F36",
+          "steps": ["#203920", "#345B2C", "#4F7F36", "#759C4C", "#99AE6D"],
+          "ground_contrast": 5.1,
+          "main_body": false
+        },
+        "earth": {
+          "seed": "#7A5636",
+          "steps": ["#35221F", "#57392B", "#7A5636", "#977C4C", "#AA9E6C"],
+          "ground_contrast": 9.5,
+          "main_body": false
+        }
+      },
+      "accents": {"accent": {"seed": "#F070FF", "steps": ["#53167D", "#8E10C5", "#CF2CFA", "#F070FF", "#F7C9FC"]}},
+      "ground_lightness": 46.0,
+      "radiant_ramps": {
+        "pearl_light": {"seed": "#DDC8E4", "steps": ["#A593BD", "#C2ACD2", "#DDC8E4", "#E9D9EA", "#F1E9F1"]},
+        "pearl": {"seed": "#C3A1CE", "steps": ["#8670A3", "#A587BA", "#C3A1CE", "#DCC5DD", "#EFE6EE"]},
+        "pearl_deep": {"seed": "#9F6FAE", "steps": ["#5E4E74", "#7D5B94", "#9F6FAE", "#BA93BD", "#CEB5CB"]}
+      }
+    },
+    "titan_dry": {
+      "ground": "#A8573A",
+      "hue": 28,
+      "shadow_hue": 335,
+      "light_hue": 42,
+      "ramps": {
+        "sandstone": {
+          "seed": "#DDBE8C",
+          "steps": ["#B47359", "#CB9970", "#DDBE8C", "#E5D7B7", "#F0EBDF"],
+          "ground_contrast": 33.6,
+          "main_body": true
+        },
+        "bronze": {
+          "seed": "#7C5A30",
+          "steps": ["#35211C", "#573A27", "#7C5A30", "#9A8045", "#AD9865"],
+          "ground_contrast": 4.9,
+          "main_body": false
+        },
+        "cloth": {
+          "seed": "#2F6E78",
+          "steps": ["#1A2631", "#264553", "#2F6E78", "#449694", "#62AB9D"],
+          "ground_contrast": 6.1,
+          "main_body": false
+        }
+      },
+      "accents": {"accent": {"seed": "#52ECFF", "steps": ["#144C73", "#0F81B5", "#15C9F9", "#52ECFF", "#BDF5FC"]}},
+      "ground_lightness": 42.3,
+      "radiant_ramps": {
+        "pearl_light": {"seed": "#C8DEE4", "steps": ["#93BDB8", "#ACD0D2", "#C8DEE4", "#D9E9EA", "#E9F1F0"]},
+        "pearl": {"seed": "#A1C5CE", "steps": ["#70A39D", "#87B8BA", "#A1C5CE", "#C5DDDD", "#E6EFEE"]},
+        "pearl_deep": {"seed": "#6FA1AE", "steps": ["#4E746F", "#5B9294", "#6FA1AE", "#93BBBD", "#B5CECA"]}
+      }
+    },
+    "titan_sky": {
+      "ground": "#DCE8F2",
+      "hue": 225,
+      "shadow_hue": 255,
+      "light_hue": 195,
+      "ramps": {
+        "hide": {
+          "seed": "#3B4668",
+          "steps": ["#1E1D2A", "#2D2F48", "#3B4668", "#526684", "#6D889C"],
+          "ground_contrast": 62.3,
+          "main_body": true
+        },
+        "frost": {
+          "seed": "#CFE0EC",
+          "steps": ["#98A4C8", "#B2C3DC", "#CFE0EC", "#DCEAEF", "#E8F0F3"],
+          "ground_contrast": 3.6,
+          "main_body": false
+        },
+        "membrane": {
+          "seed": "#D48C9C",
+          "steps": ["#AA5A87", "#C17190", "#D48C9C", "#DEB5B7", "#ECDCDA"],
+          "ground_contrast": 26.0,
+          "main_body": true
+        }
+      },
+      "accents": {"accent": {"seed": "#FFD76A", "steps": ["#7B4116", "#C26E10", "#F9AC27", "#FFD76A", "#FCEEC6"]}},
+      "ground_lightness": 90.0,
+      "radiant_ramps": {
+        "pearl_light": {"seed": "#E4D6C8", "steps": ["#BD9A93", "#D2B9AC", "#E4D6C8", "#EAE4D9", "#F1F0E9"]},
+        "pearl": {"seed": "#CEB8A1", "steps": ["#A37970", "#BA9987", "#CEB8A1", "#DDD5C5", "#EFEDE6"]},
+        "pearl_deep": {"seed": "#AE8F6F", "steps": ["#74544E", "#946E5B", "#AE8F6F", "#BDAF93", "#CEC9B5"]}
+      }
+    },
+    "conservatory": {
+      "ground": "#3F6E3C",
+      "hue": 140,
+      "shadow_hue": 230,
+      "light_hue": 50,
+      "ramps": {
+        "lilac": {
+          "seed": "#BDB4DE",
+          "steps": ["#8086B6", "#9B98CC", "#BDB4DE", "#D8CFE7", "#EEE8F2"],
+          "ground_contrast": 38.1,
+          "main_body": true
+        },
+        "cream": {
+          "seed": "#EFE6CF",
+          "steps": ["#CCAB96", "#E0CBB0", "#EFE6CF", "#F1EDDB", "#F3F1E7"],
+          "ground_contrast": 54.8,
+          "main_body": true
+        },
+        "pearl": {
+          "seed": "#E6E2F0",
+          "steps": ["#ACADCA", "#C9C6DE", "#E6E2F0", "#EBE6F1", "#EEE9F1"],
+          "ground_contrast": 54.3,
+          "main_body": true
+        },
+        "teal": {
+          "seed": "#3FA7A0",
+          "steps": ["#2F4F5B", "#387980", "#3FA7A0", "#60B9A4", "#8AC2AC"],
+          "ground_contrast": 17.6,
+          "main_body": false
+        },
+        "rosegold": {
+          "seed": "#D9907A",
+          "steps": ["#AC4C55", "#C6655F", "#D9907A", "#E0BDA6", "#EADECF"],
+          "ground_contrast": 28.7,
+          "main_body": true
+        },
+        "cloud": {
+          "seed": "#EEF1F8",
+          "steps": ["#B4BAD6", "#D0D4E9", "#EEF1F8", "#EBF0F5", "#E8EFF2"],
+          "ground_contrast": 59.1,
+          "main_body": true
+        },
+        "storm": {
+          "seed": "#7B88A8",
+          "steps": ["#555A72", "#656C90", "#7B88A8", "#9CAABA", "#BCC7CD"],
+          "ground_contrast": 17.8,
+          "main_body": false
+        },
+        "hoof": {
+          "seed": "#3C3550",
+          "steps": ["#121218", "#252433", "#3C3550", "#5A4C6C", "#796586"],
+          "ground_contrast": 12.6,
+          "main_body": false
+        }
+      },
+      "accents": {
+        "accent": {"seed": "#FFE680", "steps": ["#824D17", "#CD8311", "#FAC038", "#FFE680", "#FCF3CF"]},
+        "accent_b": {"seed": "#7CF7E2", "steps": ["#1C6C78", "#1BB8BD", "#3BEEE1", "#7CF7E2", "#CDF9F2"]}
+      },
+      "ground_lightness": 35.4,
+      "radiant_ramps": {
+        "pearl_light": {"seed": "#E4C8E2", "steps": ["#B293BD", "#CEACD2", "#E4C8E2", "#EAD9E6", "#F1E9EE"]},
+        "pearl": {"seed": "#CEA1CB", "steps": ["#9670A3", "#B587BA", "#CEA1CB", "#DDC5D8", "#EFE6EB"]},
+        "pearl_deep": {"seed": "#AE6FA9", "steps": ["#6A4E74", "#8F5B94", "#AE6FA9", "#BD93B3", "#CEB5C4"]}
+      }
     }
   }
 }

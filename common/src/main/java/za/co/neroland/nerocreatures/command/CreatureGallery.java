@@ -94,7 +94,7 @@ public final class CreatureGallery {
         }
     }
 
-    /** {@code gallery tour [n]}: goes to stop {@code n} (1..25) of the nearest Menagerie. */
+    /** {@code gallery tour [n]}: goes to stop {@code n} (1..30) of the nearest Menagerie. */
     public static int tour(CommandSourceStack source, int n) {
         ServerPlayer player = requireCreativePlayer(source);
         if (player == null) {
@@ -138,7 +138,7 @@ public final class CreatureGallery {
     }
 
     /**
-     * {@code gallery clear}: removes the nearest gallery within 96 blocks: running demos stop, paddock
+     * {@code gallery clear}: removes the nearest gallery within 128 blocks: running demos stop, paddock
      * riders are put off, containers are emptied, blocks in the layout's clear box go to air, and every
      * <b>tagged</b> entity is discarded (never killed: no loot, no XP, no death event). Untagged
      * entities in the box stay, and so does any container that is not one of the gallery's own blocks.
@@ -164,7 +164,7 @@ public final class CreatureGallery {
                 "command.nerocreatures.gallery.cleared", result[0], result[1]), false);
         GalleryDemos.stopAt(level, anchor.origin());
         MenagerieBuilder.startClear(level, anchor.origin(),
-                anchor.grid() ? MenagerieLayout.GRID_CLEAR_BOX : MenagerieLayout.CLEAR_BOX, done);
+                anchor.clearBoxes(), done);
         return Command.SINGLE_SUCCESS;
     }
 

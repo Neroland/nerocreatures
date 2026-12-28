@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "nerocreatures:apex_altar"
+    "nerocreatures:apex_altar",
+    "nerocreatures:wild_nest"
   ]
 }

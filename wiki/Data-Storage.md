@@ -38,16 +38,22 @@ it. If the two ever disagree, the entity wins.
 
 ### 2. Boss contribution — `nerocreatures:boss_contribution`
 
-Damage totals for **summoned** boss fights, so the enhanced rewards can be split fairly. Per fight:
+Damage totals for **summoned** boss fights and called [titan hunts](Titans.md), so the enhanced rewards can be split fairly. Per fight:
 a random fight id, the boss's id, a timestamp, and a list of (player UUID, damage) pairs.
 
 Three things make this store almost always empty:
 
 - **A boss you simply found in the world records nothing about anybody.** Contribution exists only
-  for a fight that was deliberately summoned. That is a privacy control, not an optimisation.
+  for a fight that was deliberately summoned or a titan hunt called with a horn. That is a privacy control, not an optimisation.
 - **The row is deleted the moment the fight ends** — paying rewards out both reads the totals and
   removes them; a boss that leaves the world unbeaten discards them. No history is kept.
 - A fight that survives both (the server crashed mid-fight) is pruned after **six hours**.
+
+### World data without a player
+
+The titans' record (`nerocreatures:titans`) says which [titan](Titans.md) is in which world, where it is,
+its health and broken parts, when it was last hit and when the next one comes. There is no player in it,
+so there is nothing to erase or export.
 
 ### What is *not* stored, anywhere
 
@@ -55,6 +61,17 @@ No names. No IP addresses. No chat. **No coordinates and no position history** �
 have been and where you fought a boss are not things NeroCreatures records. No per-hit history. No
 kill log: the bestiary an app shows you is read from *vanilla's own* statistics, not from a
 NeroCreatures store.
+
+### World data
+
+Two more files per dimension hold the state of the wild, and nothing about anybody:
+
+- `nerocreatures:ecosystem`: the grazer and predator levels of a region (at most 2,048 regions, and a region that is
+  back to normal is dropped), plus the place and species of each wild nest.
+- `nerocreatures:herds`: each migrating herd's species, size, place and round.
+
+Who killed a creature, took an egg or walked past a herd is not written down. An erase request has nothing to
+do here. See [Living Ecosystems](Living-Ecosystems.md).
 
 ## Owner data on the entity itself
 

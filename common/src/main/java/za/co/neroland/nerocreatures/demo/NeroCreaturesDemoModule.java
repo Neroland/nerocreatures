@@ -23,15 +23,16 @@ import za.co.neroland.nerocreatures.gallery.MenagerieBuilder;
 import za.co.neroland.nerocreatures.gallery.MenagerieLayout.Row;
 import za.co.neroland.nerocreatures.registry.ModBlocks;
 
-// NeroCreatures' exhibit in a Neroland Core Nero Mods Demo world: five stops facing the path through the middle of
-// the plot. North: the Cinder Tyrant behind glass, a Glacira habitat and three companions. South: a Greenxertz habitat
-// and three pens of living livestock with a stocked Feeding Trough. The habitats and the boss are the ones
+// NeroCreatures' exhibit in a Neroland Core Nero Mods Demo world: seven stops facing the path through the middle of
+// the plot. North: the Cinder Tyrant behind glass, a Glacira habitat and three companions and a conservatory with the
+// rare species. South: a Greenxertz habitat, three pens of living livestock with a stocked Feeding Trough, and a
+// Skyrafter. The habitats and the boss are the ones
 // /nerocreatures gallery builds, with their gold demo plates.
 // Every creature is a gallery display: no owner, no boss fight, no loot, no population count. Nothing about the
 // player is read or stored.
 public final class NeroCreaturesDemoModule implements DemoModule {
 
-    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(50, 35);
+    private static final DemoFootprint FOOTPRINT = DemoFootprint.of(74, 35);
 
     // The north stops face south across the path (z 16 to 18), the south stops face north.
     private static final int NORTH_FRONT = 13;
@@ -93,9 +94,24 @@ public final class NeroCreaturesDemoModule implements DemoModule {
                 List.of("xertz_forager", "spore_drifter", "bloom_host")));
         sign(ctx, "greenxertz", 10, 5, SOUTH_FRONT + 2);
         pens(ctx, missing);
+        missing.addAll(MenagerieBuilder.placeConservatory(ctx.level(), ctx.at(54, 0, NORTH_FRONT)));
+        sign(ctx, "conservatory", 61, 7, NORTH_FRONT - 2);
+        titan(ctx, missing);
         if (!missing.isEmpty()) {
             NeroCreaturesCommon.LOGGER.warn("[NeroCreatures] demo exhibit is missing: {}", missing);
         }
+    }
+
+    // A Skyrafter over its pad, facing the path. A display: no hunt, no boss bar, nothing to hit.
+    private static void titan(DemoBuildContext ctx, List<String> missing) {
+        fill(ctx, 53, 0, SOUTH_FRONT, 71, 0, 33, Blocks.POLISHED_DIORITE);
+        fill(ctx, 54, 0, SOUTH_FRONT + 1, 70, 0, 32, Blocks.GRASS_BLOCK);
+        for (int x = 53; x <= 71; x += 6) {
+            fill(ctx, x, 0, SOUTH_FRONT, x, 0, SOUTH_FRONT, Blocks.SEA_LANTERN);
+            fill(ctx, x, 0, 33, x, 0, 33, Blocks.SEA_LANTERN);
+        }
+        missing.addAll(MenagerieBuilder.placeTitan(ctx.level(), ctx.at(62, 0, SOUTH_FRONT), "skyrafter", 7, 4.0D));
+        sign(ctx, "titan", 62, 3, SOUTH_FRONT + 2);
     }
 
     // The Cinder Tyrant on its dais: stone behind, a low glass rail on the other three sides, its demo plate outside.
@@ -119,7 +135,7 @@ public final class NeroCreaturesDemoModule implements DemoModule {
         fill(ctx, PEN_X, 0, SOUTH_FRONT, right, 0, PEN_BACK, Blocks.DARK_OAK_PLANKS);
         fill(ctx, PEN_X + 1, 0, SOUTH_FRONT + 1, PEN_X + 7, 0, PEN_BACK - 1, Blocks.SMOOTH_STONE);
         fill(ctx, PEN_X + 9, 0, SOUTH_FRONT + 1, PEN_X + 15, 0, PEN_BACK - 1, Blocks.GRASS_BLOCK);
-        fill(ctx, PEN_X + 17, 0, SOUTH_FRONT + 1, PEN_X + 23, 0, PEN_BACK - 1, Blocks.CALCITE);
+        fill(ctx, PEN_X + 17, 0, SOUTH_FRONT + 1, PEN_X + 23, 0, PEN_BACK - 1, Blocks.GRASS_BLOCK);
         // Ore and amethyst set into the floor, so nothing in a pen can be climbed.
         Block[] ores = {Blocks.IRON_ORE, Blocks.COPPER_ORE, Blocks.GOLD_ORE,
                 Blocks.COAL_ORE};

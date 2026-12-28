@@ -9,11 +9,12 @@
     "yaw": 0.0,
     "pitch": 0.0
   },
-  "renderDistance": 12,
+  "renderDistance": 16,
   "setup": [
     "gamerule advance_time false",
     "gamerule advance_weather false",
     "fill -58 199 -55 58 199 55 minecraft:polished_deepslate",
+    "fill 53 199 -31 109 199 31 minecraft:polished_deepslate",
     "wait 10",
     "/nerocreatures gallery",
     "wait 200",
@@ -127,6 +128,97 @@
       ],
       "yaw": -180.0,
       "pitch": 18.0
+    },
+    {
+      "slug": "titan_field",
+      "commands": [],
+      "camera": [
+        58,
+        214,
+        0.5
+      ],
+      "yaw": -90.0,
+      "pitch": 19.4
+    },
+    {
+      "slug": "mountainback",
+      "commands": [],
+      "camera": [
+        89.5,
+        204.5,
+        0
+      ],
+      "yaw": 160.0,
+      "pitch": 3.3
+    },
+    {
+      "slug": "skyrafter",
+      "commands": [
+        "/nerocreatures gallery demo skyrafter"
+      ],
+      "camera": [
+        77,
+        204,
+        -1
+      ],
+      "yaw": -19.4,
+      "pitch": -10.1,
+      "settleTicks": 24
+    },
+    {
+      "slug": "stiltstrider",
+      "commands": [],
+      "camera": [
+        82,
+        205,
+        5
+      ],
+      "yaw": -103.7,
+      "pitch": -3.0
+    },
+    {
+      "slug": "conservatory",
+      "commands": [],
+      "camera": [
+        58.5,
+        202.4,
+        1.5
+      ],
+      "yaw": -149.4,
+      "pitch": 4.5
+    },
+    {
+      "slug": "rare_species",
+      "commands": [],
+      "camera": [
+        60.5,
+        202,
+        -7.2
+      ],
+      "yaw": -113.7,
+      "pitch": 9.7
+    },
+    {
+      "slug": "wild_nest_and_herd",
+      "commands": [],
+      "camera": [
+        70,
+        202.4,
+        1.5
+      ],
+      "yaw": 37.4,
+      "pitch": 10.6
+    },
+    {
+      "slug": "hunt_gear",
+      "commands": [],
+      "camera": [
+        88.5,
+        202.4,
+        0.2
+      ],
+      "yaw": -180.0,
+      "pitch": 9.7
     }
   ]
 }

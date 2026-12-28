@@ -151,9 +151,35 @@ class GearRulesTest {
 
     @Test
     void everyGearKindHasItsDecisionId() {
-        assertEquals(9, GearKind.values().length, "static_jar is the tenth, its own item");
+        assertEquals(11, GearKind.values().length, "static_jar is one more, its own item");
         assertEquals("heat_gland_greaves", GearKind.HEAT_GLAND_GREAVES.id());
         assertTrue(GearKind.BLINK_CHARM.active());
         assertFalse(GearKind.MIRROR_SHIELD.active());
+    }
+
+    // --- Titan Harness and Sky Sail Glider ---
+
+    @Test
+    void theHarnessIsAsStrongAsDiamondAndHoldsYouDown() {
+        assertEquals(8.0D, GearRules.HARNESS_ARMOR);
+        assertTrue(GearRules.HARNESS_KNOCKBACK_RESISTANCE > 0.0D && GearRules.HARNESS_KNOCKBACK_RESISTANCE < 1.0D);
+    }
+
+    @Test
+    void theGliderOpensAfterADropAndFoldsOnSneakOrLanding() {
+        assertTrue(GearRules.glides(true, false, 3.0D, false, false, false));
+        assertFalse(GearRules.glides(true, false, 1.0D, false, false, false), "a jump does not open it");
+        assertTrue(GearRules.glides(true, true, 0.0D, false, false, false), "open, it stays open");
+        assertFalse(GearRules.glides(true, true, 3.0D, true, false, false), "landed");
+        assertFalse(GearRules.glides(true, true, 3.0D, false, true, false), "sneaking drops");
+        assertFalse(GearRules.glides(true, true, 3.0D, false, false, true), "riding, flying, swimming");
+        assertFalse(GearRules.glides(false, true, 3.0D, false, false, false), "not worn");
+    }
+
+    @Test
+    void theGliderAlwaysSinks() {
+        assertEquals(-0.12D, GearRules.gliderSink(12), 1.0E-9);
+        assertEquals(-0.05D, GearRules.gliderSink(0), 1.0E-9);
+        assertEquals(-0.60D, GearRules.gliderSink(500), 1.0E-9);
     }
 }

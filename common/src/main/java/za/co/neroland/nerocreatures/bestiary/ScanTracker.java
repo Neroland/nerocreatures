@@ -10,6 +10,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 import za.co.neroland.nerocreatures.bestiary.BestiaryRules.ScanProgress;
+import za.co.neroland.nerocreatures.item.FieldReport;
 import za.co.neroland.nerocreatures.network.BestiaryEventPayload;
 import za.co.neroland.nerocreatures.registry.ModParticles;
 import za.co.neroland.nerocreatures.registry.ModSounds;
@@ -27,6 +28,9 @@ public final class ScanTracker {
     private static final Map<ServerPlayer, ScanProgress> SCANS = new WeakHashMap<>();
     private static final Map<ServerPlayer, Integer> REFUSED = new WeakHashMap<>();
 
+    /** Holds with nothing in sight, for the report on the country. Session only. */
+    private static final Map<ServerPlayer, IdleLook> IDLE = new WeakHashMap<>();
+
     private ScanTracker() {
     }
 
@@ -34,6 +38,11 @@ public final class ScanTracker {
     public static boolean tick(ServerPlayer player) {
         ScanTargets.Target target = ScanTargets.find(player);
         refuse(player, target);
+        if (IDLE.computeIfAbsent(player, p -> new IdleLook())
+                .tick(player.level().getGameTime(), target.entity() == null) && FieldReport.give(player)) {
+            reset(player);
+            return true;
+        }
         ScanProgress progress = SCANS.computeIfAbsent(player, p -> new ScanProgress());
         int before = progress.target();
         ScanProgress.Step step = progress.tick(player.level().getGameTime(), target.entityId());
@@ -67,6 +76,7 @@ public final class ScanTracker {
     public static void reset(ServerPlayer player) {
         SCANS.remove(player);
         REFUSED.remove(player);
+        IDLE.remove(player);
     }
 
     /** A gallery display or a non-Bestiary creature is reported once per target, not every tick. */

@@ -86,9 +86,14 @@ public final class CreatureRig {
 
     /**
      * A visual-state condition: bit masks of allowed stage, variant, form, phase and pose values
-     * (0 = any) and the {@code AnimInput.FLAG_*} flags that must all be set.
+     * (0 = any), the {@code AnimInput.FLAG_*} flags that must all be set, and those in {@code noFlags}
+     * of which none may be set (a spec's {@code not_flag}: the whole look of a breakable part).
      */
-    public record Condition(int stages, int variants, int forms, int flags, int phases, int poses) {
+    public record Condition(int stages, int variants, int forms, int flags, int phases, int poses, int noFlags) {
+
+        public Condition(int stages, int variants, int forms, int flags, int phases, int poses) {
+            this(stages, variants, forms, flags, phases, poses, 0);
+        }
 
         public boolean test(AnimInput in) {
             return test(in, in.pose);
@@ -96,7 +101,8 @@ public final class CreatureRig {
 
         boolean test(AnimInput in, int pose) {
             return allows(stages, in.stage) && allows(variants, in.variant) && allows(forms, in.form)
-                    && allows(phases, in.phase) && allows(poses, pose) && (in.flags & flags) == flags;
+                    && allows(phases, in.phase) && allows(poses, pose) && (in.flags & flags) == flags
+                    && (in.flags & noFlags) == 0;
         }
 
         private static boolean allows(int mask, int value) {
@@ -147,6 +153,12 @@ public final class CreatureRig {
     /** A condition for {@link Builder#spin}, {@link Builder#visibleWhen} and {@link Builder#glowRule}. */
     public static Condition when(int stages, int variants, int forms, int flags, int phases, int poses) {
         return new Condition(stages, variants, forms, flags, phases, poses);
+    }
+
+    /** As {@link #when(int, int, int, int, int, int)}, and none of {@code noFlags} may be set. */
+    public static Condition when(int stages, int variants, int forms, int flags, int phases, int poses,
+            int noFlags) {
+        return new Condition(stages, variants, forms, flags, phases, poses, noFlags);
     }
 
     public int partCount() {

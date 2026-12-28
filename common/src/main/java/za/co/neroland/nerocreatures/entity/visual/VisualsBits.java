@@ -14,7 +14,8 @@ package za.co.neroland.nerocreatures.entity.visual;
  *  bit  13    alpha
  *  bit  14    saddled
  *  bit  15    panniers
- *  bits 16-31 reserved (zero)
+ *  bits 16-21 broken   one bit per weak point 0-5 (titans)
+ *  bits 22-31 reserved (zero)
  * </pre>
  *
  * Every setter clamps its value into range, so a bad caller can never corrupt a neighbouring field.
@@ -32,9 +33,14 @@ public final class VisualsBits {
     public static final int FLAG_SADDLED = 1 << 14;
     public static final int FLAG_PANNIERS = 1 << 15;
 
-    /** The bits saved with the entity: stage, variant, form and the four flags (not pose/phase). */
+    /** Weak points a model can show whole or broken. */
+    public static final int BROKEN_PARTS = 6;
+    public static final int MAX_BROKEN = (1 << BROKEN_PARTS) - 1;
+    private static final int BROKEN_SHIFT = 16;
+
+    /** The bits saved with the entity: stage, variant, form, the four flags and the broken mask (not pose/phase). */
     public static final int PERSISTENT_MASK = (0x3 << 4) | (0x7 << 6) | (0x7 << 9)
-            | FLAG_RADIANT | FLAG_ALPHA | FLAG_SADDLED | FLAG_PANNIERS;
+            | FLAG_RADIANT | FLAG_ALPHA | FLAG_SADDLED | FLAG_PANNIERS | (MAX_BROKEN << BROKEN_SHIFT);
 
     private VisualsBits() {
     }
@@ -79,6 +85,15 @@ public final class VisualsBits {
 
     public static int withForm(int state, int form) {
         return (state & ~(0x7 << 9)) | (clamp(form, 0, MAX_FORM) << 9);
+    }
+
+    /** The broken weak points: bit {@code n} set = weak point {@code n} is broken. */
+    public static int broken(int state) {
+        return (state >>> BROKEN_SHIFT) & MAX_BROKEN;
+    }
+
+    public static int withBroken(int state, int mask) {
+        return (state & ~(MAX_BROKEN << BROKEN_SHIFT)) | ((mask & MAX_BROKEN) << BROKEN_SHIFT);
     }
 
     public static boolean flag(int state, int flag) {

@@ -379,6 +379,20 @@ Minecraft day.
 
 ---
 
+## Rare species
+
+The **Glimmer Hare**, the **Opal Strutter** and the **Nimbus Calf** never spawn in the wild. They hatch from rare
+eggs laid in a good [Conservatory](Conservatory.md). They are all harmless. See [Rare Species](Rare-Species.md) for
+how to hatch them, what they do and what they give.
+
+| Creature | Kind | Gives |
+| --- | --- | --- |
+| Glimmer Hare | pet | Glimmer Tuft (brush) |
+| Opal Strutter | livestock | Opal Plume (shed) |
+| Nimbus Calf | livestock | Cloud Fleece (shears) |
+
+---
+
 ## Family tags
 
 Four entity-type tags group the roster into families, so a quest or another mod can say "any
@@ -412,6 +426,9 @@ ignore biome and light rules — an egg places the creature wherever you click.
 | Rogue Android | `nerocreatures:rogue_android_spawn_egg` |
 | Glacite Wisp | `nerocreatures:glacite_wisp_spawn_egg` |
 | Xertz Forager | `nerocreatures:xertz_forager_spawn_egg` |
+| Glimmer Hare | `nerocreatures:glimmer_hare_spawn_egg` |
+| Opal Strutter | `nerocreatures:opal_strutter_spawn_egg` |
+| Nimbus Calf | `nerocreatures:nimbus_calf_spawn_egg` |
 | Cinder Tyrant | `nerocreatures:cinder_tyrant_spawn_egg` |
 
 The boss egg is an operator and builder convenience, not the intended way to start a fight: an
@@ -450,6 +467,7 @@ replacements survive). A real art pass is a follow-on.
 ## See also
 
 - [Spawning](Spawning.md) — the full weight table, the placement sweep and the population caps
+- [Rare Species](Rare-Species.md) — the three species that only hatch in a conservatory
 - [Drop Map](Drop-Map.md) — every drop, its tags and the mods meant to consume it
 - [Pets & Drones](Pets-and-Drones.md) — the two tameables and the deployable drone
 - [Bosses](Bosses.md) — the Cinder Tyrant and the boss framework
