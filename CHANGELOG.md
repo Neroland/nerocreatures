@@ -7,8 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.2] - 2026-12-28
+
+### Fixed
+
+- On Forge, joining a server that does not have NeroCreatures no longer crashes the game with "Registry Object not
+  present".
+
 ### Changed
 
+- Requires Neroland Core 1.39.2.
+- Updated NeoForge for 1.21.1 to 21.1.269, NeoForm for 26.1.2 and 26.3, and the Neroland build plugins to 0.6.3.
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.
