@@ -168,11 +168,16 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
+      # Pillow is needed by the block texture check (tools/neroland_style.py).
+      - name: Install Pillow
+        run: python3 -m pip install --user --break-system-packages Pillow
+
       - name: Asset checks
         run: |
           python3 -B tools/sound/synth.py --check --fast
           python3 -B tools/sound/gen_sound_assets.py --check
           python3 -B tools/check_assets.py --check
+          python3 -B tools/neroland_style.py --check
           python3 -B tools/gen_recipe_unlocks.py --check
           python3 -B tools/check_wiki.py --check
 
