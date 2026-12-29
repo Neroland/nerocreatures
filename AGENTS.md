@@ -11,7 +11,8 @@
   companions and planet bosses; its drops are raw materials the rest of the ecosystem spends.
 - Mod id: **`nerocreatures`** (matches the registry namespace + every loader manifest). Package
   root: `za.co.neroland.nerocreatures`. Author: **Neroland**.
-- Version: **0.16.1** (`mod_version` in `gradle.properties` is the source of truth). 0.16.0 adds living ecosystems, titans
+- Version: **0.17.0** (`mod_version` in `gradle.properties` is the source of truth). 0.17.0 finishes the block textures
+  in the Neroland block style (see "Conventions"). 0.16.0 adds living ecosystems, titans
   and conservatories (see "Living ecosystems, titans and conservatories"). 0.15.0 adds the public
   saddlebag seam (`api/Saddlebags`, `SaddlebagType`, `WornSaddlebag`): `MountCreature` keeps another mod's bag as the
   very item stack under `nerocreatures:mount.saddlebag`, moved with `split(1)` even in creative so it is never copied. 0.14.0 adds
@@ -338,6 +339,9 @@
   painters, `<id>_glow.png`, `<id>_radiant.png`; `--check` to verify). `tools/gen_textures.py` writes
   the 16×16 item/spawn-egg placeholders and the remaining placeholder entity sheets. It is
   **additive** — it never overwrites an existing file, so painted or hand-drawn art survives reruns.
+- Block textures are drawn by `tools/art/paint/blocks.py` and finished by `tools/neroland_style.py` (`save_block`;
+  both have `--check` and need Pillow; the style file is the same in every Neroland mod). The style keeps every pixel's
+  colour and only changes shading; natural blocks are skipped by name. The one colour it changes is a machine light: a cyan light takes the mod's colour (lime green here), by the rules and name lists in the file. Never run any other hue change over a block.
 - Sounds are **mapped to vanilla `SoundEvents`**, not shipped. Note 26.x moved the wolf set behind
   the per-variant wolf sound registry, so `SoundEvents.WOLF_*` no longer resolves.
 - Loader entry points: `NeroCreaturesFabric` (+ `NeroCreaturesFabricClient`), `NeroCreaturesForge`,

@@ -13,6 +13,11 @@ few glint texels on a clear sheet), so what they display stays visible. Cutout i
 there: 26.x picks the chunk layer from the sprite's transparency; on 1.21.x NeoForge/Forge read the
 model's ``render_type`` and Fabric registers the blocks with ``BlockRenderLayerMap``. The 26.x models
 are written without ``render_type`` into ``resources-26.1.2`` (see ``CUTOUT_OVERLAY``).
+
+The faces drawn here go through the shared finishing step ``tools/neroland_style.py`` (new shading,
+same colours; nests, eggs and crusts pass unchanged) on their way to disk, so writing or checking the
+block textures needs Pillow. The colours below are the drawing before that step; the review sheet shows
+the finished files.
 """
 
 from __future__ import annotations
@@ -24,9 +29,10 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from _sprite import ASSETS, SIZE, Tile, write_images, write_text  # noqa: E402
-from pixelkit import Image  # noqa: E402
+from _sprite import ASSETS, SIZE, Tile, write_text  # noqa: E402
+from pixelkit import REPO_ROOT, Image  # noqa: E402
 
 BLOCK_TEXTURES = os.path.join(ASSETS, "textures", "block")
 BLOCK_MODELS = os.path.join(ASSETS, "models", "block")
@@ -824,9 +830,41 @@ def sheet(path: str) -> None:
     print("sheet " + path)
 
 
+def write_faces(check: bool) -> int:
+    """Finishes and writes every face; with ``check`` compares pixels and the finished mark. Returns failures.
+
+    Pixels are compared, not bytes: how a PNG is packed depends on the Pillow version.
+    """
+    from PIL import Image as Pil
+
+    import neroland_style as style
+
+    failed = 0
+    for name in sorted(TEXTURES):
+        path = os.path.join(BLOCK_TEXTURES, name + ".png")
+        drawn = Pil.new("RGBA", (TEXTURES[name].width, TEXTURES[name].height))
+        drawn.putdata([c for row in TEXTURES[name].px for c in row])
+        try:
+            with Pil.open(path) as shipped:
+                same = (style.is_finished(shipped)
+                        and shipped.convert("RGBA").tobytes() == style.finish(drawn, name, "nerocreatures").tobytes())
+        except OSError:
+            same = False
+        if same:
+            continue
+        if check:
+            print("DRIFT " + os.path.relpath(path, REPO_ROOT))
+            failed += 1
+        else:
+            os.makedirs(BLOCK_TEXTURES, exist_ok=True)
+            style.save_block(drawn, path)
+            print("wrote " + os.path.relpath(path, REPO_ROOT))
+    return failed
+
+
 def main(argv: list) -> int:
     check = "--check" in argv
-    failed = write_images(BLOCK_TEXTURES, TEXTURES, check)
+    failed = write_faces(check)
     for name in sorted(MODELS):
         body = json.dumps(MODELS[name], indent=2) + "\n"
         failed += not write_text(os.path.join(BLOCK_MODELS, name + ".json"), body, check)
@@ -848,6 +886,8 @@ def main(argv: list) -> int:
             print("FAIL  textures/block/%s.png must be cutout (only clear or opaque texels)" % image_name)
             failed += 1
     if "--sheet" in argv:
+        for name in TEXTURES:  # show what ships
+            TEXTURES[name] = Image.load(os.path.join(BLOCK_TEXTURES, name + ".png"))
         sheet(argv[argv.index("--sheet") + 1])
     print("blocks: %d textures, %d models, %s" % (len(TEXTURES), len(MODELS), "FAILED" if failed else "clean"))
     return 1 if failed else 0

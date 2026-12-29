@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-28
+
+### Changed
+
+- Block textures have new, slightly brighter shading. Every block keeps its own colours. The
+  Nest, all wild nests with their eggs, and the Ephemeral Crust are unchanged.
+- The small lights on machines now glow lime green, NeroCreatures' own colour, instead of cyan. Nothing else about a block changes.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check`).
+
 ## [0.16.1] - 2026-12-28
 
 ### Fixed
