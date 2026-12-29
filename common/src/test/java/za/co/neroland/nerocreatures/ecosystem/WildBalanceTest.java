@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import com.google.gson.JsonElement;
@@ -17,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import net.minecraft.core.BlockPos;
 
 import za.co.neroland.nerocreatures.block.WildNestLook;
+import za.co.neroland.nerocreatures.ecosystem.BalanceRules.Levels;
 import za.co.neroland.nerocreatures.ecosystem.BalanceRules.Side;
 
 /** The saved side of the wild balance, without a world. */
@@ -72,6 +74,19 @@ class WildBalanceTest {
     }
 
     @Test
+    void aGroveLiftsItsOwnRegionOnly() {
+        WildBalance data = new WildBalance();
+        BlockPos grove = new BlockPos(20, 70, 20);
+        data.groveDay(grove, 0.0D, 3L, PER_DAY);
+        assertEquals(0, data.regionCount());
+        data.groveDay(grove, 1.0D, 3L, PER_DAY);
+        assertEquals(62.0D, data.levels(grove, 3L, PER_DAY).grazers());
+        assertEquals(62.0D, data.levels(grove, 3L, PER_DAY).predators());
+        assertEquals(Levels.NORMAL, data.levels(new BlockPos(500, 70, 20), 3L, PER_DAY));
+        assertEquals(1, data.regionCount());
+    }
+
+    @Test
     void theNestIndexIsCapped() {
         WildBalance data = new WildBalance();
         int added = 0;
@@ -117,5 +132,14 @@ class WildBalanceTest {
         }
         assertEquals(Set.copyOf(Arrays.asList(WildNestLook.values())), looks);
         assertEquals(2, sides.size());
+    }
+
+    @Test
+    void onlyGentleCreaturesNestInTrees() {
+        List<NestSpecies> inTrees = NestSpecies.all().stream().filter(NestSpecies::inTrees).toList();
+        assertEquals(List.of("lumen_moth", "spore_drifter"), inTrees.stream().map(NestSpecies::id).toList());
+        for (NestSpecies species : inTrees) {
+            assertFalse(species.fights(), species.id());
+        }
     }
 }

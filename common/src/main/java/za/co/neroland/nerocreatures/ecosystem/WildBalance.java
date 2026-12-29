@@ -145,7 +145,25 @@ public final class WildBalance extends SavedData {
     }
 
     void lower(BlockPos pos, BalanceRules.Side side, double amount, long today, double perDay) {
-        BalanceRules.Levels levels = this.levels(pos, today, perDay).minus(side, amount);
+        this.write(pos, this.levels(pos, today, perDay).minus(side, amount), today, perDay);
+    }
+
+    /** One good day of a grove of living trees at {@code pos}. See {@link BalanceRules#groveDay}. */
+    public static void groveDay(ServerLevel level, BlockPos pos, double health) {
+        if (enabled()) {
+            get(level).groveDay(pos, health, day(level), recovery());
+        }
+    }
+
+    void groveDay(BlockPos pos, double health, long today, double perDay) {
+        BalanceRules.Levels before = this.levels(pos, today, perDay);
+        BalanceRules.Levels after = BalanceRules.groveDay(before, health, perDay);
+        if (!after.equals(before)) {
+            this.write(pos, after, today, perDay);
+        }
+    }
+
+    private void write(BlockPos pos, BalanceRules.Levels levels, long today, double perDay) {
         long key = keyOf(pos);
         this.regions.remove(key);
         if (this.regions.size() >= BalanceRules.MAX_REGIONS) {

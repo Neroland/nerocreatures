@@ -20,6 +20,9 @@ Every region of **8 x 8 chunks** keeps two levels from 0 to 100, one for its **g
 
 So a region recovers by itself in about a week, and moving your hunting ground around is worth it.
 
+A **healthy grove** of living trees, from a mod that has them, is good for the country around it: day by day both
+levels climb, up to 70. The region goes back to ordinary when the grove is gone or ails.
+
 ## Wild nests
 
 Now and then a group that has just appeared settles down and builds a **wild nest**. A nest has up to three eggs
@@ -54,6 +57,10 @@ Nests keep away from people. They are only built on natural ground, at least 96 
 nest and 64 from the world spawn, never on claimed land, never close to things players build, and
 never where players have lived for a long time. There are at most 24 in a dimension. A creature that is
 not allowed to change the world (`mobGriefing`) builds none.
+
+**In old trees.** Where another mod grows living trees, a Lumen Moth or a Spore Drifter may nest on the bough of an old one, in
+the country it lives in; in the overworld it is always a Lumen Moth. People may live close to such a nest. All other rules
+above still count.
 
 ![Two Lunar Stalkers guarding their wild nest](https://raw.githubusercontent.com/Neroland/nerocreatures/main/wiki/images/wild_nest.png)
 
@@ -114,13 +121,17 @@ within 128 blocks, and which way a herd within 256 blocks is heading. It speaks 
 Every part has its own switch and numbers; see [Config](Config.md#living-ecosystems). Operators can look at the
 balance and start a nest or a herd with [`/nerocreatures ecosystem`](Commands.md#nerocreatures-ecosystem).
 
-Pack makers can change three block and item tags:
+Pack makers can change four block and item tags:
 
 | Tag | What it does |
 | --- | --- |
 | `nerocreatures:wild_nest_ground` (block) | Ground a wild nest may be built on. |
+| `nerocreatures:wild_nest_boughs` (block) | Wood of living trees a wild nest may be built on. |
 | `nerocreatures:player_built` (block) | Blocks that keep wild nests away. |
 | `nerocreatures:rare_eggs` (item) | The rare eggs a wild nest can hold. |
+
+Mod developers with living trees can call `za.co.neroland.nerocreatures.api.WildGroves` on the server: `goodDay` once a
+Minecraft day for each grove, and `offerBough` now and then with the free block on top of a bough.
 
 Two player milestones, `nerocreatures:first_wild_nest` and `nerocreatures:first_herd_seen`, are there for quests to
 read. They unlock nothing by themselves.

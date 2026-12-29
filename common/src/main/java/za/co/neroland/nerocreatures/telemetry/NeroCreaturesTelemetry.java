@@ -27,6 +27,8 @@ import io.sentry.protocol.SentryException;
 import io.sentry.protocol.SentryStackFrame;
 import io.sentry.protocol.SentryStackTrace;
 
+import za.co.neroland.nerolandcore.telemetry.RegistrationKnockOn;
+
 import za.co.neroland.nerocreatures.NeroCreaturesCommon;
 import za.co.neroland.nerocreatures.config.NeroCreaturesConfig;
 import za.co.neroland.nerocreatures.platform.Services;
@@ -159,7 +161,8 @@ public final class NeroCreaturesTelemetry {
         // Performance: sample a small fraction of traced operations (spawn sweep, boss phase).
         // Timing data only — no personal data in a transaction.
         options.setTracesSampleRate(0.05D);
-        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event) ? null : filterAndScrub(event));
+        options.setBeforeSend((event, hint) -> ForeignMixinFailure.matches(event)
+                || RegistrationKnockOn.matches(event.getThrowable()) ? null : filterAndScrub(event));
         IScopes own = isolatedScopes(options, "nerocreatures");
         scopes = own;
         own.configureScope(scope -> {
