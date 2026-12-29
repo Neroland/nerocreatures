@@ -50,6 +50,11 @@ public final class BalanceRules {
     /** Lost when an egg is taken from a wild nest. */
     public static final double EGG_TAKEN = 1.0D;
 
+    /** How far a healthy grove of living trees lifts the country around it, no further. */
+    public static final int GROVE_LEVEL = 70;
+    /** What such a grove adds in a day on top of what the region gives back. */
+    public static final double GROVE_GAIN = 4.0D;
+
     /** Which side of the balance a creature stands on. */
     public enum Side {
         GRAZERS, PREDATORS
@@ -118,6 +123,20 @@ public final class BalanceRules {
             levels = nextDay(levels, perDay);
         }
         return levels;
+    }
+
+    /**
+     * What one good day of a grove does for its region: both sides rise towards {@value #GROVE_LEVEL}, faster
+     * the healthier the grove is ({@code health} from 0 to 1). A side above that is left as it is.
+     */
+    public static Levels groveDay(Levels now, double health, double perDay) {
+        double share = Double.isNaN(health) ? 0.0D : Math.max(0.0D, Math.min(1.0D, health));
+        double by = (Math.max(0.0D, perDay) + GROVE_GAIN) * share;
+        return new Levels(lift(now.grazers(), by), lift(now.predators(), by));
+    }
+
+    private static double lift(double level, double by) {
+        return level >= GROVE_LEVEL ? level : Math.min(GROVE_LEVEL, level + by);
     }
 
     private static double step(double level, double target, double perDay) {

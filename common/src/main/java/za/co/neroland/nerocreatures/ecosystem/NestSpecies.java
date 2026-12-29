@@ -3,6 +3,7 @@ package za.co.neroland.nerocreatures.ecosystem;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -33,6 +34,8 @@ import za.co.neroland.nerocreatures.trait.TraitPool;
 public record NestSpecies(String id, WildNestLook look, BalanceRules.Side side, boolean fights, String drop) {
 
     private static final Map<String, NestSpecies> TABLE = new LinkedHashMap<>();
+    /** Gentle flyers whose young need no ground under them: the ones that nest on a tree. */
+    private static final Set<String> IN_TREES = Set.of("lumen_moth", "spore_drifter");
 
     static {
         // Luna and the other moons
@@ -69,6 +72,11 @@ public record NestSpecies(String id, WildNestLook look, BalanceRules.Side side, 
     @Nullable
     public static NestSpecies of(String id) {
         return TABLE.get(id);
+    }
+
+    /** Whether this creature also nests on the bough of a living tree. */
+    public boolean inTrees() {
+        return IN_TREES.contains(this.id);
     }
 
     public Identifier key() {

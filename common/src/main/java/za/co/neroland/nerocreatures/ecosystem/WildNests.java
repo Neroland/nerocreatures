@@ -13,6 +13,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -24,6 +25,8 @@ import za.co.neroland.nerocreatures.block.WildNestBlock;
 import za.co.neroland.nerocreatures.block.WildNestBlockEntity;
 import za.co.neroland.nerocreatures.config.NeroCreaturesConfig;
 import za.co.neroland.nerocreatures.registry.ModBlocks;
+import za.co.neroland.nerocreatures.spawn.CreatureSpawns;
+import za.co.neroland.nerocreatures.spawn.SpawnRule;
 import za.co.neroland.nerocreatures.world.CreatureGriefing;
 
 /**
@@ -40,6 +43,8 @@ public final class WildNests {
     public static final TagKey<Block> GROUND = tag("wild_nest_ground");
     /** Blocks that mean somebody lives here: no nest is founded close to one. */
     public static final TagKey<Block> PLAYER_BUILT = tag("player_built");
+    /** Wood of living trees, strong enough to carry a nest. Empty without a mod that has such trees. */
+    public static final TagKey<Block> BOUGHS = tag("wild_nest_boughs");
 
     /** How far below a flying creature the ground is looked for. */
     private static final int GROUND_SEARCH = 6;
@@ -131,18 +136,59 @@ public final class WildNests {
         return null;
     }
 
+    /**
+     * A creature that lives in this country may settle on the living wood under {@code site}. The rules of every
+     * wild nest hold but one: people may live close by, because a grove usually has somebody who tends it.
+     */
+    public static boolean settleInTree(ServerLevel level, BlockPos site) {
+        WildBalance data = WildBalance.get(level);
+        if (!WildNestRules.mayFound(NeroCreaturesConfig.WILD_NESTS.get(), 0.0D, 1.0D, data.nests().size(),
+                NeroCreaturesConfig.MAX_WILD_NESTS.get(), data.nearestNest(site, WildNestRules.SPACING) != null)
+                || !level.isLoaded(site) || !level.getBlockState(site).isAir()) {
+            return false;
+        }
+        BlockPos below = site.below();
+        BlockState bough = level.getBlockState(below);
+        if (!bough.is(BOUGHS) || !bough.isFaceSturdy(level, below, net.minecraft.core.Direction.UP)
+                || !openCountry(level, site)) {
+            return false;
+        }
+        NestSpecies species = treeSpecies(level, site);
+        return species != null && mayPlace(level, site, species) && found(level, site, species, 1);
+    }
+
+    /** Who nests on a tree here: a creature of this country, or a Lumen Moth in the overworld. */
+    @Nullable
+    private static NestSpecies treeSpecies(ServerLevel level, BlockPos site) {
+        if (level.dimension() == Level.OVERWORLD) {
+            return NeroCreaturesConfig.OVERWORLD_SPAWNS.get() ? NestSpecies.of("lumen_moth") : null;
+        }
+        for (SpawnRule rule : CreatureSpawns.rules()) {
+            NestSpecies species = NestSpecies.of(rule.creatureId());
+            if (species != null && species.inTrees() && rule.matches(level, site, level.getRandom())) {
+                return species;
+            }
+        }
+        return null;
+    }
+
     private static boolean farFromHome(ServerLevel level, BlockPos site) {
+        if (!openCountry(level, site)) {
+            return false;
+        }
+        LevelChunk chunk = level.getChunkSource().getChunkNow(site.getX() >> 4, site.getZ() >> 4);
+        return chunk != null && chunk.getInhabitedTime() < WildNestRules.LIVED_IN_TICKS && untouched(level, site);
+    }
+
+    /** Neither claimed nor close to the world spawn. */
+    private static boolean openCountry(ServerLevel level, BlockPos site) {
         if (ClaimChecks.isProtected(level, site)) {
             return false;
         }
         int protection = level.getServer() instanceof DedicatedServer dedicated ? dedicated.spawnProtectionRadius() : 0;
         BlockPos spawn = worldSpawn(level);
-        if (spawn != null && !WildNestRules.awayFromSpawn(site.getX() - spawn.getX(), site.getZ() - spawn.getZ(),
-                protection)) {
-            return false;
-        }
-        LevelChunk chunk = level.getChunkSource().getChunkNow(site.getX() >> 4, site.getZ() >> 4);
-        return chunk != null && chunk.getInhabitedTime() < WildNestRules.LIVED_IN_TICKS && untouched(level, site);
+        return spawn == null || WildNestRules.awayFromSpawn(site.getX() - spawn.getX(), site.getZ() - spawn.getZ(),
+                protection);
     }
 
     /** The world's spawn point when it lies in this dimension. */
@@ -152,7 +198,7 @@ public final class WildNests {
         var spawn = level.getServer().getRespawnData();
         return spawn.dimension() == level.dimension() ? spawn.pos() : null;
         //?} else {
-        /*return level.dimension() == net.minecraft.world.level.Level.OVERWORLD ? level.getSharedSpawnPos() : null;
+        /*return level.dimension() == Level.OVERWORLD ? level.getSharedSpawnPos() : null;
         *///?}
     }
 

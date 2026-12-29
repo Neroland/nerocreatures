@@ -74,6 +74,27 @@ class BalanceRulesTest {
     }
 
     @Test
+    void aHealthyGroveMakesItsRegionPlentifulAndNoMore() {
+        Levels levels = Levels.NORMAL;
+        for (int day = 0; day < 20; day++) {
+            levels = BalanceRules.groveDay(BalanceRules.nextDay(levels, PER_DAY), 1.0D, PER_DAY);
+        }
+        assertEquals(new Levels(BalanceRules.GROVE_LEVEL, BalanceRules.GROVE_LEVEL), levels);
+        assertEquals(Word.PLENTIFUL, BalanceRules.word(BalanceRules.nextDay(levels, PER_DAY).grazers()));
+        assertTrue(BalanceRules.afterDays(levels, 10, PER_DAY).nearBaseline());
+    }
+
+    @Test
+    void aGroveNeverLowersALevelAndASickOneDoesNothing() {
+        Levels teeming = new Levels(90.0D, 20.0D);
+        assertEquals(90.0D, BalanceRules.groveDay(teeming, 1.0D, PER_DAY).grazers());
+        assertTrue(BalanceRules.groveDay(teeming, 0.5D, PER_DAY).predators() > 20.0D);
+        assertEquals(teeming, BalanceRules.groveDay(teeming, 0.0D, PER_DAY));
+        assertEquals(teeming, BalanceRules.groveDay(teeming, Double.NaN, PER_DAY));
+        assertEquals(teeming, BalanceRules.groveDay(teeming, -3.0D, PER_DAY));
+    }
+
+    @Test
     void levelsReadAsWords() {
         assertEquals(Word.STEADY, BalanceRules.word(BalanceRules.BASELINE));
         assertEquals(Word.TEEMING, BalanceRules.word(80.0D));

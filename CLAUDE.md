@@ -11,7 +11,9 @@
   companions and planet bosses; its drops are raw materials the rest of the ecosystem spends.
 - Mod id: **`nerocreatures`** (matches the registry namespace + every loader manifest). Package
   root: `za.co.neroland.nerocreatures`. Author: **Neroland**.
-- Version: **0.17.0** (`mod_version` in `gradle.properties` is the source of truth). 0.17.0 finishes the block textures
+- Version: **0.18.0** (`mod_version` in `gradle.properties` is the source of truth). 0.18.0 adds `api/WildGroves` for mods
+  with living trees: `goodDay` (pure `BalanceRules.groveDay`, up to 70, no player) and `offerBough`
+  (`WildNests.settleInTree`, block tag `nerocreatures:wild_nest_boughs`, all entries optional). 0.17.0 finishes the block textures
   in the Neroland block style (see "Conventions"). 0.16.0 adds living ecosystems, titans
   and conservatories (see "Living ecosystems, titans and conservatories"). 0.15.0 adds the public
   saddlebag seam (`api/Saddlebags`, `SaddlebagType`, `WornSaddlebag`): `MountCreature` keeps another mod's bag as the
@@ -46,7 +48,7 @@
 ## Dependencies
 
 - **Neroland Core is the ONLY hard dependency** (`nerolandcore_version` in `gradle.properties`,
-  currently `1.39.2`). Declared in all three manifests as required with `ordering = "AFTER"`, with
+  currently `1.40.0`). Declared in all three manifests as required with `ordering = "AFTER"`, with
   the version range floored at the compiled Core version.
 - **No other Nero mod may appear in any manifest.** Cross-mod integration is soft: tag entries use
   `"required": false` and runtime checks go through `isModLoaded(...)`. Everything must degrade

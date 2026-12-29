@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-29
+
+### Added
+
+- **Groves help the wild.** A healthy grove of living trees from another mod makes the grazers and predators around it
+  plentiful, and never more than that.
+- **Nests in old trees.** Lumen Moths and Spore Drifters can build a wild nest on the bough of an old living tree.
+- For mod developers: `za.co.neroland.nerocreatures.api.WildGroves` (`goodDay`, `offerBough`) and the block tag
+  `nerocreatures:wild_nest_boughs`.
+
+### Changed
+
+- Requires Neroland Core 1.40.0.
+- Crash reports leave out follow-up errors that another mod's failed start causes.
+
 ## [0.17.0] - 2026-12-28
 
 ### Changed
