@@ -11,7 +11,9 @@
   companions and planet bosses; its drops are raw materials the rest of the ecosystem spends.
 - Mod id: **`nerocreatures`** (matches the registry namespace + every loader manifest). Package
   root: `za.co.neroland.nerocreatures`. Author: **Neroland**.
-- Version: **0.18.0** (`mod_version` in `gradle.properties` is the source of truth). 0.18.0 adds `api/WildGroves` for mods
+- Version: **0.19.0** (`mod_version` in `gradle.properties` is the source of truth). 0.19.0 adds `progression/CreatureDeeds`:
+  reports to Core's deeds each time (titan hunts, summoned bosses, tames, breeding; an id is never renamed), and the season
+  challenges for NeroTrophies over them in `data/nerocreatures/neroland_seasons/` (`SeasonDataTest`). 0.18.0 adds `api/WildGroves` for mods
   with living trees: `goodDay` (pure `BalanceRules.groveDay`, up to 70, no player) and `offerBough`
   (`WildNests.settleInTree`, block tag `nerocreatures:wild_nest_boughs`, all entries optional). 0.17.0 finishes the block textures
   in the Neroland block style (see "Conventions"). 0.16.0 adds living ecosystems, titans
@@ -48,7 +50,7 @@
 ## Dependencies
 
 - **Neroland Core is the ONLY hard dependency** (`nerolandcore_version` in `gradle.properties`,
-  currently `1.40.0`). Declared in all three manifests as required with `ordering = "AFTER"`, with
+  currently `1.42.0`). Declared in all three manifests as required with `ordering = "AFTER"`, with
   the version range floored at the compiled Core version.
 - **No other Nero mod may appear in any manifest.** Cross-mod integration is soft: tag entries use
   `"required": false` and runtime checks go through `isModLoaded(...)`. Everything must degrade
@@ -56,8 +58,8 @@
 - What NeroCreatures consumes from Core: `RegistrationProvider`, the config
   framework (`ConfigSchema`/`ConfigManager`), `data.PlayerDataErasure`, `worldgen.SpaceTags`
   (the `neroland:space/*` biome + dimension vocabulary), `entity.EntityRegistrationSupport`
-  (cross-loader default attributes + spawn placements), `progression.ProgressionGates` (record gates)
-  and `event.ThresholdEvents` (the sourced `boss_pressure` channel).
+  (cross-loader default attributes + spawn placements), `progression.ProgressionGates` (record gates),
+  `event.ThresholdEvents` (the sourced `boss_pressure` channel) and `deed.Deeds` (Trophy Seasons).
 - **NeroQuests is never a dependency.** The quest chapter under
   `data/nerocreatures/neroquests/` is inert data + lang keys; no class import, manifest entry or
   `compileOnly` may ever reference it.

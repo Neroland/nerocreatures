@@ -1,0 +1,13 @@
+{
+  "icon": "nerocreatures:incubator",
+  "requires_mods": [
+    "nerocreatures"
+  ],
+  "deed": "nerocreatures:creature_bred",
+  "steps": [
+    4,
+    12,
+    30
+  ],
+  "daily": 6
+}

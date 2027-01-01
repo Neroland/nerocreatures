@@ -34,6 +34,7 @@ import za.co.neroland.nerocreatures.config.NeroCreaturesConfig;
 import za.co.neroland.nerocreatures.entity.titan.TitanEntity;
 import za.co.neroland.nerocreatures.item.FieldReport;
 import za.co.neroland.nerocreatures.link.CreatureLinkEvents;
+import za.co.neroland.nerocreatures.progression.CreatureDeeds;
 import za.co.neroland.nerocreatures.progression.CreatureMilestones;
 import za.co.neroland.nerocreatures.registry.ModEntities;
 
@@ -395,6 +396,7 @@ public final class Titans {
             for (BossContributionState.Share share : shares) {
                 if (share.fraction() > 0.0F) {
                     BestiaryProgress.noteBossShare(server, share.player(), body.getType());
+                    CreatureDeeds.report(server, share.player(), CreatureDeeds.TITAN_FELLED);
                     ProgressionGates.open(server, share.player(), CreatureMilestones.FIRST_TITAN_HUNT);
                     ProgressionGates.open(server, share.player(), CreatureMilestones.titan(body.species()));
                 }

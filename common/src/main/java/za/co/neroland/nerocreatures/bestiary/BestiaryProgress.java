@@ -31,11 +31,13 @@ import za.co.neroland.nerocreatures.breeding.SpeciesProfiles;
 import za.co.neroland.nerocreatures.config.NeroCreaturesConfig;
 import za.co.neroland.nerocreatures.data.CreatureOwnershipState;
 import za.co.neroland.nerocreatures.data.OwnedCreature;
+import za.co.neroland.nerocreatures.entity.tame.TameableCreature;
 import za.co.neroland.nerocreatures.network.BestiaryCountsPayload;
 import za.co.neroland.nerocreatures.network.BestiaryEventPayload;
 import za.co.neroland.nerocreatures.network.BestiaryRequestPayload;
 import za.co.neroland.nerocreatures.network.ServerPayloadGuard;
 import za.co.neroland.nerocreatures.platform.Services;
+import za.co.neroland.nerocreatures.progression.CreatureDeeds;
 import za.co.neroland.nerocreatures.progression.CreatureMilestones;
 
 /**
@@ -154,6 +156,9 @@ public final class BestiaryProgress {
     /** A player tamed, deployed or hatch-tamed one. */
     public static void noteTame(Player player, Entity creature) {
         if (player instanceof ServerPlayer serverPlayer && !isGallery(creature)) {
+            if (creature instanceof TameableCreature) {
+                CreatureDeeds.report(serverPlayer.level().getServer(), serverPlayer.getUUID(), CreatureDeeds.CREATURE_TAMED);
+            }
             entryOf(creature.getType()).ifPresent(entry -> {
                 if (BestiaryRules.studyKind(entry.kind()) == StudyKind.TAME_OR_BREED) {
                     study(serverPlayer, entry);
@@ -172,6 +177,7 @@ public final class BestiaryProgress {
         addBreeder(breeders, partner.getLoveCause());
         for (ServerPlayer player : breeders) {
             CreatureMilestones.record(player, CreatureMilestones.FIRST_BREED);
+            CreatureDeeds.report(level.getServer(), player.getUUID(), CreatureDeeds.CREATURE_BRED);
             entryOf(parent.getType()).ifPresent(entry -> {
                 StudyKind study = BestiaryRules.studyKind(entry.kind());
                 if (study == StudyKind.TAME_OR_BREED || study == StudyKind.HARVEST_OR_BREED) {
@@ -192,6 +198,7 @@ public final class BestiaryProgress {
         if (owner == null) {
             return;
         }
+        CreatureDeeds.report(server, owner, CreatureDeeds.CREATURE_BRED);
         ServerPlayer online = server.getPlayerList().getPlayer(owner);
         if (online != null) {
             CreatureMilestones.record(online, CreatureMilestones.FIRST_BREED);
