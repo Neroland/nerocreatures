@@ -3,14 +3,14 @@
 Player- and contributor-facing documentation for **NeroCreatures**, the creature layer of the
 Neroland sci-fi ecosystem. Built on **Neroland Core**.
 
-NeroCreatures requires **Neroland Core 1.40.0 or newer** (below 2.0). Minecraft 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge. The Forge 1.20.1 jar also supports legacy NeoForge 1.20.1. Minecraft 26.4 is supported on NeoForge, Fabric and Forge.
+NeroCreatures requires **Neroland Core 1.42.0 or newer** (below 2.0). Minecraft 1.20 through 1.20.6 on Fabric, 1.20 through 1.20.4 and 1.20.6 on Forge, and 1.20.2 through 1.20.6 on NeoForge. The Forge 1.20.1 jar also supports legacy NeoForge 1.20.1. Minecraft 26.4 is supported on NeoForge, Fabric and Forge.
 
 NeroCreatures populates the worlds other mods build: hostile fauna on the planets, neutral
 resource creatures, humanoid raiders, tameable companions, mounts, livestock and planet bosses. Its
 drops are deliberately raw materials that other mods spend, and every drop also has a use inside the
 mod.
 
-> **Version 0.18.0.** 44 creatures across nine habitats, including four bosses
+> **Version 0.19.0.** 44 creatures across nine habitats, including four bosses
 > (the Cinder Tyrant and the altar-summoned Rime Matriarch, Bloom Sovereign and Facet Colossus);
 > three roaming titans and server-wide hunts; wild nests, territories and migrating herds;
 > conservatories and rare species; mounts, husbanded livestock, traits and breeding; habitat blocks and creature gear; the Field
@@ -74,6 +74,7 @@ Use NeoForge 20.3.8-beta for Minecraft 1.20.3 and NeoForge 20.5.21-beta for Mine
   to switch it off.
 - [Create compatibility](Create-Compatibility.md) — an optional Millstone recipe and the block a Create contraption
   leaves in place; loads only when Create is installed.
+- [Trophy Seasons](Trophy-Seasons.md) — what counts towards the season challenges of NeroTrophies.
 - [NeroQuests integration](NeroQuests-Integration.md) — the optional "Bestiary" quest chapter, the
   two milestone gates and the family tags a quest can count on.
 

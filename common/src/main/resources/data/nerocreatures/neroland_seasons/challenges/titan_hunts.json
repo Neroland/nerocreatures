@@ -1,0 +1,13 @@
+{
+  "icon": "nerocreatures:hunt_horn",
+  "requires_mods": [
+    "nerocreatures"
+  ],
+  "deed": "nerocreatures:titan_felled",
+  "steps": [
+    1,
+    2,
+    4
+  ],
+  "daily": 1
+}

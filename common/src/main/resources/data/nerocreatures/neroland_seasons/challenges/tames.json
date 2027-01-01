@@ -1,0 +1,13 @@
+{
+  "icon": "nerocreatures:resonant_whistle",
+  "requires_mods": [
+    "nerocreatures"
+  ],
+  "deed": "nerocreatures:creature_tamed",
+  "steps": [
+    2,
+    5,
+    12
+  ],
+  "daily": 3
+}

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.19.0] - 2027-01-01
+
+### Added
+
+- Titan hunts, summoned bosses, tames and breeding count towards NeroTrophies' Trophy Seasons: four season challenges.
+
+### Changed
+
+- Needs Neroland Core 1.42.0.
+
 ### Fixed
 
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.

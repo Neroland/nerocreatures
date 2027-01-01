@@ -392,6 +392,8 @@ public final class BossController {
             for (BossContributionState.Share share : shares) {
                 if (share.fraction() > 0.0F) {
                     za.co.neroland.nerocreatures.bestiary.BestiaryProgress.noteBossShare(level.getServer(), share.player(), this.boss.getType());
+                    za.co.neroland.nerocreatures.progression.CreatureDeeds.report(level.getServer(), share.player(),
+                            za.co.neroland.nerocreatures.progression.CreatureDeeds.BOSS_BEATEN);
                 }
             }
         }

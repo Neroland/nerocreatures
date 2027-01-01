@@ -1277,5 +1277,9 @@
   "bestiary.nerocreatures.skyrafter.also": "Also in the overworld: snow, peaks and jungles.",
   "bestiary.nerocreatures.drop.titan_plate.use": "Titan Harness; a trophy for a Creature Plaque.",
   "bestiary.nerocreatures.drop.titan_sinew.use": "Titan Harness and Sky Sail Glider.",
-  "bestiary.nerocreatures.drop.sky_sail.use": "Sky Sail Glider."
+  "bestiary.nerocreatures.drop.sky_sail.use": "Sky Sail Glider.",
+  "season.nerocreatures.titan_hunts": "Win titan hunts",
+  "season.nerocreatures.bosses": "Beat bosses you summoned",
+  "season.nerocreatures.tames": "Tame creatures",
+  "season.nerocreatures.breeding": "Breed or hatch creatures"
 }
